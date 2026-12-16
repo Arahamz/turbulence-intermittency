@@ -1,0 +1,314 @@
+% sections/sec8-discussion.tex
+% Section 8: discussion of the results for measurements and models.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the four-fifths law constrains}
+
+Under the classical inertial-range assumptions the ratio
+$B_3(\ell)/\ell$ fixes the mean energy flux. The contributions of
+positive and negative increments to $B_3$ can compensate one another
+to different degrees. For the families of \cref{thm:realisation}
+with $\zeta_3<1$, their combined absolute third moment exceeds
+$c\ell$ by a factor that diverges as $\ell\to0$. An upper bound of
+order $\ell$ on this absolute moment gives $\zeta_3=1$.
+
+For one-scale statistics, \cref{cor:char} specifies the full
+restriction on the exponents. The convention $S_0=1$ gives
+$\zeta_0=0$ and H\"older's inequality gives concavity. Bounded
+increments give monotonicity, and the signed law adds $\zeta_3\le1$.
+At fixed $c$ the construction realises every exponent function that
+satisfies these conditions. This includes both Kolmogorov scaling and the strictly
+concave exponents of \citet{sl}.
+
+The range of possible flatness illustrates the physical freedom
+that these conditions allow. At the same $B_3=-c\ell$, the
+constructed Kolmogorov family has flatness $3/2$. The family with
+Burgers exponents has flatness asymptotic to $1/(2\ell)$, the largest
+growth in powers of the separation that the bound
+\cref{eq:flatness-bound} allows. The flatness of the constructed
+She--Leveque family has the exponent $\zeta_4-2\zeta_2\approx-0.11$,
+between these two cases (\cref{fig:realisation}(f)).
+
+Saturation also takes two forms. For concave nondecreasing exponents,
+equality at two positive orders implies a plateau from the lower order
+onwards (\cref{prop:convex}(v)). A strictly increasing exponent
+function can instead approach a finite limit without reaching it
+(\cref{rem:numbers}).
+Bounded increments with the exact signed law realise both forms.
+
+Further information about the frequency of intense events can
+restrict the exponents. For the amplitude of \cref{prop:tail},
+the entire cumulative law is available. At each order $p>0$,
+the minimum of $ph+C(h)$ specifies the balance between the size
+of an increment and its probability. For finitely many amplitude
+classes, changes in the dominant class give piecewise linear
+exponents (\cref{thm:finite}).
+
+A less detailed measurement can also be useful. Suppose that
+events of probability at most $K\ell^\kappa$ contribute at least
+$a\ell$ to $S_3$, with $a,K>0$. For $0<\kappa\le1$ this
+concentration reduces the upper bound on $\zeta_p$ by
+$\kappa(p-3)/3$ at every $p>3$ (\cref{prop:concentration}).
+In a spatial interpretation of the $\beta$-model, the same
+reduction follows from the dimension of the active regions.
+The probability formulation applies directly to samples of
+increments.
+
+Exact similarity and the dependence between successive scales
+supply different information. Common prefactors at two distinct
+separations make the exponents real-analytic on $(0,\infty)$
+(\cref{prop:analytic}). For amplitudes in $[0,1]$, unit prefactors at
+every separation $0<\ell<1$ characterise the Bernstein functions
+(\cref{prop:bernstein}). Within this class the She--Leveque
+exponents arise from a log-Poisson distribution \citep{dub,sw}.
+For independent identically distributed multipliers, the multiplier
+law and the scale ratio determine each exponent for which the required
+moment is finite and positive (\cref{thm:cascade}).
+
+The dynamics of Burgers flow give a further way to select the
+exponents. A single downward jump, together with the bound on
+positive increments and periodicity, suffices for
+$\zeta_p=\min(p,1)$. The jump formula also fixes the coefficient
+of the signed third moment. At a nondegenerate breaking time the
+velocity has H\"older exponent $1/3$ at isolated points.
+The scaling argument of \cref{sec:breakexp} explains how the
+shrinking neighbourhoods of the preshocks influence the third
+moment.
+\Cref{thm:preshock} gives the resulting signed third moment, of order
+$\ell^2$.
+
+The connection between energy transfer and regularity also
+underlies Onsager's conjecture for weak solutions of the Euler
+equations \citep{onsager49}. Spatial regularity above one third,
+with suitable time integrability, implies energy conservation
+\citep{eyink,cet}. Below this threshold, \citet{onsager} constructed
+weak solutions whose total kinetic energy varies in time. The Burgers preshock
+illustrates the additional role of the spatial extent of the
+singularities at the threshold itself.
+
+For the Navier--Stokes equations, rigorous forms of the four-fifths
+law specify the averages under which the signed moment measures
+energy transfer. The results below use averages over positions and
+directions on the three-dimensional torus. They take the limit of
+vanishing viscosity before the upper end of the inertial range
+tends to zero.
+
+\Citet{four} consider stationary martingale solutions with a
+Gaussian forcing that is white in time, and they assume weak
+anomalous dissipation. They prove that the expected signed third moment divided by $\ell$ tends
+uniformly over the inertial range to $-4\varepsilon/5$, where
+$\varepsilon$ is the mean energy input.
+
+For forced Leray--Hopf solutions with suitable uniform bounds,
+\citet{hpzz25} prove a time-integrated law. Let $E_\nu(t)$ be the
+initial energy plus the work of the forcing up to time $t$, less the
+energy at $t$, for the solution at viscosity $\nu$. The time integral
+of the averaged ratio up to $t$ then differs from $-(4/5)E_\nu(t)$ by
+an error that vanishes in $L^q(0,1)$ for every $1\le q<\infty$. The
+error is uniform over the inertial range in the limits described
+above.
+
+For weak Euler solutions the local energy balance of \citet{dr}
+identifies the energy dissipation associated with rough velocities.
+Under suitable integrability assumptions, the direction-averaged
+longitudinal third moment divided by $\ell$ converges in
+distributions to $-4/5$ times the local dissipation
+\citep{eyink03,exact}.
+
+Each form of the law identifies a choice of averages for the
+study of intermittency. For example, the local Euler law gives
+the flux bound \cref{eq:flux} after averaging with a smooth
+nonnegative space-time weight of unit integral and nonzero
+weighted dissipation. With the same averaging procedure one can
+measure the absolute third moment and the share contributed by
+rare events. These are the quantities that enter
+\cref{thm:constraints,prop:concentration}.
+
+\subsection{Implications for measurements and models}
+\label{sec:practice}
+
+The moment inequalities give consistency tests for measured or
+modelled limiting exponents. For bounded increments with a flux
+bound, the exponents must be concave and nondecreasing, with
+$\zeta_0=0$ and $\zeta_3\le1$. A test across orders on opposite
+sides of three is particularly useful. By \cref{eq:cross}, a
+measurement of $\zeta_2$ gives
+\[
+  \zeta_p\le\frac p3-(p-3)\Bigl(\zeta_2-\frac23\Bigr)
+  \qquad(p>3).
+\]
+
+For $\zeta_2=0.72$, the value approached in the simulations of
+\citet{dns}, this bound and monotonicity confine $\zeta_6$ to the
+interval $[1,1.84]$ for bounded one-scale increments with $\zeta_3=1$.
+Every value in this interval occurs at each fixed $c$
+(\cref{rem:numbers}), and the bound also implies divergent flatness
+(\cref{cor:flatness}).
+
+The width of this interval matters for synthetic turbulent inflows
+and models of unresolved fluctuations. For example, \citet{wind}
+compared intermittent and Gaussian inflows with the same
+second-order statistics in aeroelastic simulations of a 10~MW
+wind turbine. With intermittent inflow, short-lived extreme loads
+were on average 20 to 30 per cent more frequent across the wind
+speeds considered. Such comparisons give a reason to test
+high-order moments and exceedance probabilities alongside the
+second-order statistics of a model.
+
+The construction in \cref{sec:real} supplies reference models for
+these tests. For prescribed exponents and $c$, \cref{prop:tail} gives
+the frequency of large amplitudes in the constructed family.
+\Cref{eq:tail-increment} gives the exact distribution of
+$\abs{X_\ell}$. A complementary test
+measures the fraction of $S_3$ carried by a prescribed fraction of the
+largest increments.
+
+A measured exponent usually comes from a fit over a finite interval
+of separations. The bounds above concern the limit in
+\cref{eq:intro-exponent}. A scale-dependent prefactor can shift a
+fitted slope enough to affect a comparison between models.
+The choice of interval and its distance from the dissipation
+range therefore enter the interpretation of such a comparison.
+
+An exact example is the amplitude constructed for the Burgers
+exponents $\min(p,1)$. Its first moment is
+\[
+  M_1(\ell)=\ell\,(1+\abs{\log\ell}).
+\]
+The exponent is one, and the logarithm changes the slope at every
+finite separation. The structure function at order $3/2$ in
+Burgers flow at a nondegenerate breaking time provides a second
+example of a logarithmic correction.
+
+The size of this effect can be compared with the difference between
+two classical predictions. For the constructed She--Leveque family
+at $\ell=10^{-3}$, the local slope at second order falls short of the
+limiting exponent by $0.0555$ (\cref{sec:tail}). The She--Leveque and
+Kolmogorov predictions at this order differ by about $0.0293$.
+\Cref{prop:bernstein} gives a second She--Leveque family with exact
+power laws and the same signed third moment. Applying the same
+estimator to these two families isolates the effect of the
+scale-dependent prefactor.
+
+Other examples test different features of an estimator. For the
+discrete cascade of \cref{thm:cascade}, the compensated structure
+function $S_p/\ell^{\zeta_p}$ is periodic in $\log\ell$ with period
+$\log\lambda$. The endpoints of a fitting interval can therefore lie
+at different positions within the cascade steps. For the Burgers sawtooth,
+\cref{prop:sawtooth} gives the structure functions at every
+separation and the exact correction to the third-order law.
+
+The breaking wave provides a test in which the velocity profile
+itself evolves. The limiting exponents and the leading coefficients
+at breaking are known at every positive order
+(\cref{thm:preshock}). For the cosine potential, the numerical
+evaluations in \cref{tab:check} allow a comparison of compensated
+moments at several separations with their limiting values.
+The estimates in \cref{fig:transition} also illustrate the effect
+of the logarithm at order $3/2$.
+
+In a transient flow the time of observation matters as much as the
+interval of separations. For example, at a nondegenerate breaking
+time the fourth-order exponent is $7/3$. At any fixed earlier time
+it is $4$, and at any fixed later time it is $1$.
+The structure functions at fixed separation pass continuously
+through the transition (\cref{prop:continuity}).
+For a single nondegenerate preshock, \cref{thm:similarity} gives a
+crossover separation of order $\abs{t-\tstar}^{3/2}$ for $p>3/2$.
+Comparisons at fixed $\ell/\abs{t-\tstar}^{3/2}$ separate this
+effect of temporal resolution from the change in the limiting
+exponents.
+
+In this flow the increments become intermittent before any energy is
+dissipated. At breaking the flatness
+already grows as $\ell^{-1}$, while $B_3(\ell)/\ell$ tends to zero
+and the energy equals its initial value. After breaking the flatness
+has the same power of $\ell$, while $B_3(\ell)/\ell$ tends to
+$-12\varepsilon$. Here $12\varepsilon$ is the sum of the cubed jump
+magnitudes, and for a piecewise smooth entropy solution $\varepsilon$
+is the rate of energy dissipation between shock interactions.
+
+Before breaking, the similarity limit followed by the limit
+$\xi\to\infty$ gives the compensated flatness at breaking
+(\cref{cor:simflat}). In this order of limits, the $\ell^{-1}$ scaling
+of the flatness appears before any singularity forms.
+A simultaneous measurement of flatness and the signed third moment
+can distinguish these stages of the evolution.
+
+\subsection{Directions for further work}
+
+The next step from one-scale statistics to a spatial field is to
+impose consistency between adjacent increments.
+\Cref{prop:onescale} gives an explicit family that violates this
+condition. For the constructed Kolmogorov family, sums of two adjacent
+increments at separation $\ell$ take values outside the support of the
+distribution at $2\ell$.
+
+A natural extension is to characterise the families of centred
+distributions that occur as the increment laws of a stationary
+ergodic random function on $\R$. One can prescribe a common bound
+on their supports and a third moment $-c\ell$ at each separation
+$0<\ell<1$. The increment identity in \cref{sec:onescale} gives a
+first condition on the joint distributions at neighbouring points.
+Ergodicity would allow a comparison with spatial averages along a
+single realisation.
+
+In three dimensions the corresponding problem concerns homogeneous
+isotropic incompressible velocity fields with finite mean kinetic
+energy. One objective is to determine which exponents in
+\cref{cor:char} occur for bounded longitudinal increments of such
+fields. A joint description of longitudinal and transverse
+increments would permit a comparison of their saturation at high
+orders. The measurements of \citet{exp} and the simulations of
+\citet{dns} suggest such saturation.
+
+For exact power laws a further problem is to characterise the pairs
+of functions $(A_p,\zeta_p)$ for which bounded increments satisfy
+\[
+  \E\abs{X_\ell}^{p}=A_p\,\ell^{\zeta_p}
+  \qquad(p>0,\ 0<\ell<1),
+\]
+with $A_p>0$ independent of separation. Real analyticity gives a
+necessary condition on the exponents (\cref{prop:analytic}).
+The Bernstein characterisation for unit prefactors provides a
+class against which to compare more general choices of $A_p$.
+
+The breaking-time analysis suggests an extension to scalar
+conservation laws with a strictly convex flux. The local form of
+the characteristic map provides a starting point for the
+calculation of the structure functions. For strictly hyperbolic,
+genuinely nonlinear systems, \citet{acg25} describe the local
+structure of nondegenerate shock formation. A corresponding
+calculation for the increments of individual physical variables
+would identify how their exponents depend on the characteristic
+family in which the shock forms.
+
+For viscous Burgers flow a natural objective is to obtain estimates
+at a fixed time near $\tstar$, uniform in the viscosity $\nu$.
+\Citet{cg23} constructed matched asymptotic expansions at
+nondegenerate shock formation, with an inner region of width
+proportional to $\nu^{3/4}$. The time-averaged estimates of
+\citet{borit} give a further point of comparison. The proposed
+calculation concerns the structure functions that follow from such
+expansions: how viscosity rounds the preshock and changes the
+logarithmic contribution at $p=3/2$. The inviscid similarity
+functions provide reference profiles for the competition between the
+viscous scale and $\abs{t-\tstar}^{3/2}$.
+
+Other models offer routes from dynamics to anomalous scaling.
+In the passive-scalar model of \citet{kraichnan}, perturbative
+calculations relate anomalous exponents to zero modes of the
+equations for scalar correlations \citep{scalar,modes}.
+Perturbative theories of stochastic shell models provide a
+nonlinear setting for this question \citep{mt,shell}.
+In each case the distribution of large increments offers a way
+to relate the dynamical calculation to the bounds in
+\cref{sec:events}.
+
+A further objective is to formalise the averaged four-fifths laws
+of \citet{four} and \citet{hpzz25}, together with the local energy
+balance of \citet{dr}. This would make the averaging operations
+and the order of the viscosity and separation limits explicit in
+the formal statements. A subsequent step would connect these laws
+to estimates of the concentration of the third absolute moment.

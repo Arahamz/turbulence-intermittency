@@ -1,0 +1,293 @@
+% sections/appD-formal.tex
+% Appendix D: the formal verification and its checks.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Formal verification}\label{sec:formal}
+
+This appendix describes the formal statements, their correspondence
+with the results of the paper and the checks of their proofs. In a
+formal proof, a program checks every inference against the rules of
+the logic and the definitions of the library.
+
+\subsection{Scope}
+
+We used Lean~4, version 4.36.0 \citep{lean4}, with the Mathlib library
+\citep{mathlib}. The 42 modules of \cref{tab:modules} contain
+22{,}087 lines, and a separate root file of 117 lines imports them.
+
+Every definition of the paper has a formal counterpart. Every numbered
+lemma, proposition, theorem and corollary has a formal proof. So have
+the further mathematical statements of the running text, the examples,
+the remarks and the figure captions, and \cref{tab:text} lists them.
+Statements quoted from other work, numerical evaluations and the
+heuristic scaling argument of \cref{sec:breakexp} lie outside this
+scope.
+
+A Lean declaration is a named definition or result. \Cref{app:map}
+gives the names of the declarations for each numbered result
+(\cref{tab:index}) and for each statement in the running text
+(\cref{tab:text}). \Cref{app:lean} reproduces 11 principal Lean
+statements.
+
+The curves of the figures, the entries of \cref{tab:check} and the
+fitted slopes of \cref{sec:numerics,sec:similarity} are evaluations of
+explicit formulae. The scripts of the repository compute them in
+30-digit arithmetic. These numerical evaluations illustrate the
+analytical results.
+
+Some formal statements differ in form from the text, for example in
+the bound of \cref{thm:realisation} and the probability space of
+\cref{cor:anomalous,thm:models}. \Cref{sec:encoding} describes these
+differences. The proofs in the text were written independently of the
+formal proofs.
+
+\begin{table}[ht]
+\caption{Modules of the Lean library. Files under \lean{Burgers/} are
+in the folder \lean{Intermittency/Burgers}.}
+\label{tab:modules}
+\centering\moduletablestyle
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{.56\textwidth}@{}}
+\toprule
+File & Lines & Content\\
+\midrule
+\lean{Scaling} & 357 & scaling exponents and their calculus (\cref{lem:calculus})\\
+\lean{Moments} & 483 & structure functions, H\"older and flux inequalities (\cref{lem:fixed})\\
+\lean{Universal} & 185 & necessary conditions (\cref{thm:constraints,cor:flatness})\\
+\lean{Exponents} & 369 & consequences of concavity (\cref{prop:convex})\\
+\lean{Realization} & 632 & the construction (\cref{thm:realisation,cor:char})\\
+\lean{Models} & 429 & model exponents and multiplier distributions (\cref{thm:models,prop:k62,cor:two})\\
+\lean{TailLaw} & 665 & tail law of the amplitude, examples of spectra (\cref{prop:tail,ex:spectra})\\
+\lean{SupportingLines} & 228 & supporting lines and the amplitude of the construction (\cref{sec:real})\\
+\lean{PowerLaws} & 180 & exact power laws at two separations (\cref{prop:analytic})\\
+\lean{Hausdorff} & 540 & the Hausdorff moment problem on $[0,1]$ (\cref{prop:bernstein})\\
+\lean{Bernstein} & 1{,}188 & exact power laws at every separation (\cref{prop:bernstein})\\
+\lean{OneScale} & 234 & one-scale statistics and velocity fields (\cref{prop:onescale})\\
+\lean{Concentration} & 391 & large increments and the third absolute moment (\cref{sec:events})\\
+\lean{Cascade} & 305 & multiplicative cascades (\cref{thm:cascade,cor:anomalous})\\
+\lean{BinaryCascade} & 340 & the binary cascade of \cref{fig:cascade}\\
+\lean{Burgers/Oleinik} & 454 & profiles with a shock (\cref{thm:shock})\\
+\lean{Regularity} & 360 & H\"older and Lipschitz profiles (\cref{prop:regular})\\
+\lean{Burgers/HopfLax} & 239 & Hopf--Lax selections (\cref{prop:hopflax})\\
+\lean{Burgers/ShockFormation} & 655 & excluded initial positions, breaking (\cref{thm:late,thm:early,thm:transition})\\
+\lean{Burgers/Characteristics} & 294 & single foot and gradient before breaking, periodic data (\cref{thm:early,thm:transition})\\
+\lean{Burgers/Sawtooth} & 329 & the sawtooth solution (\cref{prop:sawtooth})\\
+\lean{Burgers/Jumps} & 970 & jumps and the third-order law after breaking (\cref{prop:jumps})\\
+\lean{Burgers/EnergyBalance} & 472 & energy balance of piecewise smooth solutions (\cref{prop:jumps})\\
+\lean{Burgers/Cosine} & 307 & the cosine potential of the figures\\
+\lean{Burgers/Examples} & 237 & the shock of the cosine potential, the sawtooth increments (\cref{fig:hopflax,prop:sawtooth})\\
+\lean{Burgers/CubeRoot} & 72 & profiles with cube-root singularities\\
+\lean{Burgers/Breaking} & 781 & degenerate compression, continuity in time, steep gradients\\
+\lean{Burgers/Preshock} & 1{,}456 & the velocity at the breaking time (\cref{lem:preshock})\\
+\lean{Burgers/PreshockScaling} & 1{,}770 & structure functions of cube-root profiles (\cref{thm:preshock})\\
+\lean{Burgers/BreakingTime} & 305 & results at and across the breaking time (\cref{thm:transition,prop:degenerate,thm:preshock,prop:gradients,prop:continuity})\\
+\lean{Burgers/SimilarityProfiles} & 555 & the profiles $U_\pm$ of the cubic normal form\\
+\lean{Burgers/SimilaritySetting} & 573 & the setting of \cref{thm:similarity} and the scaled Hopf--Lax functional\\
+\lean{Burgers/SimilarityConvergence} & 427 & convergence of the rescaled velocity (\cref{thm:similarity})\\
+\lean{Burgers/SimilarityLimits} & 849 & limits of the similarity functions $\Phi_p^\pm$ (\cref{thm:similarity})\\
+\lean{Burgers/SimilarityBounds} & 667 & growth of the characteristic map near the preshock\\
+\lean{Burgers/SimilarityDomination} & 510 & uniform bounds on the rescaled increments\\
+\lean{Burgers/SimilarityCollapse} & 342 & selections and the collapse of the structure functions (\cref{thm:similarity})\\
+\lean{Burgers/SimilarityProperties} & 479 & properties of $U_\pm$ and $\Phi_p^\pm$ (\cref{sec:similarity})\\
+\lean{Burgers/Similarity} & 249 & similarity and flatness near the breaking time (\cref{thm:similarity,cor:simflat})\\
+\lean{Supplement} & 1{,}397 & statements of the running text, the examples and the remarks (\cref{tab:text})\\
+\lean{Complements} & 554 & further statements of the running text (\cref{tab:text})\\
+\lean{Remarks} & 258 & moment shares, logarithmic amplitude laws, characteristics (\cref{tab:text})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How the statements are encoded}\label{sec:encoding}
+
+\emph{Exponents.} For a function $f$ and a number $a$, the condition
+\lean{HasScalingExponent} states that $\log f(\ell)/\log\ell\to a$ as
+$\ell\to0^+$.
+Lean expresses this limit with the filter of right neighbourhoods of
+$0$. A property holds for small $\ell$ if it holds eventually along
+this filter, that is, for every $\ell$ in some interval $(0,\ell_0)$.
+
+Mathlib's logarithm is defined for every real argument, with
+$\log 0=0$ and $\log(-x)=\log x$, so the condition is defined for
+every real function. The rules for products and quotients require the
+functions to be nonzero for small $\ell$. The rule for real powers
+requires a base that is positive for small $\ell$, as in
+\cref{lem:calculus}.
+
+Real powers follow Mathlib's convention $0^0=1$. This makes $S_0\equiv1$,
+and it is the reason why the $\beta$-model exponents are stated for
+$p>0$.
+
+\emph{Moments.} Mathlib defines expectation through the Bochner
+integral, and it assigns the value zero to the integral of a function
+that is not integrable. The condition \lean{HasExponents} therefore
+has three parts. For small $\ell$ the variable $X_\ell$ is almost
+everywhere strongly measurable; for a real variable this means that it
+agrees almost everywhere with a measurable function. For each $p\ge0$ the function
+$\abs{X_\ell}^p$ is integrable for small $\ell$, in a range that may
+depend on $p$. Finally, $S_p$ has exponent $\zeta_p$. Nothing is
+assumed about the joint dependence on $\ell$ and the sample point.
+
+\emph{Existence statements.} The declaration \lean{exists_realization}
+gives the existence statement of \cref{thm:realisation} with an
+unspecified bound $M$. The declarations \lean{realization} and
+\lean{measurable_realization} give the explicit family
+$A\,Y_\ell Z_{s(\ell)}$ and its measurability, and
+\lean{abs_realization_le} gives the explicit bound $2A$ of the text.
+The formal version of \cref{cor:two} asserts a common bound for the
+two families. It records their measurability through
+\lean{HasExponents}, that is, at small separations.
+
+\emph{Tail law and exact power laws.} \Cref{prop:tail} concerns the
+amplitude $Y_\ell$, a function on the unit interval with the uniform
+distribution. The declaration \lean{tail_law} treats $h\ge0$ with
+$C(h)<\infty$, and \lean{tail_law_of_not_bddAbove} gives probability
+zero when $C(h)=\infty$. In \cref{prop:analytic} the two variables
+live on arbitrary measure spaces. In \cref{prop:bernstein}, the
+condition \lean{IsUnitPowerLaw} states that a probability measure on
+$[0,1]$ has the moments $\ell^{\zeta_p}$ for every $p>0$. The
+condition \lean{IsBernstein} states that $\zeta$ is smooth and
+nonnegative on $(0,\infty)$ with a completely monotone derivative.
+
+\emph{Spaces.} The unit cell is the interval $(0,1]$ with Lebesgue
+measure, that is, with the uniform distribution. The family of
+\cref{thm:realisation} is defined on its square.
+
+\Cref{thm:cascade} is proved for independent multipliers on an
+arbitrary probability space. \Cref{cor:anomalous,thm:models} are
+formalised for the canonical cascade, in which the multipliers are
+the coordinates of the countable product of the multiplier
+distribution. At a fixed scale ratio, \cref{thm:cascade} determines
+the structure functions from the moments $\E\abs{W}^{p/3}$ of one
+multiplier. The formal
+results therefore apply to independent multipliers with a common
+distribution on any probability space.
+
+\emph{Burgers flow.} Velocity profiles are functions on $\R$, and
+their increments are taken pointwise. \Cref{def:shock} therefore
+concerns the values of a specified representative of the velocity.
+
+A Hopf--Lax selection is any function $y$ with
+$\psi(y(x))+(x-y(x))^2/(2t)\le\psi(z)+(x-z)^2/(2t)$ for all $x$ and
+$z$. \Cref{thm:late,thm:early,thm:transition} assume the equivariance
+$y(x+1)=y(x)+1$ and hold for every such selection. The existence of
+an equivariant selection for continuous periodic potentials is a
+separate statement (\cref{prop:hopflax}(c)).
+
+The formal statements concern the solution defined by
+\cref{eq:hopflax}. For a potential that is the indefinite integral of
+a bounded initial velocity, this solution is the entropy solution of
+\cref{eq:burgers} \citep{evans}. The formal development proves the
+Hamilton--Jacobi equation at points of differentiability
+(\cref{prop:hopflax}(d)) and the statements about the explicit
+solution of \cref{prop:sawtooth}.
+
+The development also proves the energy balance of a periodic
+piecewise smooth solution at a time $t_0$ between shock interactions.
+Each period contains finitely many shock trajectories, differentiable
+at $t_0$. For times near $t_0$, the velocity between consecutive shocks
+agrees with a continuously differentiable function of position and
+time. At $t_0$ this function satisfies \cref{eq:burgers} on the closed
+interval between the two shocks. Each shock is compressive,
+$u_+\le u_-$, and moves with the Rankine--Hugoniot speed. The energy
+$\tfrac12\int_0^1u^2\dd x$ then has the time derivative
+$-\sum_k\abs{J_k}^3/12$ at $t_0$, which equals $-\varepsilon$ in the
+notation of \cref{prop:jumps}.
+
+In \cref{prop:jumps}(b) the selection is nondecreasing and
+equivariant. The rate $\varepsilon$ is one twelfth of the sum of
+$\abs{J_k}^3$ over the jumps $J_k$ in one period. Lean writes this sum
+over a countable set, and the averages over one period are integrals
+over $[0,1]$.
+
+\emph{The breaking time.} The structure \lean{PreshockData}
+(\cref{app:lean}) holds the hypotheses of \cref{sec:preshock}. These
+are a periodic potential with four continuous derivatives, the maximum
+compression $m>0$ and the nondegeneracy \cref{eq:nondeg} at each point
+of maximum compression. The velocity at $\tstar=1/m$ is defined through
+the inverse of the characteristic map $y\mapsto y+u_0(y)/m$. By
+\lean{P.eq_breakingInv}, every Hopf--Lax selection at $\tstar$ equals
+this inverse. The declaration \lean{P.hopfLaxVelocity_breakingInv}
+identifies the corresponding velocity with $u_0\circ F^{-1}$ of
+\cref{lem:preshock}(a).
+
+The points of maximum compression in one period enter as a finite
+injective enumeration.
+The structure \lean{CubeRootProfile} collects the local laws and the
+uniform bounds that the proofs of \cref{thm:preshock,prop:gradients}
+use, and \lean{P.cubeRootProfile} derives them from
+\lean{PreshockData}. In \cref{prop:continuity} the convergence at
+fixed separation holds for arbitrary Hopf--Lax selections, and the
+iterated limits use equivariant selections at the times $t>0$.
+
+\emph{Similarity near the breaking time.} The structure
+\lean{PreshockSetting} (\cref{app:lean}) holds the hypotheses of
+\cref{thm:similarity}, with one point of maximum compression in each
+period. The time is written as $1/m+\theta$, and the statements allow
+a different Hopf--Lax selection at each time, with no periodicity
+assumption. \lean{Similarity.countable\_setOf\_selection\_ne} shows
+that two selections at the same time differ at most on a countable
+set. The definition sets $\sigma_+(0)=0$, and
+\lean{Similarity.collapseFn\_congr\_of\_ne\_zero} shows that this
+value does not affect $\Phi_p^+$.
+
+Finiteness of the integral in \cref{eq:collapse} is stated as
+integrability, because Lean assigns the value zero to the integral of
+a function that is not integrable. The formal proof of
+\cref{thm:similarity} bounds the growth of the characteristic map
+from below. This avoids differentiating the selection.
+
+\emph{Running text.} Statements in the running text are formalised in
+the same way as the numbered results. Where the text quotes a decimal
+value of an exponent, the Lean statement uses the exact rational or
+closed-form value.
+
+\subsection{What has been checked}
+
+In the recorded run, \texttt{lake build} compiled the library against
+Mathlib without errors or warnings. The sources contain no
+\texttt{sorry}, which marks a missing proof, and no \texttt{axiom}
+declaration. They also contain no \texttt{native\_decide}, which would
+trust compiled code in place of the kernel.
+
+A script distributed with the sources collects the axioms on which
+each declaration in the namespace of the library depends and prints a
+report. The report covers 1{,}372 declarations whose names begin with
+\lean{Intermittency}, including declarations that Lean generates.
+Every reported dependency is one of \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. These are the three
+axioms of Mathlib's classical mathematics.
+
+Lean's front end, the elaborator, translates the source into formal
+expressions, and the kernel checks their types. Two further checks
+start from the compiled library and do not use the elaborator.
+
+Lean supplies the program \texttt{leanchecker}. It sends the
+declarations stored in a compiled module through the kernel again and
+rejects a declaration if its proof does not type-check. The program
+skips unsafe and partial declarations. The library contains neither.
+All 42 modules passed both \texttt{leanchecker} and its variant
+\texttt{leanchecker-paranoid}.
+
+For a check by different software, we exported 1{,}318 declarations of
+the library together with everything on which they depend,
+$65{,}703$ declarations in all. We selected the declarations of the
+library modules and excluded internal names and names that cannot be
+reconstructed from their printed form.
+
+The type checker nanoda \citep{nanoda} is an implementation of Lean's
+type theory written independently of the Lean kernel. It accepted the
+export, with a configuration that permitted only the three axioms
+above. \Citet{kernel} describes another independent implementation.
+
+Lean's kernel and nanoda therefore accept the exported formal
+statements, relative to the definitions and axioms of the development.
+The correspondence between these statements and the text can be
+checked by reading. \Cref{app:map} gives the names of the
+declarations, and \cref{app:lean} gives the exact wording of the
+principal statements.
+
+The script that checks \cref{app:map} used the same list of 1{,}318
+names. It found all 439 declaration names of the two tables of that appendix, with
+their abbreviated prefixes expanded, in the stated modules.
+These comprise 433 distinct names. This check confirms that each
+listed name exists in the stated module. We assessed completeness by
+reading the manuscript and matching each mathematical statement to its
+formal counterpart.

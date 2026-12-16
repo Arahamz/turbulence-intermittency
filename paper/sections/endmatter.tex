@@ -1,0 +1,36 @@
+% sections/endmatter.tex
+% Statements at the end of the paper.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\backsection[Declaration on the use of AI tools]{The author used the
+language models Claude Fable~5.2 and Claude Opus~5.5 (Anthropic)
+through Claude Code. These models helped with the Lean development,
+the plotting scripts for the figures, the verification scripts and
+the drafting of the manuscript. The author
+used the model gpt-6.3-astra (OpenAI), through Codex, to review the
+manuscript and to suggest changes of wording. All three models were
+used in December 2026. The Lean kernel and the
+independent checker nanoda checked every formal proof. The author
+checked the content of the paper and takes full responsibility for
+it.}
+
+\backsection[Declaration of interests]{The author reports no conflict
+of interest.}
+
+\backsection[Data availability statement]{The Lean sources, the Python
+scripts and the logs of a complete verification run are openly
+available at
+\href{https://github.com/Arahamz/turbulence-intermittency}{\nolinkurl{github.com/Arahamz/turbulence-intermittency}}.
+The file \texttt{README.md} of the repository explains how to reproduce the
+results, including the axiom audit and the kernel checks.
+
+All curves and numerical values follow from explicit formulae and
+deterministic calculations. Bisection gives the foot of a
+characteristic, Gauss--Legendre quadrature gives the integrals in one
+variable, and finite differences in the separation give the local
+slopes. For integrals over the real line, the tails are
+replaced by their leading asymptotic terms. The scripts in
+\texttt{analysis/verification} evaluate the explicit examples
+independently, in 30-digit arithmetic and with tanh--sinh quadrature
+for the Burgers integrals. They also check that every declaration
+named in \cref{app:map} exists in the stated module. Citations
+identify the experimental and simulation results of other studies.}

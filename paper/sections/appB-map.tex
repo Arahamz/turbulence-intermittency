@@ -1,0 +1,286 @@
+% sections/appB-map.tex
+% Appendix B: the results of the paper and the Lean declarations that state them.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Results and their Lean declarations}\label{app:map}
+
+\Cref{tab:index} lists, for each numbered result, the Lean
+declarations that state it. \Cref{tab:text} does the same for the
+statements in the running text, the examples, the remarks and the
+figure captions.
+
+Names omit the namespace \lean{Intermittency}.
+Further prefixes abbreviate namespaces. For the exponents, \lean{S.}
+stands for \lean{HasScalingExponent.}, \lean{H.} for
+\lean{HasExponents.}, \lean{F.} for \lean{FluxAdmissible.} and
+\lean{A.} for \lean{Admissible.}. For Burgers flow, \lean{Y.} stands
+for \lean{IsHopfLaxSelection.}, \lean{P.} for \lean{PreshockData.},
+\lean{C.} for \lean{CubeRootProfile.} and \lean{G.} for
+\lean{Similarity.PreshockSetting.}. The files whose names follow the
+separator \lean{B/} are in the subdirectory \lean{Burgers}.
+
+\newlength{\mapcolA}
+\newlength{\mapcolB}
+{\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.03}%
+\fontsize{8}{9.5}\selectfont
+\settowidth{\mapcolA}{Proposition 7.10}%
+\settowidth{\mapcolB}{\ttfamily B/SimilarityConvergence}%
+\renewcommand{\_}{\textunderscore\penalty200\relax}%
+\begin{longtable}{@{}l>{\ttfamily}l>{\ttfamily\raggedright\arraybackslash}p{\dimexpr\linewidth-\mapcolA-\mapcolB-4\tabcolsep\relax}@{}}
+\caption{\small Numbered results and the declarations that state them.}\label{tab:index}\\
+\toprule
+Result & \normalfont File & \normalfont Declarations\\
+\midrule
+\endfirsthead
+\toprule
+Result & \normalfont File & \normalfont Declarations\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cref{lem:calculus}&Scaling&S.unique, hasScalingExponent\_rpow, S.mul, S.div, S.rpow\_const, S.le\_of\_le,
+S.nonneg\_of\_le, S.tendsto\_atTop\_of\_neg, hasScalingExponent\_of\_bounds\_log,
+hasScalingExponent\_sum\_rpow\\
+\cref{lem:fixed}&Moments&absMoment\_interp\_le, absMoment\_three\_sq\_le, absMoment\_ge\_of\_fourFifths,
+absMoment\_ge\_of\_fourFifths\_of\_bounded\\
+\cref{thm:constraints}&Universal&H.zero, H.concaveOn, H.monotoneOn\_of\_moments\_bounded,
+H.monotoneOn\_of\_bounded, H.three\_le\_one\_of\_flux, H.three\_eq\_one\\
+\cref{prop:convex}&Exponents&F.le\_k41, F.cross\_order, F.le\_k41\_sub\_of\_two, A.k41\_le, A.le\_k41, A.bowtie,
+bowtie\_sharp, A.eq\_k41\_of\_eq\_low, A.eq\_k41\_of\_eq\_high, A.lt\_k41\_of\_gt\_low,
+A.anomaly\_linear\_growth, eq\_const\_of\_two\_constraints\\
+\cref{cor:flatness}&Universal&H.flatness\_tendsto\_atTop, H.flatness\_tendsto\_atTop\_of\_flux\\
+&Moments&hyperflatness\_tendsto\_atTop\\
+\addlinespace
+\cref{thm:realisation}&Realization&exists\_realization, realization\_hasExponents,
+measurable\_realization, abs\_realization\_le, integral\_realization,
+integral\_realization\_cube\\
+\cref{cor:char}&Realization&exponents\_characterization, HasExponents.constraints\\
+\cref{cor:two}&Models&exists\_k41\_and\_sheLeveque\\
+\cref{lem:moments}&Realization&exists\_supporting\_line, profileMoment\_bounds\\
+\cref{lem:sign}&Realization&integral\_comp\_signVariable, integral\_signVariable,
+integral\_signVariable\_cube, integral\_abs\_signVariable\_rpow\\
+\cref{prop:tail}&TailLaw&tail\_law, tail\_law\_of\_not\_bddAbove, tailExponent\_nonneg,
+tailExponent\_antitone, le\_mul\_add\_tailExponent,
+exists\_eq\_mul\_add\_tailExponent, isLeast\_mul\_add\_tailExponent,
+tail\_bounds\_realization\\
+\cref{prop:analytic}&PowerLaws&analyticOnNhd\_of\_exact\_power\_laws, analyticOnNhd\_integral\_abs\_rpow\\
+\cref{prop:bernstein}&Bernstein&exists\_unitPowerLaw\_iff, exists\_variable\_unitPowerLaw\_iff,
+IsBernstein.measureReal\_Ioi, IsUnitPowerLaw.measureReal\_Ioi,
+isUnitPowerLaw\_map, exists\_unitPowerLaw\_family,
+exists\_unitPowerLaw\_family\_hasExponents\\
+&Hausdorff&exists\_probabilityMeasure\_integral\_pow\_eq, measure\_eq\_of\_integral\_pow\_eq,
+negDiff\_integral\_pow\_nonneg\\
+\cref{prop:onescale}&OneScale&not\_forall\_k41\_increment\_law, not\_k41\_increment\_laws\\
+\addlinespace
+\cref{prop:exceed}&Concentration&scalingExponent\_le\_of\_measure\_ge, measureReal\_ge\_le\_of\_hasScalingExponent\\
+\cref{prop:concentration}&Concentration&scalingExponent\_le\_of\_flux\_concentration\\
+\cref{prop:active}&Concentration&scalingExponent\_ge\_of\_active\_set\\
+\cref{thm:finite}&Concentration&hasScalingExponent\_of\_finite\_multifractal\\
+\addlinespace
+\cref{thm:cascade}&Cascade&cascade\_structureFunction, cascade\_hasScalingExponent,
+cascade\_hasExponents, canonicalCascade\_hasExponents\\
+\cref{cor:anomalous}&Cascade&canonicalCascade\_three, one\_lt\_integral\_abs\_rpow,
+canonicalCascade\_anomalous\\
+\cref{thm:models}&Models&integral\_logNormalLaw, logNormalCascade\_hasScalingExponent,
+isProbabilityMeasure\_betaLaw, integral\_betaLaw,
+betaCascade\_hasScalingExponent, integral\_sheLevequeLaw,
+sheLevequeCascade\_hasScalingExponent, sheLevequeTau\_recursion,
+sheLevequeTau\_unique\\
+\cref{prop:k62}&Models&k62\_admissible, k62\_not\_monotoneOn, k62\_neg,
+k62\_not\_exponents\_of\_moments\_bounded, k62\_not\_exponents\_of\_bounded,
+sheLeveque\_admissible, sheLeveque\_monotone, k41\_lt\_sheLeveque,
+sheLeveque\_lt\_k41, sheLeveque\_four\_lt\\
+&Supplement&k62\_shape\\
+\addlinespace
+\cref{thm:shock}&B/Oleinik&structureFunction\_le\_of\_oleinik, structureFunction\_le\_of\_oleinik\_low,
+structureFunction\_ge\_of\_shock, integral\_increment\_cube\_le\_of\_oleinik\_shock,
+hasScalingExponent\_one\_of\_oleinik\_shock, flux\_of\_oleinik\_shock,
+flatness\_tendsto\_atTop\_of\_oleinik\_shock,
+structureFunction\_ge\_of\_oleinik\_periodic,
+hasExponents\_of\_oleinik\_shock\_periodic\\
+\cref{prop:regular}&Regularity&structureFunction\_le\_of\_holder, abs\_integral\_increment\_cube\_le\_of\_holder,
+not\_flux\_of\_holder, integral\_abs\_increment\_ge\_of\_lipschitz,
+hasExponents\_of\_lipschitz, flatness\_le\_of\_lipschitz\\
+&Supplement&tendsto\_structureFunction\_three\_div\_of\_holder\\
+\cref{prop:hopflax}&B/HopfLax&Y.monotone, Y.measurable, Y.oleinik, Y.sq\_le, Y.abs\_le,
+exists\_isHopfLaxSelection, exists\_isHopfLaxSelection\_periodic,
+hopfLaxVelocity\_periodic\\
+&B/ShockFormation&Y.value\_eq, Y.hasDerivAt\_value\_space, Y.hasDerivAt\_value\_time,
+Y.hamiltonJacobi, tendsto\_hopfLaxValue\_zero\\
+\cref{lem:omitted}&B/ShockFormation&Y.ne\_of\_gap, Y.ne\_of\_second\_difference\_lt\\
+\cref{lem:jump}&B/ShockFormation&exists\_jump\_of\_forall\_ne\\
+&B/HopfLax&hasShock\_of\_jump\\
+\cref{thm:late}&B/ShockFormation&burgers\_bifractal, exists\_burgers\_bifractal\\
+\cref{thm:early}&B/ShockFormation&Y.velocity\_eq\_initial, Y.lipschitz\_velocity, burgers\_before\_breaking\\
+\cref{thm:transition}&B/ShockFormation&burgers\_exponent\_transition\\
+&B/BreakingTime&burgers\_transition\_flatness\\
+\cref{prop:sawtooth}&B/Sawtooth&burgersSawtooth\_pde, burgersSawtooth\_shock, sawtooth\_structureFunction,
+sawtooth\_hasScalingExponent, sawtooth\_flatness\_tendsto\_atTop,
+burgersSawtooth\_energy, burgersSawtooth\_energy\_decay,
+burgersSawtooth\_third\_moment, burgersSawtooth\_flux\_law\\
+\cref{prop:jumps}&B/Jumps&tendsto\_structureFunction\_div\_of\_boundedVariationOn,
+tendsto\_integral\_increment\_cube\_div\_of\_boundedVariationOn,
+exists\_monotone\_sub\_of\_periodic, tendsto\_structureFunction\_div,
+tendsto\_integral\_increment\_cube\_div, hopfLaxVelocity\_monotone\_sub,
+jump\_hopfLaxVelocity\_nonpos, hopfLax\_tendsto\_integral\_increment\_cube\_div\_eq,
+shock\_energy\_loss\_rate\\
+\addlinespace
+\cref{prop:degenerate}&B/Breaking&burgers\_shock\_of\_degenerate\_compression\\
+&B/BreakingTime&burgers\_breaking\_of\_degenerate\_compression\\
+\cref{lem:preshock}&B/Preshock&breakingMap\_add\_one, P.strictMono\_breakingMap, P.surjective\_breakingMap,
+P.breakingMap\_breakingInv, P.breakingInv\_breakingMap, P.isHopfLaxSelection,
+P.eq\_breakingInv, P.hopfLaxVelocity\_breakingInv, P.finite\_minPoints,
+P.continuous\_breakingVelocity, P.periodic\_breakingVelocity,
+P.hasDerivAt\_breakingVelocity, P.continuousAt\_deriv\_breakingVelocity,
+P.tendsto\_increment\_ratio, P.tendsto\_deriv\_ratio, P.bounds,
+P.integral\_deriv\_breakingVelocity, P.cubeRootProfile,
+breakingVelocity\_cubeRootProfile\\
+&B/Breaking&C.holder\_exponent\_one\_third\\
+&B/BreakingTime&P.holder\_exponent\_one\_third\\
+\cref{thm:preshock}&B/PreshockScaling&cubeRootIntegral\_pos, C.tendsto\_structureFunction\_div\_rpow,
+C.integral\_abs\_deriv\_rpow\_pos, C.tendsto\_structureFunction\_three\_halves,
+C.tendsto\_structureFunction\_div\_rpow\_of\_lt,
+C.tendsto\_integral\_increment\_cube, C.hasExponents, C.tendsto\_mul\_flatness\\
+&B/Preshock&P.integral\_breakingVelocity\_sq\\
+&B/BreakingTime&P.structureFunctions\_at\_breaking, P.hasExponents\\
+\cref{prop:gradients}&B/Breaking&C.tendsto\_volume\_steep\_gradient\\
+&B/BreakingTime&P.tendsto\_volume\_steep\_gradient\\
+\cref{prop:continuity}&B/Breaking&burgers\_continuous\_in\_time\_of\_unique\\
+&B/BreakingTime&P.continuous\_in\_time, P.transition\_hypotheses, P.iterated\_limits\\
+\cref{thm:similarity}&B/Similarity&G.similarity\_before, G.similarity\_after\\
+&B/SimilarityConvergence&G.tendsto\_profile\_before, G.tendsto\_profile\_after\\
+&B/SimilarityCollapse&G.tendsto\_structureFunction\_before, G.tendsto\_structureFunction\_after,
+Similarity.countable\_setOf\_selection\_ne, Similarity.integral\_increment\_selection\_eq\\
+&B/SimilarityDomination&G.exists\_velocity\_cube\_bound\_before, G.exists\_velocity\_cube\_bound\_after\\
+&B/SimilarityBounds&G.charMap\_growth\_before, G.chord\\
+&B/SimilarityLimits&Similarity.tendsto\_collapseFn\_profileMinus\_atTop,
+Similarity.tendsto\_collapseFn\_profilePlus\_atTop, Similarity.tendsto\_collapseFn\_profileMinus\_zero,
+Similarity.tendsto\_collapseFn\_profilePlus\_zero\\
+\cref{cor:simflat}&B/Similarity&G.tendsto\_flatness\_before, G.tendsto\_flatness\_after,
+Similarity.tendsto\_flatnessRatio\_profileMinus\_atTop, Similarity.tendsto\_flatnessRatio\_profilePlus\_atTop,
+Similarity.tendsto\_flatnessRatio\_profilePlus\_zero, Similarity.tendsto\_flatnessRatio\_profileMinus\_zero\\
+\end{longtable}}
+
+{\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.03}%
+\fontsize{8}{9.5}\selectfont
+\settowidth{\mapcolB}{\ttfamily B/SimilarityConvergence}%
+\renewcommand{\_}{\textunderscore\penalty200\relax}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\ttfamily}l>{\ttfamily\raggedright\arraybackslash}p{\dimexpr.76\linewidth-\mapcolB-4\tabcolsep\relax}@{}}
+\caption{\small Statements in the running text, the examples, the remarks and the figure captions, and the declarations that state them.}\label{tab:text}\\
+\toprule
+Statement & \normalfont File & \normalfont Declarations\\
+\midrule
+\endfirsthead
+\toprule
+Statement & \normalfont File & \normalfont Declarations\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Share of $S_p$ from increments of magnitude at least $a>0$, nondecreasing in $p$ for finite positive moments (\cref{sec:intro})&Remarks&setIntegral\_share\_le\\
+Flux bound from a nonzero limit of $\E X_\ell^3/\ell$; $\Prob(X_\ell\ne0)>0$ and $S_p(\ell)>0$ (\cref{sec:setting})&Complements&eventually\_mul\_le\_abs\_of\_tendsto\_div, flux\_bound\_of\_tendsto,
+H.three\_le\_one\_of\_tendsto\_flux, eventually\_not\_ae\_zero\_of\_flux,
+eventually\_structureFunction\_pos\_of\_flux\\
+\cref{rem:numbers}&Supplement&FluxAdmissible.bounds\_of\_two\_eq, zetaSix\_spec,
+exists\_sixthOrder\_exponent, sixthOrder\_exponent\_mem, sixthOrder\_exponents\_eq,
+saturationExample\_spec, exists\_realization\_saturationExample\\
+$S_3(\ell)/(c\ell)\to\infty$ for $\zeta_3<1$ (after \cref{cor:char})&Supplement&tendsto\_absThird\_div\_flux\\
+$\zeta^{\mathrm{SL}}_6=16/9$ and the flatness of the three families (after \cref{cor:two})&Supplement&sheLeveque\_strictConcaveOn, sheLeveque\_six, k41\_sub\_sheLeveque\_six,
+flatness\_realization\_k41, flatness\_realization\_minOne, tendsto\_mul\_flatness\_minOne,
+tendsto\_flatness\_realization\_sheLeveque, flatness\_three\_families\\
+\cref{eq:flatness-bound}&TailLaw&absMoment\_four\_le\_of\_flux, flatness\_le\_of\_flux\\
+Supporting lines, the function $G$ and the law of $\tau(u)$ (\cref{sec:real}, \cref{fig:overview,fig:realisation})&SupportingLines&isClosed\_dominatingSlopes, mem\_dominatingSlopes\_of\_le, dominatingSlopes\_eq\_Ici,
+sInf\_dominatingSlopes\_le\_of\_le, antitoneOn\_sInf\_dominatingSlopes, antitoneOn\_profile,
+antitoneOn\_profile\_Ioc, unitMeasure\_le\_log\_div\_log, unitMeasure\_real\_le\_log\_div\_log,
+isLeast\_add\_mul\_sInf\_dominatingSlopes\\
+&Realization&dominatingSlopes\_mono, sInf\_mem\_dominatingSlopes, profile\_nonneg,
+profile\_le\_one, measurable\_profile\\
+Moments and skewness $-s/\sqrt2$ of $Z_s$ (after \cref{lem:sign})&Complements&integral\_comp\_signVariable\_of\_abs\_le, integral\_signVariable\_sq,
+integral\_signVariable\_cube\_of\_abs\_le, skewness\_signVariable\\
+\cref{ex:spectra}&TailLaw&tailExponent\_k41, not\_bddAbove\_tailValues\_k41, profile\_k41,
+tailExponent\_betaModel, not\_bddAbove\_tailValues\_betaModel, profile\_betaModel,
+tailExponent\_min\_one, profile\_min\_one, tailExponent\_sheLeveque,
+tailExponent\_sheLeveque\_of\_ge, not\_bddAbove\_tailValues\_sheLeveque,
+tailExponent\_sheLeveque\_one\_ninth, profile\_sheLeveque\_le,
+unitMeasure\_profile\_sheLeveque\_eq\\
+\cref{eq:tail-increment}&Complements&tail\_realization\_eq\\
+$M_1=\ell(1+\abs{\log\ell})$, its exponent and its local slope (\cref{sec:tail,sec:practice})&TailLaw&profileMoment\_min\_one\\
+&SupportingLines&hasScalingExponent\_profileMoment\_min\_one, logCorrected\_local\_slope\_rpow,
+profileMoment\_min\_one\_local\_slope, profileMoment\_min\_one\_local\_slope\_lt\_one\\
+Consequences of \cref{prop:analytic}&PowerLaws&differentiableAt\_of\_exact\_power\_laws,
+not\_eqOn\_min\_one\_of\_exact\_power\_laws, eq\_of\_eqOn\_Icc\_of\_exact\_power\_laws\\
+Completely monotone $\mathrm{e}^{-\lambda\zeta}$ and Bernstein functions (after \cref{prop:bernstein})&Bernstein&isBernstein\_iff\_forall\_isCompletelyMonotone\_exp,
+isBernstein\_of\_forall\_isCompletelyMonotone\_exp, IsBernstein.isCompletelyMonotone\_exp\\
+Bernstein models and counterexamples (\cref{sec:exact})&Bernstein&isBernstein\_models, isBernstein\_affine\_add\_exp,
+isBernstein\_k41, isBernstein\_betaModel, isBernstein\_sheLeveque, not\_isBernstein\_k62,
+not\_isBernstein\_of\_not\_differentiableAt, not\_isBernstein\_min\_one,
+isUnitPowerLaw\_sheLeveque, IsUnitPowerLaw.eq\_map\_mul, exists\_sheLeveque\_family\\
+Convolution $\mu_{\lambda+\lambda'}=\mu_\lambda*\mu_{\lambda'}$ of the logarithmic amplitude laws (after \cref{prop:bernstein})&Remarks&IsUnitPowerLaw.logLaw\_mul\\
+Identity $\delta_{2\ell}u(x)=\del u(x)+\del u(x+\ell)$ for adjacent increments (\cref{sec:models,sec:onescale})&OneScale&increment\_double\\
+Exceedance probabilities and $C(h)$ (after \cref{prop:exceed})&Supplement&measureReal\_ge\_le\_of\_isLUB, measureReal\_ge\_le\_of\_bddAbove,
+measureReal\_ge\_le\_of\_not\_bddAbove\\
+$\kappa\le1$ and a family that attains the bound (after \cref{prop:concentration})&Supplement&concentration\_exponent\_le\_one, betaModel\_eq\_concentration\_bound,
+exists\_concentrated\_realization\\
+Fraction of $S_3$ at least $c/C_3$ (after \cref{prop:concentration})&Complements&eventually\_div\_le\_setIntegral\_div\_structureFunction\\
+Lower bound on the contribution of $A_\ell$ to $S_p$ for $p\ge3$, nondecreasing in $\kappa$ (after \cref{prop:concentration})&Remarks&setIntegral\_rpow\_ge\_of\_concentration, concentration\_bound\_mono\\
+Two-sided bounds $c'\ell^{\zeta_p}\le S_p(\ell)\le C'\ell^{\zeta_p}$ for finitely many amplitude classes, which exclude a factor $\abs{\log\ell}$ (after \cref{thm:finite})&Supplement&finite\_multifractal\_bounds, not\_tendsto\_log\_correction\_of\_bounds, finite\_multifractal\_not\_log\_corrected\\
+Shock crossings as rare events with $\kappa=1$ (\cref{sec:intro})&Complements&HasShock.increment\_le, HasShock.rpow\_le\_abs\_increment,
+HasShock.exists\_flux\_concentration, HasShock.scalingExponent\_le\_one\\
+Binary cascade of \cref{fig:cascade}&BinaryCascade&binaryDigit, binaryMultiplier, unitMeasure\_binaryDigit\_eq\_zero,
+unitMeasure\_binaryDigit\_eq\_one, iIndepFun\_binaryDigit, iIndepFun\_binaryMultiplier,
+integral\_binaryMultiplier, map\_binaryMultipliers\\
+Staircases and third moments of cascades (after \cref{thm:cascade})&Supplement&cascade\_structureFunction\_eq\_rpow, cascadeDepth\_rpow\_neg,
+cascade\_structureFunction\_rpow\_neg, cascade\_compensated\_div\_lam, cascade\_third\_order\\
+$\beta$-model exponents (after \cref{thm:models})&Supplement&betaModel\_spec, exists\_realization\_betaModel, betaModel\_strictAntiOn,
+betaModel\_not\_monotoneOn, betaModel\_not\_exponents\_of\_bounded\\
+Log-normal exponents for $\mu=0.2$ and the log-normal cascade (after \cref{prop:k62})&Supplement&k62\_one\_fifth, logNormalCascade\_tendsto\_atTop\\
+Constant velocity along a characteristic of a smooth solution; characteristic lines from a compressive pair of points meet at a positive time (\cref{sec:burgers})&Remarks&hasDerivAt\_comp\_characteristic, eq\_of\_characteristic\_curve,
+characteristics\_meet\\
+Zero mean of the initial velocity whose integral is a periodic potential (\cref{sec:models})&Remarks&integral\_eq\_zero\_of\_periodic\_potential\\
+Single foot and velocity gradient before breaking (after \cref{thm:early})&B/Characteristics&strictMono\_characteristic, eq\_of\_isMinimiser, Y.eq\_of\_lt\_breaking,
+Y.hasDerivAt\_velocity, Y.hasDerivAt\_velocity\_of\_max\_compression,
+tendsto\_max\_compression\_gradient\\
+Breaking time $1/m$ of smooth nonconstant periodic data (\cref{sec:intro,sec:preshock})&B/Characteristics&exists\_max\_compression, smooth\_exponent\_transition\\
+After \cref{thm:transition}&B/ShockFormation&burgers\_before\_breaking, Y.lipschitz\_velocity\\
+&Regularity&abs\_integral\_increment\_cube\_le\_of\_holder\\
+Cosine potential (\cref{fig:hopflax} and after \cref{thm:transition})&B/Cosine&neg\_one\_le\_deriv\_cosineVelocity, deriv\_cosineVelocity\_eq\_neg\_one\_iff,
+cosine\_exponent\_transition, cosine\_bifractal\_threshold, cosine\_bifractal\_threshold\_le,
+cosine\_bifractal, cosine\_two\_minimisers\\
+&B/Examples&cosine\_isMinimiser\_pos, cosine\_isMinimiser\_neg, cosine\_selection\_pos,
+cosine\_selection\_neg, cosine\_exists\_shock, cosine\_velocity\_drop, cosine\_hasShock\\
+After \cref{prop:sawtooth}&Supplement&tendsto\_sawtooth\_one\_div, tendsto\_sawtooth\_div, analyticOnNhd\_sawtooth\_moments,
+analyticOnNhd\_sawtooth\_structureFunction, not\_differentiableAt\_minOne\\
+&Complements&structureFunction\_increment\_const\_mul, structureFunction\_increment\_div\_const,
+tendsto\_sawtooth\_div\_const\_one\_div, tendsto\_sawtooth\_div\_const\_div,
+tendsto\_burgersSawtooth\_one\_div, tendsto\_burgersSawtooth\_div\\
+Increments of the sawtooth at time $t$ (\cref{sec:events} and \cref{fig:sawtooth})&B/Examples&integral\_comp\_increment\_burgersSawtooth,
+measureReal\_increment\_burgersSawtooth, unitMeasure\_increment\_burgersSawtooth\_ramp,
+unitMeasure\_increment\_burgersSawtooth\_shock\\
+Energy balance of a piecewise smooth solution; $\varepsilon$ as its dissipation rate (after \cref{prop:jumps})&B/EnergyBalance&energy\_flux\_identity, hasDerivAt\_intervalIntegral\_moving,
+hasDerivAt\_energy\_pieces, hasDerivAt\_energy\_piecewise, tendsto\_shockRight,
+tendsto\_shockLeft, hasDerivAt\_energy\_piecewise\_of\_lax\\
+Cosine potential (\cref{sec:preshock})&B/Preshock&preshockData\_cos, minPoints\_cos, coeff\_cos, cubeRootProfile\_cos\\
+&B/Cosine&cosine\_preshock\_coefficients\\
+After \cref{thm:preshock}&B/PreshockScaling&min\_one\_le\_min\_one\_add\_div\_three, concaveOn\_min\_one\_add\_div\_three,
+monotone\_min\_one\_add\_div\_three, min\_one\_add\_div\_three\_three,
+C.eventually\_integral\_increment\_cube\_neg, C.not\_exists\_flux\_bound,
+C.flatness\_limit\_pos, C.tendsto\_flatness\_atTop,
+C.tendsto\_structureFunction\_three\_halves\_div\_rpow\_atTop,
+C.not\_exists\_structureFunction\_three\_halves\_le\\
+&Supplement&minOne\_le\_min\_one\_add\_third, min\_one\_add\_third\_spec, finite\_multifractal\_bounds,
+not\_tendsto\_log\_correction\_of\_bounds, finite\_multifractal\_not\_log\_corrected\\
+Two-class transform at breaking&TailLaw&tailExponent\_preshock\\
+Local exponent of $A\ell^{3/2}(\abs{\log\ell}+K)$ (\cref{sec:numerics})&Supplement&logCorrected\_local\_slope, logCorrected\_local\_slope\_of\_mem\_Ioo\\
+Two-separation slopes near the breaking time (\cref{sec:continuity})&Complements&tendsto\_div\_comp\_mul\_of\_tendsto\_div\_rpow,
+tendsto\_two\_scale\_slope\_of\_tendsto\_div\_rpow, P.tendsto\_structureFunction\_ratio,
+P.tendsto\_two\_scale\_slope, P.eventually\_structureFunction\_pos,
+P.two\_scale\_slope\_continuous\_in\_time\\
+Profiles and similarity functions (\cref{sec:similarity})&B/SimilarityProperties&Similarity.sigmaMinus\_isRoot,
+Similarity.sigmaPlus\_isRoot, Similarity.profilePlus\_jump, Similarity.tendsto\_profilePlus\_left,
+Similarity.tendsto\_profilePlus\_right, Similarity.profilePlus\_zero, Similarity.collapseFn\_congr\_of\_ne\_zero,
+Similarity.isEquivalent\_profileMinus, Similarity.isEquivalent\_profilePlus,
+Similarity.integrable\_profileMinus\_increment, Similarity.collapseFn\_profileMinus\_pos,
+Similarity.collapseFn\_profilePlus\_pos, Similarity.integrable\_cbrt\_increment,
+Similarity.integral\_cbrt\_increment\_pos, Similarity.integrable\_deriv\_profileMinus,
+Similarity.integral\_deriv\_profileMinus\_pos\\
+&B/SimilarityLimits&Similarity.integrable\_profilePlus\_increment\\
+\end{longtable}}

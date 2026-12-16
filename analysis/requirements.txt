@@ -1,0 +1,7 @@
+# analysis/requirements.txt
+# Python packages for the figures (numpy, matplotlib) and the verification (mpmath, sympy).
+# Author: Arash Hamzehloo, ETH Zurich, 2026
+numpy>=2.0
+matplotlib>=3.9
+mpmath>=1.3
+sympy>=1.13

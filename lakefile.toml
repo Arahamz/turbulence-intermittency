@@ -1,0 +1,21 @@
+# lakefile.toml
+# Lake configuration of the Intermittency library: the package, the Lean options used by
+# every module, and Mathlib pinned to the release v4.36.0 that matches lean-toolchain.
+# Author: Arash Hamzehloo, ETH Zurich, 2026
+
+name = "Intermittency"
+version = "0.1.0"
+defaultTargets = ["Intermittency"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Intermittency"

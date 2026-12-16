@@ -1,0 +1,479 @@
+% sections/sec6-burgers.tex
+% Section 6: Burgers flow before and after breaking, shocks and the third-order law.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Burgers flow before and after breaking}\label{sec:burgers}
+
+The inviscid Burgers equation in conservation form,
+\begin{equation}\label{eq:burgers}
+  \partial_tu+\partial_x\bigl(\tfrac12u^2\bigr)=0,
+\end{equation}
+is the simplest model of a wave that steepens into a shock. In smooth
+regions it reads $\partial_tu+u\,\partial_xu=0$. Along a
+characteristic, a curve with $\dd x/\dd t=u$, the value of $u$ stays
+constant while the solution remains smooth. In a region of
+compression, faster characteristics approach slower ones, so the
+profile steepens and the characteristic lines meet after a finite
+time. When $u$ is a fluid velocity, the characteristics are the paths
+of fluid particles.
+Related equations for the characteristic speed govern simple waves in
+gas dynamics \citep{whitham}.
+
+In this flow the exponents follow from the dynamics. Before and after
+breaking, two properties of the periodic solutions considered here
+determine them. One is a one-sided bound on velocity increments. The
+other is Lipschitz continuity before breaking or a shock after
+breaking.
+
+For periodic profiles we take the period as the reference length, so
+that the period is one. We first consider a measurable profile
+$u\colon\R\to\R$, which need not be periodic. We average its
+increments over $x\in(0,1]$ with the uniform distribution. The family
+of \cref{def:family} is then the increment
+\[
+  X_\ell(x)=\del u(x)=u(x+\ell)-u(x),\qquad
+  S_p(\ell)=\int_0^1\abs{u(x+\ell)-u(x)}^p\dd x .
+\]
+For a periodic profile these integrals are spatial averages over one
+period at a fixed time, as in a measurement along a line in a single
+realisation.
+
+In the estimates below, $U$ is a bound on the velocity and $L$ is a H\"older or
+Lipschitz constant. They are not the reference scales of
+\cref{sec:setting}.
+
+\subsection{Profiles with a shock and regular profiles}
+
+\begin{definition}\label{def:shock}
+The function $u$ has a \emph{shock} of strength $J_0>0$ and radius
+$r>0$ at $x_0$ if $u(b)-u(a)\le-J_0$ whenever
+$x_0-r<a<x_0<b<x_0+r$.
+\end{definition}
+
+Here $J_0$ is a lower bound on the velocity drop across the
+neighbourhood of $x_0$. It need not equal the magnitude of the jump at
+$x_0$.
+
+\begin{theorem}[profile with a shock]\label{thm:shock}
+Let $\abs{u}\le U$. Suppose that $u(x+\ell)-u(x)\le K\ell$ for all
+$x$ and all $\ell\ge0$, with $K\ge0$. Let $u$ have a shock of
+strength $J_0$ and radius $r$ at a point $x_0\in(0,1]$.
+\begin{enumerate}
+\item[\textup{(a)}] For all $\ell\ge0$,
+  $S_p(\ell)\le(2U)^{p-1}\,2(K+U)\,\ell$ if $p\ge1$ and
+  $S_p(\ell)\le\bigl(2(K+U)\ell\bigr)^{p}$ if $0\le p\le1$.
+\item[\textup{(b)}] For $0<\ell<r$ with $\ell\le x_0$,
+  \[
+    S_p(\ell)\ge J_0^{p}\ell\quad(p\ge0)\qquad\text{and}\qquad
+    \int_0^1(\del u)^3\dd x\ \le\ K^3\ell^3-J_0^3\ell .
+  \]
+\item[\textup{(c)}] Consequently $S_p$ has scaling exponent $1$ for
+  every $p\ge1$, the signed third moment is at most $-(J_0^3/2)\,\ell$ for
+  small $\ell$, and $S_4(\ell)/S_2(\ell)^2\to\infty$.
+\item[\textup{(d)}] If in addition $u$ is $1$-periodic and $K>0$,
+  then $S_p(\ell)\ge(J_0/2)K^{p-1}\ell^{p}$ for $0<p\le1$ and $\ell$ as
+  in \textup{(b)}, and the increments have exponents
+  \[
+    \zeta_p=\min(p,1)\qquad(p\ge0).
+  \]
+\end{enumerate}
+\end{theorem}
+
+The proof is in \cref{app:burgers}. Pairs of points that straddle the
+shock have increments of at most $-J_0$, and they fill a set of length
+$\ell$. This gives $S_p\ge J_0^p\ell$ and the signed third moment of
+order $-\ell$. Periodicity makes the mean increment vanish, so the
+positive increments balance the drop across the shock. Each of them is
+at most $K\ell$, and these many small increments set the exponents
+below order one. A single shock therefore fixes all exponents above order one,
+whatever the smooth part of the profile.
+
+\begin{proposition}[regular profiles]\label{prop:regular}
+Let $L\ge0$.
+\begin{enumerate}
+\item[\textup{(a)}] If $\abs{u(x)-u(y)}\le L\abs{x-y}^{\alpha}$ for
+  all $x,y$, with $\alpha>0$, then $S_p(\ell)\le(L\ell^{\alpha})^p$
+  for $p\ge0$ and
+  $\bigabs{\int_0^1(\del u)^3\dd x}\le L^3\ell^{3\alpha}$. If
+  $\alpha>1/3$, then $S_3(\ell)/\ell\to0$ as $\ell\to0$, so that a
+  flux bound \cref{eq:flux} requires $\alpha\le1/3$.
+\item[\textup{(b)}] If $\abs{u(x)-u(y)}\le L\abs{x-y}$ for all
+  $x,y$ and $u(a)\ne u(b)$ for some $0\le a\le b\le1$, then
+  \[
+    \int_0^1\abs{\del u}\dd x\ \ge\ \ell\,\bigl(\abs{u(b)-u(a)}-2L\ell\bigr)
+    \qquad(\ell\ge0).
+  \]
+  The increments have exponents $\zeta_p=p$ for all $p\ge0$. For
+  small $\ell$, the flatness satisfies
+  $S_4(\ell)/S_2(\ell)^2\le\bigl(2L/\abs{u(b)-u(a)}\bigr)^4$.
+\end{enumerate}
+\end{proposition}
+
+Part (a) is a kinematic analogue of Onsager's regularity condition
+\citep{onsager49,cet}. Suppose that $S_3(\ell)\ge c\ell$ for small
+$\ell$, with $c>0$. If $\abs{u(x)-u(y)}\le L\abs{x-y}^\alpha$ for all
+$x$ and $y$, then $\alpha\le1/3$.
+
+\subsection{The Hopf--Lax solution}
+
+Let $\psi$ be the initial potential. For a bounded measurable initial
+velocity $u_0$, we take
+\[
+  \psi(x)=\psi(0)+\int_0^x u_0(s)\dd s .
+\]
+At positive times the entropy solution then agrees almost everywhere
+with $u=\partial_x\varphi$, where the potential $\varphi$ is given by
+the variational formula of \citet{hopf} and \citet{lax},
+\begin{equation}\label{eq:hopflax}
+  \varphi(x,t)=\inf_{z\in\R}\Bigl[\psi(z)+\frac{(x-z)^2}{2t}\Bigr]
+  \qquad(t>0).
+\end{equation}
+
+\Citet{evans} and \citet{burg} give accounts of this formula. For
+continuous bounded potentials it also defines a flow when $\psi'$ does
+not exist as a function. We take it as the definition of the flow.
+The formula is exact after shocks have formed and needs no
+regularisation, which is why we use it.
+
+\begin{figure}[t]
+\fig{fig5-hopflax}
+\caption{The Hopf--Lax solution for the potential
+$\psi(z)=\cos(2\pi z)/(4\pi^2)$, for which
+$u_0(z)=-\sin(2\pi z)/(2\pi)$ and the breaking time is $\tstar=1$.
+(a) Velocity $u(x,t)$ in colour and characteristics in black. The
+incoming characteristics are straight until they meet the shock at
+$x=0$. The open circle marks the preshock at $(0,\tstar)$, and the
+triangles mark the times shown in (c) and (d). (b) The function of $z$
+minimised in \cref{eq:hopflax} at $t=2$, for two positions. At $x=0$
+it has two minima of equal depth. At $x=0.08$ its global minimum
+lies in the right-hand well. The global minimiser switches wells as
+$x$ crosses the shock. (c) The foot $y(x,t)$ of the characteristic through $x$ at
+$t=1/2$ (blue), $1$ (black) and $2$ (orange). At $t=2$ the selected
+initial positions skip the shaded interval. (d) The velocity
+$u=(x-y)/t$ at the three times marked in (a). In (c) and (d), filled
+circles give the selected values at the shock and open circles the
+other one-sided limits; the selected minimiser at $x=0$ is positive.
+At each $(x,t)$ we solve
+$x=y+t\,u_0(y)$ by bisection on the branch that contains the
+minimiser.}
+\label{fig:hopflax}
+\end{figure}
+
+A \emph{Hopf--Lax selection} at time $t$ chooses a minimiser at each
+position. It is a function $y\colon\R\to\R$ such that $y(x)$ attains
+the infimum in \cref{eq:hopflax} for every $x$. The associated
+velocity is
+\[
+  u(x,t)=\frac{x-y(x)}{t}.
+\]
+When $\psi$ is differentiable, $y(x)$ is the foot of a characteristic
+that reaches $x$ at time $t$, that is, its initial position
+(\cref{fig:hopflax}).
+
+For a periodic potential we require the selection to respect the
+spatial period. A selection is \emph{equivariant} if $y(x+1)=y(x)+1$
+for all $x$. For a $1$-periodic potential this makes the velocity
+$1$-periodic. The theorems on exponents below hold for every
+equivariant selection.
+
+\begin{proposition}[properties of the Hopf--Lax solution]\label{prop:hopflax}
+Let $t>0$. In the statements about $y$, let $y$ be any Hopf--Lax
+selection at time $t$ and put $u=(x-y(x))/t$.
+\begin{enumerate}
+\item[\textup{(a)}] $y$ is nondecreasing, $u$ is measurable, and
+  $u(x+\ell)-u(x)\le\ell/t$ for all $x$ and $\ell\ge0$.
+\item[\textup{(b)}] If $\abs{\psi}\le B$, then
+  $(x-y(x))^2\le4Bt$ and $\abs{u}\le(4B/t)^{1/2}$.
+\item[\textup{(c)}] If $\psi$ is continuous and bounded, a Hopf--Lax
+  selection exists. If $\psi$ is also $1$-periodic, there is an
+  equivariant selection, and for every equivariant selection $u$ is
+  $1$-periodic.
+\item[\textup{(d)}] $\varphi(x,t)=\psi(y(x))+(x-y(x))^2/(2t)$. If
+  $\abs{\psi}\le B$, then $\partial_x\varphi=u$ wherever $\varphi$ is
+  differentiable in $x$, and $\partial_t\varphi=-u^2/2$ wherever
+  $\varphi$ is differentiable in $t$. Thus
+  $\partial_t\varphi+\tfrac12(\partial_x\varphi)^2=0$ wherever both
+  derivatives exist. If $\psi$ is continuous and bounded, then
+  $\varphi(x,t)\to\psi(x)$ as $t\to0^+$.
+\end{enumerate}
+\end{proposition}
+
+The one-sided bound in (a) is the entropy condition of
+\citet{oleinik} with constant $K=1/t$. At a fixed time $t>0$ the
+velocity may jump downwards across a shock, but its increase over any
+distance $\ell$ is at most $\ell/t$. The bound holds for every
+selection, with no regularity assumption on $\psi$, and part (c) gives
+sufficient conditions for existence. By \cref{thm:shock}, the
+exponents after breaking follow once a shock is present. For an
+equivariant selection, a shock is present when some initial position
+is not a value of $y$ (\cref{lem:jump}). \Cref{lem:omitted} gives two
+conditions that exclude a position from every Hopf--Lax selection.
+
+\begin{lemma}[initial positions excluded by the minimisation]\label{lem:omitted}
+Let $t>0$ and let $y$ be a Hopf--Lax selection at time $t$.
+\begin{enumerate}
+\item[\textup{(a)}] If $\psi$ is $1$-periodic and
+  $\psi(b)>\psi(a)+1/(8t)$, then $y(x)\ne b$ for all $x$.
+\item[\textup{(b)}] If
+  $\psi(y_0+s)+\psi(y_0-s)-2\psi(y_0)<-s^2/t$ for some $s$, then
+  $y(x)\ne y_0$ for all $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[a missing initial position implies a shock]\label{lem:jump}
+Let $y$ be nondecreasing with $y(x+1)=y(x)+1$ for all $x$, and
+suppose that some $y_0$ is not a value of $y$. Then there are
+$x_0\in(0,1]$ and $\Delta>0$ with $y(b)-y(a)\ge\Delta$ whenever
+$a<x_0<b$. For every $t>0$ the function $u=(x-y(x))/t$ therefore has
+a shock of strength $\Delta/(2t)$ and radius $\Delta/4$ at $x_0$.
+\end{lemma}
+
+In (a) of \cref{lem:omitted}, a sufficiently high potential at $b$
+makes the point $b$ more expensive than the nearest period copy of
+$a$. In (b), a sufficiently concave potential at $y_0$ makes at least
+one of the two neighbours $y_0\pm s$ cheaper than $y_0$. In both cases
+the minimising positions omit an initial position, and for an
+equivariant selection \cref{lem:jump} then gives a shock. The proofs
+are in \cref{app:burgers}.
+
+\subsection{Exponents before and after breaking}
+
+\begin{theorem}[late times]\label{thm:late}
+Let $\psi$ be bounded and $1$-periodic with $\psi(a)<\psi(b)$ for
+some $a,b$, and let
+\[
+  t>\frac{1}{8\,(\psi(b)-\psi(a))}.
+\]
+Let $y$ be an equivariant Hopf--Lax selection at time $t$ and
+$u=(x-y(x))/t$. Then the increments of $u$ have exponents
+$\zeta_p=\min(p,1)$ for all $p\ge0$, and the flatness
+$S_4(\ell)/S_2(\ell)^2$ tends to infinity. There is also $c>0$ with
+$\int_0^1(\del u)^3\dd x\le-c\ell$ for small $\ell$. If $\psi$ is
+continuous, such a selection exists.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:omitted}(a) the point $b$ is not a value of $y$, and by
+\cref{lem:jump} the velocity has a shock at some $x_0\in(0,1]$. By
+\cref{prop:hopflax}, $u$ is measurable, bounded, $1$-periodic and
+satisfies the one-sided bound with $K=1/t$. \Cref{thm:shock} gives
+the conclusions.
+\end{proof}
+
+\Cref{thm:late} applies to every bounded nonconstant periodic
+potential that admits an equivariant selection, so it covers rough
+initial data. Continuity of the potential ensures that such a
+selection exists. For a Lipschitz initial velocity that attains its
+maximum compression at a point of differentiability,
+\cref{thm:transition} below replaces the threshold by the breaking
+time.
+
+\begin{theorem}[before breaking]\label{thm:early}
+Let $\psi$ be differentiable with derivative $u_0$. Suppose that
+$\abs{u_0(a)-u_0(b)}\le L\abs{a-b}$ and
+$u_0(b)-u_0(a)\ge-m\,(b-a)$ for all $a\le b$, and that $u_0$ is not
+constant. Let $0<t$ with $tm<1$, let $y$ be an equivariant Hopf--Lax
+selection at time $t$ and put $u=(x-y(x))/t$. Then $u(x)=u_0(y(x))$,
+and the velocity is Lipschitz with constant $L/(1-tm)$. Its
+increments have exponents $\zeta_p=p$ for all $p\ge0$, and
+$S_4(\ell)/S_2(\ell)^2$ is bounded for small $\ell$.
+\end{theorem}
+
+Before breaking the characteristic map $y\mapsto y+t\,u_0(y)$ is
+strictly increasing, so each position has a single foot and the
+velocity is transported from it (\cref{app:burgers}). For smooth
+initial data the classical gradient formula along characteristics is
+$u_x=u_0'(y)/\bigl(1+t\,u_0'(y)\bigr)$ \citep{whitham,burg}. If
+$m=-\min u_0'>0$, this equals $-m/(1-tm)$ at a point of maximum
+compression, and it tends to $-\infty$ as $t\uparrow1/m$.
+
+\begin{theorem}[exponents on the two sides of the breaking time]\label{thm:transition}
+Let $\psi$ be bounded and differentiable with derivative $u_0$.
+Suppose that $\abs{u_0(a)-u_0(b)}\le L\abs{a-b}$ and
+$u_0(b)-u_0(a)\ge-m\,(b-a)$ for all $a\le b$, with $m>0$. Suppose
+also that $u_0$ is differentiable at some point $y_0$ with
+$u_0'(y_0)=-m$. Let $\tstar=1/m$. For $t>0$ let $y$ be an equivariant
+Hopf--Lax selection at time $t$ and $u=(x-y(x))/t$.
+\begin{enumerate}
+\item[\textup{(i)}] If $t<\tstar$, the increments of $u$ have
+  exponents $\zeta_p=p$ for all $p\ge0$, and the flatness
+  $S_4(\ell)/S_2(\ell)^2$ is bounded for small $\ell$.
+\item[\textup{(ii)}] If $t>\tstar$, they have exponents
+  $\zeta_p=\min(p,1)$ for all $p\ge0$, the flatness tends to
+  infinity as $\ell\to0$, and there is $c>0$ with
+  $\int_0^1(\del u)^3\dd x\le-c\ell$ for small $\ell$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is \cref{thm:early}; $u_0$ is not constant because
+$u_0'(y_0)\ne0$. (ii) Since $\psi'=u_0$ and $u_0'(y_0)=-m$,
+\[
+  \psi(y_0+s)+\psi(y_0-s)-2\psi(y_0)=-m\,s^2+o(s^2)\qquad(s\to0),
+\]
+and $m>1/t$, so the hypothesis of \cref{lem:omitted}(b) holds for
+small $s\ne0$. The initial position $y_0$ is therefore excluded,
+\cref{lem:jump} gives a shock, and \cref{thm:shock} applies as in the
+proof of \cref{thm:late}.
+\end{proof}
+
+Every exponent of order $p>1$ thus takes different values on the two
+sides of $\tstar$, and $\zeta_3$ drops from $3$ to $1$. Before
+$\tstar$ the velocity is Lipschitz, so the signed third moment is
+$O(\ell^3)$ by \cref{prop:regular}(a). After $\tstar$ it is at most
+$-c\ell$, with $c$ depending on $t$.
+
+At each fixed time before breaking, however large the gradient, the
+increments have the exponents $p$ of a smooth field. Once a shock
+forms, even a weak one fixes the exponent at every order above one.
+In a transient flow the measured exponents therefore depend on
+whether shocks are present at the time of measurement.
+
+We use the cosine potential of \cref{fig:hopflax} as the running
+example because it has one point of maximum compression per period,
+and this point is nondegenerate. Its preshock lies at $x=0$, and for
+every $t>1$ its shock lies there too. Its slope $u_0'$ attains the
+minimum $-1$ at the integers, so that $m=1$ and $\tstar=1$. The
+potential-gap condition of \cref{thm:late} guarantees shocks for
+$t>\pi^2/4$, and \cref{thm:transition} guarantees them for every
+$t>1$. \Cref{sec:preshock} treats the instant $t=\tstar$.
+
+\subsection{An exact solution}
+
+\begin{proposition}[sawtooth]\label{prop:sawtooth}
+Let $w(x)=x-\lfloor x\rfloor-\tfrac12$ and $u(x,t)=w(x)/t$ for
+$t>0$.
+\begin{enumerate}
+\item[\textup{(a)}] At every $(x,t)$ with $x$ not an integer, $u$ is
+  differentiable in $x$ and $t$ and
+  $\partial_tu+u\,\partial_xu=0$. At each integer, $u(\cdot,t)$ has
+  the left limit $1/(2t)$ and the right limit $-1/(2t)$, whose mean
+  is zero.
+\item[\textup{(b)}] For $0<\ell<1$ and real $p$,
+  \[
+    \int_0^1\abs{w(x+\ell)-w(x)}^p\dd x=(1-\ell)\,\ell^{p}+\ell\,(1-\ell)^{p}.
+  \]
+  For every $p\ge0$ this structure function has scaling exponent
+  $\min(p,1)$, and the flatness of the increments tends to infinity.
+\item[\textup{(c)}] The energy is
+  $\tfrac12\int_0^1u(x,t)^2\dd x=1/(24t^2)$, and it decays at the
+  rate $\varepsilon(t)=1/(12t^3)$.
+\item[\textup{(d)}] For $0<\ell<1$,
+  \[
+    \int_0^1\bigl(u(x+\ell,t)-u(x,t)\bigr)^3\dd x
+    =-12\,\varepsilon(t)\,\ell\,(1-\ell)(1-2\ell),
+  \]
+  so that the signed third moment divided by $\ell$ tends to
+  $-12\,\varepsilon(t)$ as $\ell\to0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $x\in(0,1-\ell)$ the increment of $w$ is $\ell$, and for
+$x\in(1-\ell,1)$ it is $\ell-1$. This gives (b), and (d) follows
+from $(1-\ell)\ell^3-\ell(1-\ell)^3=-\ell(1-\ell)(1-2\ell)$ and the
+factor $t^{-3}=12\,\varepsilon(t)$. Parts (a) and (c) are direct
+computations.
+\end{proof}
+
+The jump in (a) is downward, as the entropy condition requires. Its
+Rankine--Hugoniot speed is the mean of the two limits, which is zero
+\citep{evans}. In this solution the two contributions of
+\cref{thm:shock} are explicit, and so is the energy dissipated in the
+shock.
+
+For $w$, part (b) gives $S_1(\ell)/\ell\to2$ and
+$S_p(\ell)/\ell\to1$ for $p>1$. For $u=w/t$ these limits are $2/t$
+and $t^{-p}$. Part (d) is the exact third-order law of this solution.
+As $\ell\to0$, the coefficient of $\varepsilon\ell$ tends to $-12$,
+the Burgers counterpart of $-4/5$. At finite separation the factors
+$1-\ell$ and $1-2\ell$ remain (\cref{fig:sawtooth}).
+
+At each
+separation the structure function in (b) is an analytic function of
+$p$, while its exponent $\min(p,1)$ has a corner at $p=1$. This is
+consistent with \cref{prop:analytic}, because the prefactors in
+$(1-\ell)\ell^{p}+\ell(1-\ell)^{p}$ depend on the separation.
+
+\begin{figure}[t]
+\fig{fig6-sawtooth}
+\caption{The sawtooth solution of \cref{prop:sawtooth}. (a) Velocity
+at three times. At $x=1$, the filled dots give the selected velocities
+$-1/(2t)$ and the open dots the left limits $1/(2t)$. A pair of points at separation
+$\ell$ on one ramp, such as the marked pair, has the increment $\ell/t$. A pair that
+straddles a shock has the increment $-(1-\ell)/t$. (b) The exact
+structure functions of $w$ for $p=\tfrac12,1,2,4,6$. For $p>1$ they
+are asymptotic to $\ell$, and $S_1(\ell)\sim2\ell$. The dashed guides
+show the powers $\ell^{1/2}$ and $\ell$. (c) The ratio
+$-B_3(\ell)/(12\,\varepsilon\,\ell)$, where
+$B_3(\ell)=\int_0^1(\del u)^3\dd x$. It tends to one as $\ell\to0$,
+and the filled point at $\ell=0$ marks this limit.}
+\label{fig:sawtooth}
+\end{figure}
+
+\subsection{Jumps and the third-order law}\label{sec:jumps}
+
+For orders above one the leading coefficients of the structure
+functions are determined by the jumps. A $1$-periodic function of
+bounded variation is a difference $u=g-h$ of two nondecreasing
+functions with $g(x+1)=g(x)+c$ and $h(x+1)=h(x)+c$ for some $c$. Its
+jump at $x$ is $J(x)=u(x^+)-u(x^-)$, and its jumps in a period form a
+countable family $J_k=J(x_k)$.
+
+\begin{proposition}[jumps]\label{prop:jumps}
+Let $u$ be $1$-periodic and of bounded variation on a period, with
+jumps $J_k$ in a period.
+\begin{enumerate}
+\item[\textup{(a)}] For every $p>1$,
+  \[
+    \lim_{\ell\to0^+}\frac{S_p(\ell)}{\ell}=\sum_k\abs{J_k}^{p}
+    \qquad\text{and}\qquad
+    \lim_{\ell\to0^+}\frac1\ell\int_0^1(\del u)^3\dd x=\sum_kJ_k^{3}.
+  \]
+\item[\textup{(b)}] Let $t>0$ and let $y$ be nondecreasing with
+  $y(x+1)=y(x)+1$, for example an equivariant Hopf--Lax selection.
+  Then $u=(x-y(x))/t$ is of this form, all its jumps are negative, and
+  \[
+    \frac1\ell\int_0^1(\del u)^3\dd x\ \to\ -12\,\varepsilon,
+    \qquad \varepsilon=\frac1{12}\sum_k\abs{J_k}^3 .
+  \]
+\item[\textup{(c)}] For velocities $u_-$ and $u_+$ on the two sides of
+  a shock and its Rankine--Hugoniot speed $s=(u_-+u_+)/2$,
+  \[
+    s\,\Bigl[\frac{u^2}{2}\Bigr]-\Bigl[\frac{u^3}{3}\Bigr]
+    =\frac{(u_--u_+)^3}{12},
+    \qquad [f]=f(u_+)-f(u_-).
+  \]
+\end{enumerate}
+\end{proposition}
+
+The first identity in (a) is the one-dimensional case of a formula of
+\citet{poliakovsky18} for functions of bounded variation. The proof
+replaces $u$ by its right-continuous representative, which leaves the
+integrals unchanged. It then writes the increment as the measure of
+an interval, $\del u(x)=\mu((x,x+\ell])$, where $\mu$ is the
+distributional derivative. As
+$\ell\to0$, the measure of a short interval that contains $y$ tends to
+the atom $\mu(\{y\})$, and dominated convergence picks out the jumps
+(\cref{app:burgers}).
+
+Part (c) is the rate at which a shock removes the energy
+$\tfrac12\int u^2$ in a piecewise smooth entropy solution
+\citep{evans,whitham}. In smooth regions, multiplication of
+\cref{eq:burgers} by $u$ gives $\partial_t(u^2/2)+\partial_x(u^3/3)=0$.
+Energy is therefore lost only at shocks, each at the rate
+$\abs{J_k}^3/12$.
+
+In (b), $\varepsilon$ is defined by the jumps of the profile
+at a fixed time. For a piecewise smooth entropy solution, it is
+therefore the rate of energy dissipation per period between shock
+interactions. Part (b) is then the exact Burgers counterpart of the
+four-fifths law. The sawtooth has one shock per
+period with $\abs{J_k}=1/t$, and $\varepsilon=1/(12t^3)$ agrees with
+\cref{prop:sawtooth}(c).
+
+The leading coefficient of each structure function above order one
+thus measures a moment of the velocity jumps in a period. In a
+Hopf--Lax flow all jumps are downward, so their signed cubes add with
+the same sign. A shock with twice the velocity drop contributes eight
+times as much to the dissipation and to the leading signed third
+moment.

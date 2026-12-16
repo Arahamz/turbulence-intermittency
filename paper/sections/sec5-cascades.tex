@@ -1,0 +1,220 @@
+% sections/sec5-cascades.tex
+% Section 5: random multiplicative cascades and the classical models.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Random multiplicative cascades}\label{sec:cascade}
+
+Multiplicative cascades model the transfer of energy from large
+eddies to smaller ones. The refined similarity hypotheses of
+\citet{k62} and \citet{obukhov} motivate the scaling
+$(\ell\varepsilon_\ell)^{1/3}$ for an increment over the separation
+$\ell$. Here $\varepsilon_\ell$ is the dissipation rate averaged over a
+cell of size $\ell$. The cascade model represents it by a product of
+independent random multipliers, one for each step of scale ratio
+$\lambda>1$ \citep{mandelbrot,fsn,ms87}. \Citet{similar} tested the
+refined similarity hypothesis against simulation data. \Citet{kp}
+established convergence results for the associated random measures,
+and \citet{cascade} study the action of multiplicative cascades on
+measures.
+
+The cascade is the classical mechanism by which a physical model
+produces anomalous exponents. We keep a single branch of such a
+cascade, for which the structure functions are exact at every
+separation. The variables of this section are therefore amplitudes
+along one branch. Their joint distribution prescribes how an amplitude
+changes from one scale to the next, and they define no velocity field.
+This makes the
+link between the law of the multipliers and the exponents explicit.
+Let $W_0,W_1,\dots$ be random variables, let
+\[
+  n(\ell)=\Bigl\lfloor\frac{-\log\ell}{\log\lambda}\Bigr\rfloor
+  \qquad(0<\ell\le1)
+\]
+be the number of cascade steps completed at the scale $\ell$, and
+define
+\begin{equation}\label{eq:cascade}
+  X_\ell=\Bigl(\lambda^{-n(\ell)}\prod_{i<n(\ell)}\abs{W_i}\Bigr)^{1/3}.
+\end{equation}
+
+\begin{theorem}[exact structure functions]\label{thm:cascade}
+Let $\lambda>1$ and $p\ge0$, and let the $W_i$ be independent with
+$\E\abs{W_i}^{p/3}=m\in(0,\infty)$ for all $i$. Then
+\[
+  S_p(\ell)=\bigl(\lambda^{-p/3}\,m\bigr)^{n(\ell)}\qquad(0<\ell\le1),
+\]
+and $S_p$ has scaling exponent $p/3-\log m/\log\lambda$. If the $W_i$
+are independent with a common distribution such that
+$0<\E\abs{W}^{q}<\infty$ for all $q\ge0$, the family
+\cref{eq:cascade} has exponents
+\begin{equation}\label{eq:cascade-zeta}
+  \zeta_p=\frac p3-\log_\lambda\E\abs{W}^{p/3}\qquad(p\ge0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By independence
+$\E\prod_{i<n}\abs{W_i}^{p/3}=m^{n}$, which gives the formula for
+$S_p$. For $0<\ell<1$,
+$\log S_p(\ell)/\log\ell=n(\ell)\log(\lambda^{-p/3}m)/\log\ell$. As
+$\ell\to0$, $n(\ell)/\log\ell\to-1/\log\lambda$.
+\end{proof}
+
+For positive multipliers, $\log\E W^{p/3}$ in \cref{eq:cascade-zeta}
+is the cumulant generating function of $\log W$, evaluated at $p/3$.
+With $\zeta_p=p/3-\log m/\log\lambda$, the formula reads
+$S_p(\ell)=\lambda^{-\zeta_p n(\ell)}$. The structure functions are
+therefore staircases in $\ell$, constant between consecutive cascade
+scales. At $\ell=\lambda^{-n}$ they equal $\ell^{\zeta_p}$ exactly,
+and the compensated function $S_p(\ell)/\ell^{\zeta_p}$ is periodic
+in $\log\ell$ with period $\log\lambda$ (\cref{fig:cascade}(c)).
+\Cref{def:exponent} uses a
+logarithmic limit so that it applies to such staircases.
+
+The scale ratio sets the number of transfer steps between two
+scales. The multiplier law determines the fluctuations at each step.
+At a fixed scale ratio, independent multipliers with the same moments
+$\E\abs{W}^{p/3}$ give the same structure functions.
+
+\begin{figure}[t]
+\fig{fig4-cascade}
+\caption{Multiplicative cascades. (a) A cascade on the unit interval
+with $\lambda=2$. The $(i+1)$-th binary digit of a uniform $x$
+determines $W_i(x)$, which equals $1.4$ for the digit $0$ and $0.6$
+for the digit $1$. These multipliers are independent and have mean
+one. Row $n$, for $n=0,\dots,7$, shows the products
+$W_0\cdots W_{n-1}$ on the $2^n$ dyadic cells of generation $n$,
+shaded according to the key. The outlined cells form the branch that
+contains $x=0.2$, and the bottom row shows the products of generation
+$9$ as heights on a linear scale. At $\ell=2^{-n}$ the amplitude at
+$x$ is $X_\ell(x)=\bigl(2^{-n}W_0(x)\cdots W_{n-1}(x)\bigr)^{1/3}$, so
+a uniformly chosen $x$ selects one branch. (b) Distribution
+functions of the three multipliers of \cref{thm:models} for
+$\lambda=2$: log-normal with $\mu=0.2$, $\beta$-model with $D=2.5$,
+and log-Poisson. All have mean one. (c) The exact structure functions
+of the log-Poisson cascade for $p=2$ and $6$,
+$S_p(\ell)=\lambda^{-\zeta_p n(\ell)}$, are staircases that touch the power law $\ell^{\zeta_p}$ (dashed) at
+$\ell=\lambda^{-n}$. All values follow from explicit formulae.}
+\label{fig:cascade}
+\end{figure}
+
+The variables \cref{eq:cascade} are nonnegative amplitudes, so their
+signed and absolute third moments coincide. Suppose that the
+multipliers are independent and $\E\abs{W_i}=1$ for every $i$. Then
+$S_3(\ell)=\lambda^{-n(\ell)}$, which satisfies
+$\ell\le S_3(\ell)<\lambda\ell$. The flux bound \cref{eq:flux}
+follows, with a positive third moment that equals $\ell$ at the
+cascade scales. A signed increment with zero mean and a negative third
+moment needs a sign factor in addition, as in \cref{lem:sign}.
+
+\begin{corollary}\label{cor:anomalous}
+In the setting of \cref{eq:cascade-zeta}, $\E\abs{W}=1$ implies
+$\zeta_3=1$. If moreover $\abs{W}$ is not almost surely equal to
+$1$, then $\zeta_p<p/3$ for every $p>3$.
+\end{corollary}
+
+\begin{proof}
+The first claim is \cref{eq:cascade-zeta} at $p=3$. The second is
+the strict form of Jensen's inequality, $\E\abs{W}^{q}>(\E\abs{W})^{q}=1$
+for $q>1$ when $\abs{W}$ is not constant.
+\end{proof}
+
+When $\E\abs{W}=1$, Kolmogorov scaling at a single order above three
+therefore requires multipliers of constant magnitude. Any fluctuation
+of the energy transfer between steps lowers all exponents above order
+three.
+
+\begin{theorem}[three classical models]\label{thm:models}
+Let $\lambda>1$ and let the multipliers be independent with one of
+the following laws.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Log-normal.} $W=\exp(g-v/2)$ with $g$
+  Gaussian of mean $0$ and variance $v\ge0$. Then
+  \[
+    \zeta_p=\frac p3-\frac{\mu}{18}\,p\,(p-3),\qquad
+    \mu=\frac{v}{\log\lambda},
+  \]
+  for all $p\ge0$.
+\item[\textup{(b)}] \emph{$\beta$-model.} $W=1/\beta$ with
+  probability $\beta\in(0,1]$ and $W=0$ otherwise. Then, for $p>0$,
+  \[
+    \zeta_p=\frac p3+(3-D)\Bigl(1-\frac p3\Bigr),\qquad
+    D=3+\log_\lambda\beta .
+  \]
+\item[\textup{(c)}] \emph{Log-Poisson.}
+  $W=\lambda^{2/3}(2/3)^{N}$ with $N$ a Poisson variable of mean
+  $2\log\lambda$. Then, for all $p\ge0$,
+  \[
+    \zeta_p=\frac p9+2\Bigl(1-\bigl(\tfrac23\bigr)^{p/3}\Bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:cascade} it suffices to compute $\E W^{q}$ for
+$q=p/3$. In case (a) this moment is $e^{vq(q-1)/2}$. In case (b) it is
+$\beta^{1-q}$ for $q>0$. In case (c) it is
+$\lambda^{2q/3}\exp\bigl(2\log\lambda\,((2/3)^{q}-1)\bigr)$.
+\end{proof}
+
+The log-normal exponents are due to \citet{k62}, and \citet{fsn}
+introduced the $\beta$-model. The third set of exponents is due to
+\citet{sl}. Its log-Poisson form was given by \citet{dub} and by
+\citet{sw}. For collections of these formulae, see \citet{frisch} and
+\citet{table}. In each case $\E W=1$, and once the parameters $\mu$
+and $D$ are fixed, the exponents do not depend on the scale ratio.
+\Cref{fig:cascade} shows the three distributions for $\lambda=2$.
+
+The She--Leveque exponents also obey a recursion of the kind used in
+the hierarchy of \citet{sl}. With $\tau_q=\zeta_{3q}-q$,
+\[
+  \tau_{q+2}-\tfrac53\,\tau_{q+1}+\tfrac23\,\tau_q+\tfrac29=0
+  \qquad(q\ge0),
+\]
+and $(\tau_n)_{n\ge0}$ is the only sequence with $\tau_0=\tau_1=0$
+that satisfies this relation at integer orders.
+
+For $2\le D\le3$ the $\beta$-model exponents are concave and
+nondecreasing on $[0,\infty)$, with the value $0$ at $p=0$ and the
+limit $3-D$ as $p\to0^+$. \Cref{thm:realisation} therefore gives
+bounded increments with these exponents and $\E X_\ell^3=-c\ell$. For
+$D<2$ they decrease on $(0,\infty)$, and by \cref{thm:constraints}(b)
+some structure function of increments with these exponents is
+unbounded as $\ell\to0$.
+
+\begin{proposition}[log-normal exponents and boundedness]\label{prop:k62}
+Let $\mu>0$ and $\zeta_p=p/3-\mu p(p-3)/18$. Then $\zeta$ is
+admissible. It increases on $[0,3/2+3/\mu]$, decreases on
+$[3/2+3/\mu,\infty)$, and $\zeta_p<0$ for $p>3+6/\mu$. Consequently,
+every family of random variables with these exponents at all orders
+$p\ge0$ has a structure function that is unbounded for small $\ell$.
+In particular, among the log-normal exponent functions with $\mu\ge0$,
+uniformly bounded increments have only Kolmogorov's, $\mu=0$.
+
+The She--Leveque exponents $\zeta^{\mathrm{SL}}_p$ are admissible and
+nondecreasing. They satisfy $\zeta^{\mathrm{SL}}_p>p/3$ for $0<p<3$,
+$\zeta^{\mathrm{SL}}_p<p/3$ for $p>3$ and
+$\zeta^{\mathrm{SL}}_4<2\zeta^{\mathrm{SL}}_2$, and a bounded family
+has these exponents (\cref{cor:two}).
+\end{proposition}
+
+The quadratic has its maximum at $p=3/2+3/\mu$ and its second zero at
+$p=3+6/\mu$. The consequence for bounded structure functions is
+\cref{thm:constraints}(b). The proof for the She--Leveque exponents is
+in \cref{app:cascade}. The log-normal cascade of \cref{thm:models}(a)
+realises the log-normal exponents with unbounded multipliers. Its
+structure functions of order $p>3+6/\mu$ grow without bound as
+$\ell\to0$.
+
+For the illustrative choice $\mu=0.2$, the log-normal exponents
+decrease beyond order $16.5$ and become negative beyond order $33$
+(\cref{fig:admissible}(c)). A fit of the log-normal formula over
+moderate orders therefore needs a separate assessment of its
+continuation to high orders. The She--Leveque formula is consistent
+with bounded increments at every order and still gives a flatness that
+grows without bound.
+
+Independent multipliers prescribe how the amplitude fluctuates from one
+scale to the next. At fixed $\lambda$, the common multiplier law fixes
+each exponent for which $\E\abs{W}^{p/3}$ is finite and positive. The
+next two sections turn to a velocity field whose
+evolution determines both the magnitude and the sign of each
+increment.

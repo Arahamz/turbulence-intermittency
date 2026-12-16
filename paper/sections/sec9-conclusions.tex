@@ -1,0 +1,68 @@
+% sections/sec9-conclusions.tex
+% Section 9: conclusions.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Conclusions}\label{sec:conclusion}
+
+For one-scale statistics we have characterised the
+structure-function exponents compatible with bounded centred
+increments and the four-fifths law. At each fixed $c>0$, the
+signed law $B_3(\ell)=-c\ell$ admits precisely the concave
+nondecreasing exponent functions with $\zeta_0=0$ and
+$\zeta_3\le1$. The inequality at order three allows for cancellation
+between positive and negative increments. An upper bound of order
+$\ell$ on the third absolute moment gives $\zeta_3=1$.
+
+At fixed $c$, the same signed third-moment law admits Kolmogorov
+scaling, anomalous scaling and saturation at high orders. With
+$\zeta_2=0.72$ and $\zeta_3=1$, the sixth-order exponent can take any
+value from $1$ to $1.84$. The distribution of large increments
+provides further information. Suppose that events of probability at
+most $K\ell^\kappa$ contribute at least $a\ell$ to $S_3$, with $a$,
+$K$ and $\kappa$ positive. The upper bound $p/3$ on $\zeta_p$ then
+decreases by $\kappa(p-3)/3$ at every order $p>3$.
+
+The construction gives an exact relation between amplitude
+probabilities and moment exponents. Exact power laws impose
+additional restrictions. For amplitudes in $[0,1]$, unit prefactors at
+every separation $0<\ell<1$ characterise the Bernstein functions. In a
+cascade with independent identically distributed multipliers, their
+distribution and the scale ratio determine the exponents wherever the
+required moments are finite and positive. Among the log-normal exponent functions
+only Kolmogorov's case is consistent with bounded increments at
+all orders.
+
+In periodic inviscid Burgers flow the dynamics select the
+exponents. For smooth nonconstant initial potentials they change
+from $p$ before breaking to $\min(p,1)$ afterwards. Once shocks
+form, the velocity jumps determine the leading structure functions
+above order one. Their signed cubes give the third-order law
+$B_3(\ell)\sim-12\varepsilon\ell$, where $12\varepsilon$ is the sum of
+the cubed jump magnitudes in one period. For a piecewise smooth
+entropy solution, $\varepsilon$ is the rate at which the shocks
+dissipate energy in one period, between shock interactions.
+
+At a nondegenerate breaking time, cube-root preshocks give
+$\zeta_p=\min(p,1+p/3)$, with explicit prefactors and a logarithmic
+factor at $p=3/2$. The flatness then diverges as $\ell^{-1}$, while
+the signed third moment has order $\ell^2$ and the energy retains its
+initial value. At every
+fixed later time the shocks give $B_3(\ell)/\ell$ a nonzero limit. The
+increments thus become intermittent at the instant of breaking,
+before any energy has been dissipated.
+
+At fixed separation the structure functions are continuous through
+breaking, while the limiting exponents of orders $p>1$ change
+discontinuously. For $p>3/2$ the value at breaking differs from both
+one-sided limits. Near a single preshock, fix
+$\xi=\ell/\abs{t-\tstar}^{3/2}$. Then $S_p/\ell^{1+p/3}$ for $p>3/2$
+and $\ell S_4/S_2^2$ converge as $t\to\tstar$, to different functions
+of $\xi$ on the two sides. As $\xi\to\infty$, these functions tend to
+the values at breaking. In this order of limits, the $\ell^{-1}$
+scaling of the flatness appears before any singularity forms.
+
+We proved every numbered result in Lean~4 with Mathlib, together
+with the mathematical statements of the running text, the examples,
+the remarks and the figure captions. The Lean kernel and the
+independently implemented kernel nanoda checked the proofs.
+\Cref{app:map,app:lean,sec:formal} provide the correspondence between the numbered results and their formal
+statements, together with the details of the verification.

@@ -1,0 +1,483 @@
+% sections/sec3-construction.tex
+% Section 3: increments with prescribed exponents, the tail law and exact power laws.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Increments with prescribed exponents}\label{sec:real}
+
+The necessary conditions of \cref{sec:setting} leave a large set of
+exponent functions. We now show that this set is exact. For every
+concave nondecreasing $\zeta$ with $\zeta_0=0$ and $\zeta_3\le1$ we
+construct bounded increments with zero mean, the signed third moment
+$-c\ell$ and the exponents $\zeta$. The construction also gives the
+probability of large increments in closed form.
+
+\subsection{The characterisation}
+
+\begin{theorem}[increments with prescribed exponents]\label{thm:realisation}
+Let $\zeta\colon[0,\infty)\to\R$ be concave and nondecreasing with
+$\zeta_0=0$ and $\zeta_3\le1$, and let $c>0$. There is a family
+$(X_\ell)_{0<\ell<1}$ of random variables on the unit square with
+Lebesgue measure and with exponents $\zeta$. This family satisfies,
+for every $\ell\in(0,1)$,
+\[
+  \abs{X_\ell}\le 2\,(c/2)^{1/3},\qquad \E X_\ell=0,\qquad
+  \E X_\ell^{3}=-c\,\ell .
+\]
+\end{theorem}
+
+\begin{corollary}[characterisation]\label{cor:char}
+For a function $\zeta\colon[0,\infty)\to\R$ the following are
+equivalent.
+\begin{enumerate}
+\item[\textup{(i)}] There is a family $X$ of random variables with
+  exponents $\zeta$. For this family there are constants $M$ and
+  $c>0$ such that, for small $\ell$, $\abs{X_\ell}\le M$ almost
+  surely, $\E X_\ell=0$ and $\E X_\ell^3=-c\ell$.
+\item[\textup{(ii)}] $\zeta$ is concave and nondecreasing, with
+  $\zeta_0=0$ and $\zeta_3\le1$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\Cref{thm:constraints} gives (ii) from (i). Conversely,
+\cref{thm:realisation} gives (i) from (ii), with
+$M=2\,(c/2)^{1/3}$.
+\end{proof}
+
+The implication from (i) to (ii) holds on any probability space, and
+the family in (i) can always be taken on the unit square. The
+condition at order three is an inequality because the third absolute
+moment may be much larger than the magnitude of the signed one. For
+$\zeta_3<1$ the family of \cref{thm:realisation} has
+$\E X_\ell^3=-c\ell$ exactly, while $S_3(\ell)/(c\ell)\to\infty$ as
+$\ell\to0$. The condition becomes $\zeta_3=1$ when
+$S_3(\ell)=O(\ell)$.
+
+Any measured exponents that extend to a concave nondecreasing
+function with $\zeta_0=0$ and $\zeta_3\le1$ are therefore consistent
+with the four-fifths law and bounded increments. This includes
+exponents that saturate at a finite order. At the same value of $c$,
+the Kolmogorov and She--Leveque predictions for $\zeta_6$ are $2$ and
+$16/9$. A physical choice between such predictions therefore needs
+further information. Moments of higher order and the probabilities of
+large increments can distinguish them, and so can the dependence of
+the increments across scales and the dynamics.
+
+\begin{corollary}\label{cor:two}
+For every $\varepsilon>0$ there are two uniformly bounded families $X$
+and $Y$ with zero mean on the unit square such that
+\[
+  \E X_\ell^3=\E Y_\ell^3=-\tfrac45\,\varepsilon\,\ell
+  \qquad(0<\ell<1).
+\]
+The family $X$ has the Kolmogorov exponents $p/3$, and $Y$ has the
+She--Leveque exponents
+$\zeta^{\mathrm{SL}}_p=p/9+2\bigl(1-(2/3)^{p/3}\bigr)$. In particular
+$2/3=\zeta^{X}_2<\zeta^{Y}_2$.
+\end{corollary}
+
+\begin{proof}
+Both sets of exponents are concave and nondecreasing and take the
+values $0$ at $p=0$ and $1$ at $p=3$, so \cref{thm:realisation}
+applies with $c=4\varepsilon/5$. The She--Leveque exponents are
+strictly concave and agree with $p/3$ at $p=0$ and $p=3$, so
+$\zeta^{\mathrm{SL}}_p>p/3$ for $0<p<3$, in particular at $p=2$.
+\end{proof}
+
+The two sets of exponents differ at every order other than $0$ and
+$3$, by \cref{prop:convex}(iii). At order six the difference is
+exactly $2/9$, since $\zeta^{\mathrm{SL}}_6=16/9$. The same signed
+third moment is therefore compatible with different second-order
+exponents and different flatness. The constructed Kolmogorov family
+has flatness $S_4/S_2^2=3/2$ at every separation. The flatness of the She--Leveque
+family grows without bound as $\ell\to0$, by \cref{cor:flatness}.
+
+For the family constructed from the Burgers exponents $\min(p,1)$, the
+flatness is $(4\ell-\ell^4)/\bigl(2(2\ell-\ell^2)^2\bigr)$, which is
+asymptotic to $1/(2\ell)$. Every uniformly bounded family with a flux
+bound has flatness $O(\ell^{-1})$. Indeed, if
+$\abs{X_\ell}\le M$ and $\abs{\E X_\ell^3}\ge c\ell$, then
+$S_4\le M^2S_2$ and $c\ell\le\E\abs{X_\ell}^3\le MS_2$, so that
+\begin{equation}\label{eq:flatness-bound}
+  \frac{S_4(\ell)}{S_2(\ell)^2}\ \le\ \frac{M^3}{c\,\ell}.
+\end{equation}
+\Cref{fig:realisation}(f) compares the three families.
+
+\subsection{Construction}
+
+At each positive order, $\zeta$ is the minimum of its supporting
+lines. These are the straight lines that touch the graph of $\zeta$
+from above. To the line with intercept $\tau$ and slope $h$ we assign
+an event of probability $\ell^{\tau}$ on which the amplitude is at
+least $\ell^{h}$. Rare events with large amplitudes thus correspond to
+lines with large intercepts and small slopes.
+
+For an intercept $\tau\ge0$, define the set of allowed slopes by
+\[
+  H(\tau)=\bigl\{h\ge0:\ \zeta_q\le\tau+qh\ \text{ for all }q\ge0\bigr\}.
+\]
+These are the slopes of the lines through $(0,\tau)$ that lie above
+the graph of $\zeta$. Let $G(\tau)=\inf H(\tau)$, with
+$G(\tau)=+\infty$ when $H(\tau)$ is empty. The set $H(\tau)$ is
+closed, contains every number larger than one of its elements, and
+grows with $\tau$. Hence $G(\tau)\in H(\tau)$ whenever $H(\tau)$ is
+nonempty, and $G$ is nonincreasing.
+
+In this section $u$ denotes a random coordinate, uniform on
+$(0,1]$. For $0<\ell<1$ put
+$\tau(u)=\log u/\log\ell\ge0$ and
+\begin{equation}\label{eq:amplitude}
+  Y_\ell(u)=\ell^{\,G(\tau(u))},\qquad\text{with }\ell^{+\infty}=0 .
+\end{equation}
+Then $0\le Y_\ell\le1$, and $Y_\ell$ is a nonincreasing function of
+$u$, hence measurable. Since $u=\ell^{\tau(u)}$, we have
+$\Prob(\tau(u)\ge s)=\ell^{s}$ for $s\ge0$. Write $M_p(\ell)=\int_0^1Y_\ell(u)^p\dd u$.
+
+\begin{lemma}[moments of the amplitude]\label{lem:moments}
+Let $\zeta$ be concave and nondecreasing on $[0,\infty)$ with
+$\zeta_0=0$. For $p>0$ and $0<\ell<1$,
+\[
+  \ell^{\zeta_p}\ \le\ M_p(\ell)\ \le\
+  (1+\zeta_p)\,(1+\abs{\log\ell})\,\ell^{\zeta_p}.
+\]
+\end{lemma}
+
+The lower bound comes from the supporting line at the order $p$, and
+the upper bound from integrating the bound
+$Y_\ell^p\le\min(1,\ell^{\zeta_p}/u)$ over $u$ (\cref{app:real}).
+
+\begin{lemma}[a skewed four-point variable]\label{lem:sign}
+For $s\in[0,1]$ let $Z_s$ be a random variable that takes the values
+$-2$, $2$, $1$, $-1$ with probabilities $(1+s)/6$, $(1-s)/6$,
+$(1+s)/3$, $(1-s)/3$. Then
+\[
+  \E Z_s=0,\qquad \E Z_s^3=-2s,\qquad
+  \E\abs{Z_s}^p=\frac{2^p+2}{3}\quad(p\ge0).
+\]
+\end{lemma}
+
+\begin{proof}
+The stated probabilities give $\E Z_s=0$ and $\E Z_s^3=-2s$. Since
+$\Prob(\abs{Z_s}=2)=1/3$, the absolute moments do not depend on $s$.
+\end{proof}
+
+The factor $Z_s$ carries the sign of the increment. The parameter $s$
+controls the imbalance between the signs: the skewness of $Z_s$ is
+$-s/\sqrt2$, while its absolute moments do not depend on $s$. This
+separates the signed third moment, which the four-fifths law fixes,
+from the absolute moments, which define the exponents.
+
+\begin{proof}[Proof of \cref{thm:realisation}]
+Let $(u,v)$ be the coordinates on the unit square, so that $u$ and
+$v$ are independent and uniform. By \cref{lem:moments} and
+$\zeta_3\le1$ we have $M_3(\ell)\ge\ell^{\zeta_3}\ge\ell$, so
+$s(\ell)=\ell/M_3(\ell)$ lies in $(0,1]$. Let $Z_{s}(v)$ be a
+function of $v$ that has the distribution of the variable of
+\cref{lem:sign}, and define
+\[
+  X_\ell(u,v)=A\,Y_\ell(u)\,Z_{s(\ell)}(v),\qquad A=(c/2)^{1/3}.
+\]
+Then $\abs{X_\ell}\le2A$. By independence,
+$\E X_\ell=A\,M_1(\ell)\,\E Z_{s(\ell)}=0$ and
+\[
+  \E X_\ell^3=A^3M_3(\ell)\,\bigl(-2s(\ell)\bigr)=-2A^3\ell=-c\,\ell,
+  \qquad
+  S_p(\ell)=A^p\,M_p(\ell)\,\frac{2^p+2}{3}.
+\]
+For $p>0$ the bounds of \cref{lem:moments} and
+\cref{lem:calculus}(v) show that $S_p$ has exponent $\zeta_p$; for
+$p=0$ this is trivial.
+\end{proof}
+
+\begin{figure}[t]
+\fig{fig3-realisation}
+\caption{The construction of \cref{thm:realisation}. (a) Supporting
+lines of the She--Leveque exponents (blue). Each line has intercept
+$\tau$ and slope $G(\tau)$, and the exponents are their lower
+envelope, $\zeta_p=\min_\tau[\tau+p\,G(\tau)]$. The event of a line has
+probability $\ell^{\tau}$, and on it the amplitude is at least
+$\ell^{G(\tau)}$. (b) The function
+$C(h)=\sup_q(\zeta_q-qh)$ of \cref{prop:tail} for the Kolmogorov
+(dashed), She--Leveque and Burgers exponents and for the $\beta$-model
+with $D=2.5$. For the Kolmogorov, She--Leveque and $\beta$-model
+exponents, a vertical segment marks the smallest $h$ with
+$C(h)<\infty$, and $C(h)=\infty$ to its left. For the Burgers
+exponents, $C$ is finite for every $h\ge0$. For the $\beta$-model,
+$C(h)=3-D=0.5$ for $h\ge1/6$. For the other
+exponents, $C$ vanishes to the right of the dots. (c) The tail law
+$\Prob(Y_\ell\ge y)=\ell^{C(h)}$, $y=\ell^{h}$, at $\ell=10^{-3}$.
+Vertical segments mark jumps of the probability, and where it vanishes
+the curve leaves the logarithmic axis. (d) The distribution of the
+factor $Z_s$ of \cref{lem:sign} for $s=0$ (grey open circles) and
+$s=0.6$ (black filled circles). Both distributions have the support
+$\{-2,-1,1,2\}$, and the symbols are displaced horizontally for
+visibility.
+(e) Compensated amplitude moments $M_p(\ell)/\ell^{\zeta_p}$ of the
+constructed She--Leveque increments for $p=2$, $4$ and $6$. The
+dashed line marks the value $1$. (f) Flatness of the constructed
+Kolmogorov, She--Leveque and Burgers increments, which have the same
+$\E X_\ell^3=-c\ell$. The dashed line marks the Kolmogorov value
+$3/2$. The inset shows the first two on a linear axis, over the same
+range of $\ell$. Panels (e) and (f) use Gauss--Legendre quadrature of
+\cref{eq:amplitude}. All other curves are given by explicit
+formulae.}
+\label{fig:realisation}
+\end{figure}
+
+\subsection{The probability of large amplitudes}\label{sec:tail}
+
+For $h\ge0$ let
+\[
+  C(h)=\sup_{q\ge0}\,(\zeta_q-qh)\in[0,\infty]\qquad(h\ge0).
+\]
+
+\begin{proposition}[exact tail law]\label{prop:tail}
+Let $\zeta$ be concave and nondecreasing with $\zeta_0=0$. For all
+$\ell\in(0,1)$ and $h\ge0$,
+\[
+  \Prob\bigl(Y_\ell\ge\ell^{h}\bigr)=\ell^{\,C(h)},
+\]
+with the convention $\ell^{\infty}=0$. Moreover
+$\zeta_p=\min_{h\ge0}\bigl(ph+C(h)\bigr)$ for every $p>0$.
+\end{proposition}
+
+\begin{proof}
+The inequality $Y_\ell(u)\ge\ell^{h}$ is equivalent to
+$G(\tau(u))\le h$, hence to $h\in H(\tau(u))$, because $H(\tau)$ is
+either empty or a closed half-line with left endpoint $G(\tau)$. By
+definition $h\in H(\tau)$ means $\zeta_q-qh\le\tau$ for all $q\ge0$,
+that is, $\tau\ge C(h)$. Therefore
+$\{Y_\ell\ge\ell^{h}\}=\{\tau(u)\ge C(h)\}$, which has probability
+$\ell^{C(h)}$. For the second statement, $ph+C(h)\ge\zeta_p$ for
+every $h\ge0$ by the definition of $C$. For the slope $h_p$ of the
+supporting line at the order $p$,
+$\zeta_q-qh_p\le\zeta_p-ph_p$ for all $q\ge0$. Equality holds at
+$q=p$, so $C(h_p)=\zeta_p-ph_p$, and the minimum is attained at
+$h_p$.
+\end{proof}
+
+In the multifractal model, $D(h)$ is the dimension of the set of
+points with H\"older exponent $h$ \citep{pf85,bppv84,frisch}. An
+increment of size $\ell^{h}$ has a probability of order
+$\ell^{3-D(h)}$, and a steepest-descent estimate gives
+$\zeta_p=\inf_h(ph+3-D(h))$. \Cref{prop:tail} is an exact statement of
+the same type for the amplitude \cref{eq:amplitude}, in cumulative
+form.
+
+The probability that the amplitude is at least $\ell^{h}$ equals
+$\ell^{C(h)}$. For every $p>0$, the minimum of $ph+C(h)$ over $h\ge0$
+gives $\zeta_p$; this is the concave Legendre transform. Where $C(h)$ is finite, it is
+the scaling exponent of this probability, the counterpart of the
+codimension $3-D(h)$. The value $C(h)=\infty$ means that the
+probability vanishes. Because the law is cumulative, $C$ is
+nonincreasing.
+
+For small $\ell$, a smaller $h$ specifies a larger amplitude
+threshold. The function $C(h)$ measures how rapidly the fraction of
+samples at or above that threshold decreases as the separation
+decreases.
+For the constructed amplitude, exceedance probabilities at several
+separations therefore give $C(h)$ directly, and \cref{prop:tail}
+converts them into exponents. For measured increments these
+distributions serve as reference models.
+
+The law holds for $Y_\ell$, and it also gives the tail of the
+increments. In $\abs{X_\ell}=A\,Y_\ell\abs{Z_{s(\ell)}}$ the two
+factors are independent, and $\abs{Z_{s(\ell)}}$ equals $2$ with
+probability $1/3$ and $1$ otherwise. Hence
+\begin{equation}\label{eq:tail-increment}
+  \Prob(\abs{X_\ell}\ge y)=\tfrac23\,\Prob(Y_\ell\ge y/A)
+  +\tfrac13\,\Prob\bigl(Y_\ell\ge y/(2A)\bigr)\qquad(y\in\R).
+\end{equation}
+\Cref{fig:realisation} illustrates four cases.
+
+\begin{example}\label{ex:spectra}
+(a) For $\zeta_p=p/3$, $C(h)=0$ for $h\ge1/3$ and $C(h)=\infty$
+otherwise, and $Y_\ell=\ell^{1/3}$ almost surely.
+
+(b) For the $\beta$-model with $2\le D\le3$, $\zeta_p=p/3+(3-D)(1-p/3)$ for
+$p>0$, one finds $C(h)=3-D$ for $h\ge(D-2)/3$ and $C(h)=\infty$
+otherwise: $Y_\ell=\ell^{(D-2)/3}$ with probability $\ell^{3-D}$ and
+$Y_\ell=0$ otherwise.
+
+(c) For the Burgers exponents $\min(p,1)$, $C(h)=\max(1-h,0)$ and
+$Y_\ell=\min(1,\ell/u)$.
+
+(d) For the She--Leveque exponents, with $a=(2/3)\log(3/2)$,
+\[
+  C(h)=2\,(1-\sigma+\sigma\log\sigma),\qquad
+  \sigma=\frac{h-1/9}{a},\qquad \tfrac19\le h\le\tfrac19+a\approx0.381,
+\]
+where $0\log0=0$, with $C(h)=\infty$ for $h<1/9$ and $C(h)=0$ for
+$h>1/9+a$. The largest amplitudes have $h=1/9$ and probability
+exactly $\ell^{2}$. The exponent two is the codimension of filaments
+in three dimensions, which is the assumption from which \citet{sl}
+started.
+\end{example}
+
+In the Burgers case (c) the amplitude is of order one on an event of
+probability $\ell$, and $M_1(\ell)=\ell\,(1+\abs{\log\ell})$. The
+logarithmic factor in the upper bound of \cref{lem:moments} therefore
+occurs.
+
+Logarithmic factors of this kind affect exponents fitted over a finite
+range of separations. For the constructed She--Leveque family at
+$\ell=10^{-3}$, quadrature gives the local slopes
+$\dd\log S_p/\dd\log\ell\approx0.640$, $1.209$ and $1.704$ for $p=2$,
+$4$ and $6$. The limiting exponents are approximately $0.696$, $1.280$
+and $1.778$
+(\cref{fig:realisation}(e)). At second
+order the shortfall is about twice the difference between the
+She--Leveque and Kolmogorov values. The increments are nevertheless
+bounded and satisfy the signed third-moment law exactly.
+
+The size of such corrections depends on the construction: the family of
+\cref{prop:bernstein}(b) below has the same exponents and exact power
+laws. \Citet{fmmy} analysed logarithmic prefactors in the multifractal
+model with the theory of large deviations.
+
+\subsection{Logarithmic limits and exact power laws}\label{sec:exact}
+
+\Cref{cor:char} rests on the definition of the exponents as
+logarithmic limits. Exact power laws impose additional conditions. As
+\citet{kraichnan97} noted, the prescribed values at each separation
+must be the moments of a probability distribution.
+
+\begin{proposition}[exact power laws]\label{prop:analytic}
+Let $X$ and $X'$ be random variables, and suppose that there are
+numbers $0<\ell<\ell'$ and $A_p>0$ such that
+\[
+  \E\abs{X}^{p}=A_p\,\ell^{\,\zeta_p}\qquad\text{and}\qquad
+  \E\abs{X'}^{p}=A_p\,\ell'^{\,\zeta_p}\qquad\text{for all }p>0 .
+\]
+Then $p\mapsto\zeta_p$ is real-analytic on $(0,\infty)$.
+\end{proposition}
+
+Dividing the two power laws gives
+$\zeta_p=\log\bigl(\E\abs{X'}^p/\E\abs{X}^p\bigr)/\log(\ell'/\ell)$.
+Each moment is an integral of $\mathrm{e}^{p\log\abs{X}}$ over the
+event $X\ne0$. Finiteness at every positive order makes this integral
+real-analytic on $(0,\infty)$ (\cref{app:real}).
+
+Exact power laws at two separations, with the same
+prefactors, thus make the exponent function analytic. Such a function is differentiable at every positive order, so it has
+no corner. If it is constant on an interval of orders of positive
+length, it is constant on all of $(0,\infty)$. Logarithmic
+limits allow corners and plateaux. \Cref{thm:realisation} supplies
+examples, and Burgers flow gives the exponents $\min(p,1)$, with a
+corner at $p=1$ (\cref{sec:burgers}). The corner therefore
+distinguishes the Burgers exponents from those of exact power laws
+with common positive prefactors at two separations.
+
+For prefactors equal to one the exact power laws can be characterised
+completely. A Bernstein function is a function
+$\zeta\colon(0,\infty)\to[0,\infty)$ that is infinitely
+differentiable with $(-1)^{n-1}\zeta^{(n)}\ge0$ for all $n\ge1$
+\citep{ssv12}.
+
+\begin{proposition}[unit prefactors]\label{prop:bernstein}
+Let $\zeta\colon(0,\infty)\to\R$.
+\begin{enumerate}
+\item[\textup{(a)}] Consider the requirement that, for every
+  $\ell\in(0,1)$, some random variable $Y_\ell$ with values in $[0,1]$
+  satisfies $\E Y_\ell^{\,p}=\ell^{\zeta_p}$ for all $p>0$. This
+  requirement holds if and only if $\zeta$ is a Bernstein function.
+  In that case
+  $\Prob(Y_\ell>0)=\ell^{\zeta_{0+}}$, where
+  $\zeta_{0+}=\lim_{p\to0^+}\zeta_p$.
+\item[\textup{(b)}] If $\zeta$ is a Bernstein function with
+  $\zeta_3\le1$ and $c>0$, there is a family $(X_\ell)_{0<\ell<1}$ with
+  $\abs{X_\ell}\le2\,(c/2)^{1/3}$, $\E X_\ell=0$,
+  $\E X_\ell^3=-c\,\ell$ and
+  \[
+    \E\abs{X_\ell}^{p}=\Bigl(\frac c2\Bigr)^{p/3}\,\frac{2^p+2}{3}\;
+    \ell^{\,\zeta_p}\qquad(p>0,\ 0<\ell<1).
+  \]
+\end{enumerate}
+\end{proposition}
+
+Put $\lambda=\abs{\log\ell}$ and, on the event $Y_\ell>0$,
+$T=-\log Y_\ell$. Then
+$\ell^{\zeta_p}=\mathrm{e}^{-\lambda\zeta_p}=\E[\mathrm{e}^{-pT};Y_\ell>0]$
+in (a), the Laplace transform of a measure of total mass
+$\Prob(Y_\ell>0)$. A function $g$ on $(0,\infty)$ is completely
+monotone if $(-1)^ng^{(n)}\ge0$ for all $n\ge0$. Since
+$0\le Y_\ell\le1$, the exponents in (a) are nonnegative. For a
+nonnegative $\zeta$, the function $\mathrm{e}^{-\lambda\zeta}$ is
+completely monotone for every $\lambda>0$ exactly when $\zeta$ is a
+Bernstein function, and this gives part (a) (\cref{app:real}). Part
+(b) adds the sign factor of \cref{lem:sign}.
+
+The Bernstein functions are the functions
+$\zeta_p=\alpha+\gamma p+\int_{(0,\infty)}(1-e^{-ps})\,\nu(\dd s)$
+with $\alpha,\gamma\ge0$ and a measure $\nu$ that integrates
+$\min(1,s)$ \citep{ssv12}. Here $\alpha=\zeta_{0+}$, so
+$\ell^{\alpha}$ is the probability that $Y_\ell\ne0$.
+
+For $0<\ell,\ell'<1$, the amplitude $Y_{\ell\ell'}$ has the
+distribution of the product of independent variables with the laws of
+$Y_\ell$ and $Y_{\ell'}$, as in a multiplicative cascade. With
+$\lambda=\abs{\log\ell}$, define the measures
+$\mu_\lambda(B)=\Prob(-\log Y_\ell\in B,\ Y_\ell>0)$. In these
+logarithmic variables the product rule reads
+$\mu_{\lambda+\lambda'}=\mu_\lambda*\mu_{\lambda'}$, with
+$\lambda'=\abs{\log\ell'}$ and the star denoting convolution. This
+agrees with the relation between scale similarity and infinitely
+divisible distributions noted by \citet{novikov94}.
+
+For Kolmogorov scaling, $\gamma=1/3$. The $\beta$-model with
+$2\le D\le3$ has $\alpha=3-D$ and $\gamma=(D-2)/3$. For She--Leveque
+scaling, $\gamma=1/9$ and $\nu$ is a point mass of weight $2$ at
+$\tfrac13\log\tfrac32$. In each case the parameters not listed vanish,
+and all three functions are Bernstein functions with $\zeta_3=1$.
+
+For
+the She--Leveque exponents, the amplitude
+$Y_\ell=\ell^{1/9}(2/3)^{N/3}$, with $N$ a Poisson variable of mean
+$2\abs{\log\ell}$, has the properties of (a). It is the continuous
+form of the log-Poisson cascade of \citet{dub} and \citet{sw}. Part
+(b) then gives bounded increments with zero mean and the signed third
+moment $-c\ell$. Their structure functions follow exact power laws
+with the She--Leveque exponents at every positive order and every
+$0<\ell<1$. The log-normal exponents of \cref{sec:cascade} with
+$\mu>0$ fall outside this class. So does every exponent function with
+a corner at a positive order.
+
+\subsection{One-scale statistics and velocity fields}\label{sec:onescale}
+
+The hypotheses of \cref{cor:char} concern the distribution of the
+increment at each separation. A velocity field imposes further
+relations between separations. For example, the increments of any
+function $u$ satisfy
+$\delta_{2\ell}u(x)=\delta_\ell u(x)+\delta_\ell u(x+\ell)$. The
+construction of \cref{thm:realisation} uses common random coordinates
+and imposes no such relation. The following proposition shows that
+these relations restrict the possible families.
+
+\begin{proposition}[one-scale statistics]\label{prop:onescale}
+Let $c>0$, and let $X$ be the explicit family constructed in the proof
+of \cref{thm:realisation} for the Kolmogorov exponents $\zeta_p=p/3$. There is no random function $u$
+on a probability space such that, for every $x\in\R$ and every
+$\ell\in(0,1/2)$, the increment $u(x+\ell)-u(x)$ has the distribution
+of $X_\ell$.
+\end{proposition}
+
+\begin{proof}
+Fix $0<\ell<1/4$, so that $\ell$ and $2\ell$ lie in $(0,1/2)$. For
+the Kolmogorov exponents $Y_\ell=\ell^{1/3}$ and $s(\ell)=1$, so
+$X_\ell$ takes values in $A\ell^{1/3}\{-2,1\}$, with
+$A=(c/2)^{1/3}$. If $u$ existed, the identity above would place
+$\delta_{2\ell}u(x)$ almost surely in $A\ell^{1/3}\{-4,-1,2\}$. This
+set is disjoint from $A(2\ell)^{1/3}\{-2,1\}$, which contains the
+values of $X_{2\ell}$.
+\end{proof}
+
+The characterisation of \cref{cor:char} is therefore a statement about
+one-scale statistics, that is, about the distribution of the
+increment at each separation taken separately. A velocity field imposes
+additional constraints on the joint distributions of adjacent
+increments, and \cref{prop:onescale} gives an explicit family that
+violates them. Which exponent functions remain possible for the
+increments of a single random field is a sharper question. The
+cascades of \cref{sec:cascade} prescribe the dependence between scales
+along a branch, and \cref{sec:burgers,sec:preshock} derive all
+increments from a single velocity field.

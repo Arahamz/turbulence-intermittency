@@ -1,0 +1,161 @@
+
+== Section 3: realisation, tail law, exact power laws
+PASS  Lemma 3.5: probabilities sum to one
+PASS  Lemma 3.5: E Z = 0
+PASS  Lemma 3.5: E Z^3 = -2 s
+PASS  Lemma 3.5: E |Z|^p = (2^p + 2)/3
+PASS  Lemma 3.5: probabilities nonnegative on [0, 1]
+PASS  [K41] Prop. 3.6 at l = 0.001, h = 0.05: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.05) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 0.001, h = 0.1: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.1) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 0.001, h = 0.1111111111: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.1111111111) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 0.001, h = 0.12: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.12) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 0.001, h = 0.15: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.15) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 0.001, h = 0.1666666667: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.1666666667) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 0.001, h = 0.2: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.2) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 0.001, h = 0.3: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.3) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 0.001, h = 0.3333333333: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.3333333333) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 1.0e-9, h = 0.05: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.05) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 1.0e-9, h = 0.1: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.1) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 1.0e-9, h = 0.1111111111: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.1111111111) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 1.0e-9, h = 0.12: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.12) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 1.0e-9, h = 0.15: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.15) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 1.0e-9, h = 0.1666666667: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.1666666667) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 1.0e-9, h = 0.2: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.2) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 1.0e-9, h = 0.3: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.3) infinite in both forms
+PASS  [K41] Prop. 3.6 at l = 1.0e-9, h = 0.3333333333: zero probability exactly when C(h) is infinite
+PASS  [K41] Example 3.7: C(0.3333333333) infinite in both forms
+PASS  [K41] Prop. 3.6: P(Y >= l^h) = l^C(h), worst relative error in the exponent: 0.0 vs 0.0 (atol 1e-15)
+PASS  [K41] Example 3.7: closed form of C(h), worst error: 0.0 vs 0.0 (atol 1e-15)
+PASS  [K41] Prop. 3.6: zeta_p = min_h (p h + C(h)) for p = 1/2..10: 2.52435489671e-29 vs 0.0 (atol 1e-12)
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 0.001, h = 0.05: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.05) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 0.001, h = 0.1: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.1) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 0.001, h = 0.1111111111: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.1111111111) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 0.001, h = 0.12: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.12) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 0.001, h = 0.15: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.15) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 1.0e-9, h = 0.05: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.05) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 1.0e-9, h = 0.1: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.1) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 1.0e-9, h = 0.1111111111: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.1111111111) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 1.0e-9, h = 0.12: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.12) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6 at l = 1.0e-9, h = 0.15: zero probability exactly when C(h) is infinite
+PASS  [beta, D = 2.5] Example 3.7: C(0.15) infinite in both forms
+PASS  [beta, D = 2.5] Prop. 3.6: P(Y >= l^h) = l^C(h), worst relative error in the exponent: 3.24118609656e-21 vs 0.0 (atol 1e-15)
+PASS  [beta, D = 2.5] Example 3.7: closed form of C(h), worst error: 1.62060000002e-21 vs 0.0 (atol 1e-15)
+PASS  [beta, D = 2.5] Prop. 3.6: zeta_p = min_h (p h + C(h)) for p = 1/2..10: 1.26217744835e-29 vs 0.0 (atol 1e-12)
+PASS  [Burgers] Prop. 3.6: P(Y >= l^h) = l^C(h), worst relative error in the exponent: 3.33846365512e-22 vs 0.0 (atol 1e-15)
+PASS  [Burgers] Example 3.7: closed form of C(h), worst error: 1.87600000018e-22 vs 0.0 (atol 1e-15)
+PASS  [Burgers] Prop. 3.6: zeta_p = min_h (p h + C(h)) for p = 1/2..10: 2.39617823768e-22 vs 0.0 (atol 1e-12)
+PASS  [She-Leveque] Prop. 3.6 at l = 0.001, h = 0.05: zero probability exactly when C(h) is infinite
+PASS  [She-Leveque] Example 3.7: C(0.05) infinite in both forms
+PASS  [She-Leveque] Prop. 3.6 at l = 0.001, h = 0.1: zero probability exactly when C(h) is infinite
+PASS  [She-Leveque] Example 3.7: C(0.1) infinite in both forms
+PASS  [She-Leveque] Prop. 3.6 at l = 0.001, h = 0.1111111111: zero probability exactly when C(h) is infinite
+PASS  [She-Leveque] Example 3.7: C(0.1111111111) infinite in both forms
+PASS  [She-Leveque] Prop. 3.6 at l = 1.0e-9, h = 0.05: zero probability exactly when C(h) is infinite
+PASS  [She-Leveque] Example 3.7: C(0.05) infinite in both forms
+PASS  [She-Leveque] Prop. 3.6 at l = 1.0e-9, h = 0.1: zero probability exactly when C(h) is infinite
+PASS  [She-Leveque] Example 3.7: C(0.1) infinite in both forms
+PASS  [She-Leveque] Prop. 3.6 at l = 1.0e-9, h = 0.1111111111: zero probability exactly when C(h) is infinite
+PASS  [She-Leveque] Example 3.7: C(0.1111111111) infinite in both forms
+PASS  [She-Leveque] Prop. 3.6: P(Y >= l^h) = l^C(h), worst relative error in the exponent: 4.74539669587e-19 vs 0.0 (atol 1e-15)
+PASS  [She-Leveque] Example 3.7: closed form of C(h), worst error: 4.25846246515e-25 vs 0.0 (atol 1e-15)
+PASS  [She-Leveque] Prop. 3.6: zeta_p = min_h (p h + C(h)) for p = 1/2..10: 3.94430452611e-31 vs 0.0 (atol 1e-12)
+PASS  [exponential] Prop. 3.6: P(Y >= l^h) = l^C(h), worst relative error in the exponent: 3.8503273048e-21 vs 0.0 (atol 1e-15)
+PASS  [exponential] Prop. 3.6: zeta_p = min_h (p h + C(h)) for p = 1/2..10: 1.97215226305e-31 vs 0.0 (atol 1e-12)
+PASS  [piecewise] Prop. 3.6 at l = 0.001, h = 0.05: zero probability exactly when C(h) is infinite
+PASS  [piecewise] Prop. 3.6 at l = 1.0e-9, h = 0.05: zero probability exactly when C(h) is infinite
+PASS  [piecewise] Prop. 3.6: P(Y >= l^h) = l^C(h), worst relative error in the exponent: 7.63025607629e-22 vs 0.0 (atol 1e-15)
+PASS  [piecewise] Prop. 3.6: zeta_p = min_h (p h + C(h)) for p = 1/2..10: 1.93928478759e-23 vs 0.0 (atol 1e-12)
+PASS  Example 3.7(c): Burgers amplitude Y = min(1, l/u): 3.05329810955e-23 vs 0.0 (atol 1e-20)
+PASS  Example 3.7(b): beta-model amplitude takes the values l^((D-2)/3) and 0: ['0.0', '0.215443469003']
+PASS  Example 3.7(b): P(Y > 0) = l^(3 - D): 0.01 vs 0.01 (rtol 1e-20)
+PASS  Example 3.7(d): 1/9 + (2/3) log(3/2) = 0.381: 0.381421183183 vs 0.381 (atol 5e-4)
+PASS  Example 3.7(d): the largest amplitudes (h = 1/9) have probability l^2: 1.0e-6 vs 1.0e-6 (rtol 1e-15)
+PASS  [K41] Lemma 3.4: l^zeta_p <= M_p <= l^zeta_p (1 + zeta_p |log l|) <= (1 + zeta_p)(1 + |log l|) l^zeta_p: M_p/l^zeta_p in [1.0, 1.0]
+PASS  [beta, D = 2.5] Lemma 3.4: l^zeta_p <= M_p <= l^zeta_p (1 + zeta_p |log l|) <= (1 + zeta_p)(1 + |log l|) l^zeta_p: M_p/l^zeta_p in [1.0, 1.0]
+PASS  [Burgers] Lemma 3.4: l^zeta_p <= M_p <= l^zeta_p (1 + zeta_p |log l|) <= (1 + zeta_p)(1 + |log l|) l^zeta_p: M_p/l^zeta_p in [1.23438, 93.1034]
+PASS  [She-Leveque] Lemma 3.4: l^zeta_p <= M_p <= l^zeta_p (1 + zeta_p |log l|) <= (1 + zeta_p)(1 + |log l|) l^zeta_p: M_p/l^zeta_p in [1.0696, 16.3911]
+PASS  [exponential] Lemma 3.4: l^zeta_p <= M_p <= l^zeta_p (1 + zeta_p |log l|) <= (1 + zeta_p)(1 + |log l|) l^zeta_p: M_p/l^zeta_p in [1.26427, 18.0973]
+PASS  [piecewise] Lemma 3.4: l^zeta_p <= M_p <= l^zeta_p (1 + zeta_p |log l|) <= (1 + zeta_p)(1 + |log l|) l^zeta_p: M_p/l^zeta_p in [1.12222, 29.431]
+PASS  Lemma 3.4: K41 amplitude moment equals l^(p/3): 1.0e-8 vs 1.0e-8 (rtol 1e-20)
+PASS  Section 3.3: P(Y >= y/A) <= P(|X| >= y) <= P(Y >= y/(2A))
+PASS  Theorem 3.1: s(l) = l/M_3 in (0, 1] at l = 0.1: 0.49816641
+PASS  Theorem 3.1: E X^3 = -c l at l = 0.1: -0.08 vs -0.08 (rtol 1e-25)
+PASS  Theorem 3.1: s(l) = l/M_3 in (0, 1] at l = 0.001: 0.31761535
+PASS  Theorem 3.1: E X^3 = -c l at l = 0.001: -0.0008 vs -0.0008 (rtol 1e-25)
+PASS  Theorem 3.1: s(l) = l/M_3 in (0, 1] at l = 1.0e-8: 0.1985646
+PASS  Theorem 3.1: E X^3 = -c l at l = 1.0e-8: -8.0e-9 vs -8.0e-9 (rtol 1e-25)
+PASS  Prop. 3.9: Bernstein representation of K41
+PASS  Prop. 3.9: zeta_3 = 1 for K41
+PASS  Prop. 3.9: (-1)^(n-1) zeta^(n) >= 0 for n <= 8 (K41)
+PASS  Prop. 3.9: exp(-lam zeta) completely monotone to order 6 (K41, lam = 1/2)
+PASS  Prop. 3.9: exp(-lam zeta) completely monotone to order 6 (K41, lam = 3)
+PASS  Prop. 3.9: Bernstein representation of beta
+PASS  Prop. 3.9: zeta_3 = 1 for beta
+PASS  Prop. 3.9: (-1)^(n-1) zeta^(n) >= 0 for n <= 8 (beta)
+PASS  Prop. 3.9: exp(-lam zeta) completely monotone to order 6 (beta, lam = 1/2)
+PASS  Prop. 3.9: exp(-lam zeta) completely monotone to order 6 (beta, lam = 3)
+PASS  Prop. 3.9: Bernstein representation of She-Leveque
+PASS  Prop. 3.9: zeta_3 = 1 for She-Leveque
+PASS  Prop. 3.9: (-1)^(n-1) zeta^(n) >= 0 for n <= 8 (She-Leveque)
+PASS  Prop. 3.9: exp(-lam zeta) completely monotone to order 6 (She-Leveque, lam = 1/2)
+PASS  Prop. 3.9: exp(-lam zeta) completely monotone to order 6 (She-Leveque, lam = 3)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 0.3, p = 0.5: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 0.3, p = 2: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 0.3, p = 3: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 0.3, p = 7.5: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 0.001, p = 0.5: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 0.001, p = 2: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 0.001, p = 3: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 0.001, p = 7.5: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 1.0e-10, p = 0.5: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 1.0e-10, p = 2: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 1.0e-10, p = 3: 1.0 vs 1.0 (rtol 1e-25)
+PASS  Prop. 3.9: log-Poisson E Y^p / l^zeta_p = 1, l = 1.0e-10, p = 7.5: 1.0 vs 1.0 (rtol 1e-25)
+PASS  She-Leveque zeta_3 = 1: 1.0 vs 1.0 (rtol 1e-28)
+PASS  Prop. 3.9(b): E X = 0 at l = 0.01: 0.0 vs 0.0 (atol 1e-28)
+PASS  Prop. 3.9(b): E X^3 = -c l at l = 0.01: -0.008 vs -0.008 (rtol 1e-24)
+PASS  Prop. 3.9(b): E|X|^p formula, l = 0.01, p = 0.5: 0.414339219192 vs 0.414339219192 (rtol 1e-24)
+PASS  Prop. 3.9(b): E|X|^p formula, l = 0.01, p = 2: 0.044041644355 vs 0.044041644355 (rtol 1e-24)
+PASS  Prop. 3.9(b): E|X|^p formula, l = 0.01, p = 4.5: 0.00312400566048 vs 0.00312400566048 (rtol 1e-24)
+PASS  Prop. 3.9(b): |X| <= 2 (c/2)^(1/3) (largest value at N = 0), l = 0.01
+PASS  Prop. 3.9(b): E X = 0 at l = 1.0e-6: 0.0 vs 0.0 (atol 1e-28)
+PASS  Prop. 3.9(b): E X^3 = -c l at l = 1.0e-6: -8.0e-7 vs -8.0e-7 (rtol 1e-24)
+PASS  Prop. 3.9(b): E|X|^p formula, l = 1.0e-6, p = 0.5: 0.0745376922578 vs 0.0745376922578 (rtol 1e-24)
+PASS  Prop. 3.9(b): E|X|^p formula, l = 1.0e-6, p = 2: 7.24631591087e-5 vs 7.24631591087e-5 (rtol 1e-24)
+PASS  Prop. 3.9(b): E|X|^p formula, l = 1.0e-6, p = 4.5: 7.06903681975e-9 vs 7.06903681975e-9 (rtol 1e-24)
+PASS  Prop. 3.9(b): |X| <= 2 (c/2)^(1/3) (largest value at N = 0), l = 1.0e-6
+PASS  Section 3.3: local exponent of order 2 at l = 1e-3 quoted as 0.640: 0.640441721327 vs 0.64 (atol 5.0001e-4)
+PASS  Section 3.3: zeta_2 quoted as 0.696: 0.695936565484 vs 0.696 (atol 5.0001e-4)
+PASS  Section 3.3: local-exponent shortfall at order 2 about twice zeta_2 - 2/3: 1.89596979827 vs 2.0 (atol 0.15)
+PASS  Section 8.2: local-exponent shortfall at order 2 quoted as 0.0555: 0.0554948441571 vs 0.0555 (atol 5.0001e-5)
+PASS  Section 3.3: local exponent of order 4 at l = 1e-3 quoted as 1.209: 1.20930758834 vs 1.209 (atol 5.0001e-4)
+PASS  Section 3.3: zeta_4 quoted as 1.280: 1.27967049146 vs 1.28 (atol 5.0001e-4)
+PASS  Section 3.3: local exponent of order 6 at l = 1e-3 quoted as 1.704: 1.70443804483 vs 1.704 (atol 5.0001e-4)
+PASS  Section 3.3: zeta_6 quoted as 1.778: 1.77777777778 vs 1.778 (atol 5.0001e-4)
+-- Section 3: realisation, tail law, exact power laws: 158 passed, 0 failed

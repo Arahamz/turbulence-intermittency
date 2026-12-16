@@ -1,0 +1,552 @@
+% sections/sec7-breaking.tex
+% Section 7: Burgers flow at the breaking time and in its neighbourhood.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Burgers flow at the breaking time}\label{sec:preshock}
+
+The breaking time separates smooth flow, with exponents $p$, from
+flow with shocks, with exponents $\min(p,1)$. This section determines
+the statistics at the first singularity. For nondegenerate maximum
+compression we also show that the energy retains its initial value at
+breaking. As in
+\cref{thm:transition}, $m=1/\tstar$ is the maximum compression of the
+initial velocity. The structure of the set where $u_0'=-m$ decides
+what happens at $\tstar$.
+
+\begin{proposition}[degenerate maximum compression]\label{prop:degenerate}
+Let $\psi$ be differentiable with derivative $u_0$, let $m>0$ and
+suppose that $u_0(b)-u_0(a)\ge-m\,(b-a)$ for all $a\le b$. Suppose
+that $u_0(s)=u_0(a)-m\,(s-a)$ for all $s$ in an interval $I=[a,b]$
+with $a<b$. Let $y$ be a Hopf--Lax selection at time $\tstar=1/m$ and
+$u=(x-y(x))/\tstar$. Then the map $s\mapsto s+\tstar u_0(s)$ is
+constant on $I$, with value $x_0=a+\tstar u_0(a)$. For every $J_0$
+with $0<J_0<m\,(b-a)$, the velocity $u$ has a shock of strength $J_0$
+and some radius $r>0$ at $x_0$.
+\end{proposition}
+
+All characteristics from $I$ meet at one point at time $\tstar$, and
+the velocity drop across that point is at least $m\abs{I}$. A shock of
+finite strength is therefore already present at the breaking time,
+and \cref{thm:shock} gives the exponents $\min(p,1)$ there, for
+periodic data and an equivariant selection. The proof compares the
+selected initial positions on the two sides of $x_0$
+(\cref{app:preshock}).
+
+We now assume that every point of maximum compression is
+nondegenerate. The velocity at $\tstar$ then has a cube-root
+singularity at each preshock and remains continuous. Its exponents
+form a third set, which this section determines together with the
+limits of the compensated structure functions.
+
+For the remainder of this section, $\psi$ is $1$-periodic and four
+times continuously
+differentiable. The velocity $u_0=\psi'$ is nonconstant. Write $-m<0$
+for the minimum of $u_0'$ and put $\tstar=1/m$. We assume that
+\begin{equation}\label{eq:nondeg}
+  u_0'''(y)>0\qquad\text{at every point $y$ with }u_0'(y)=-m .
+\end{equation}
+Since $u_0''$ vanishes at these points, the assumption makes them
+isolated, so that there are finitely many of them in a period,
+$y_1,\dots,y_N$. This is the generic situation for smooth initial
+data \citep{preshock,burg}.
+
+We write
+\[
+  F(y)=y+\tstar\,u_0(y),\qquad x_i=F(y_i),\qquad
+  b_i=\tfrac16\,u_0'''(y_i),\qquad a_i=\bigl(m^4/b_i\bigr)^{1/3},
+\]
+and cube roots of negative numbers are real. For the cosine potential
+of \cref{fig:hopflax} there is one such point per period, $y_1=0$, with
+$m=1$, $b_1=2\pi^2/3$ and $a_1=\bigl(3/(2\pi^2)\bigr)^{1/3}\approx0.534$.
+
+\subsection{The velocity at the breaking time}
+
+\begin{lemma}[cube-root singularities]\label{lem:preshock}
+\begin{enumerate}
+\item[\textup{(a)}] The map $F$ is a strictly increasing bijection of
+  $\R$ with $F(y+1)=F(y)+1$. At time $\tstar$ there is exactly one
+  Hopf--Lax selection, $y=F^{-1}$, and the velocity is
+  $u=u_0\circ F^{-1}$. It is continuous and $1$-periodic, and it is
+  continuously differentiable away from the points $x_i+k$,
+  $k\in\mathbb Z$.
+\item[\textup{(b)}] As $r\to0$,
+  \[
+    u(x_i+r)-u(x_i)=-a_i\,r^{1/3}\,\bigl(1+o(1)\bigr),\qquad
+    u_x(x_i+r)=-\frac{a_i}{3}\,\abs{r}^{-2/3}\,\bigl(1+o(1)\bigr).
+  \]
+\item[\textup{(c)}] The velocity is locally absolutely continuous.
+  There are $\delta>0$ and $C$ with the following properties. The
+  intervals $[x_i-2\delta,x_i+2\delta]+k$ are pairwise disjoint, and
+  \[
+    \begin{gathered}
+      \abs{u_x(x_i+r)}\le C\abs{r}^{-2/3}\qquad(0<\abs{r}\le2\delta),\\
+      \abs{u(x)-u(x')}\le6C\abs{x-x'}^{1/3}\qquad
+      (x,x'\in[x_i-2\delta,x_i+2\delta]).
+    \end{gathered}
+  \]
+  Moreover $\abs{u_x(x)}\le C$ whenever $x$ is at distance at least
+  $\delta/2$ from every point $x_i+k$.
+\item[\textup{(d)}] The velocity is H\"older continuous on $\R$ with
+  exponent $1/3$, and $1/3$ is the largest such exponent.
+\end{enumerate}
+\end{lemma}
+
+The cube-root singularity is the classical preshock, analysed by
+\citet{ff83}; see also \citet{preshock} and \citet{burg}. Near $y_i$
+the characteristic map has a vanishing derivative and a cubic leading
+term, $F(y_i+s)-x_i\simeq(b_i/m)s^3$. Inverting it gives (b), as
+shown in \cref{app:preshock}. The velocity profile has a vertical
+tangent at $x_i$ but no jump, and a shock forms immediately
+afterwards. At $\tstar$ the H\"older exponent is exactly $1/3$, the
+threshold in \cref{prop:regular}(a). The spatial extent of this
+singular behaviour, as well as its strength, determines its
+contribution to the structure functions.
+
+\subsection{The exponents}\label{sec:breakexp}
+
+\begin{theorem}[exponents at the breaking time]\label{thm:preshock}
+Under the assumptions of this section let
+$S_p(\ell)=\int_0^1\abs{\del u}^p\dd x$ be the structure functions of
+the velocity $u=u(\cdot,\tstar)$, and let
+\[
+  I_p=\int_{\R}\bigl((X+1)^{1/3}-X^{1/3}\bigr)^{p}\dd X ,
+\]
+which is finite for $p>3/2$.
+\begin{enumerate}
+\item[\textup{(i)}] If $0<p<3/2$, then
+  $S_p(\ell)/\ell^{p}\to\int_0^1\abs{u_x}^p\dd x\in(0,\infty)$.
+\item[\textup{(ii)}]
+  $S_{3/2}(\ell)/\bigl(\ell^{3/2}\abs{\log\ell}\bigr)\to
+  2\sum_i(a_i/3)^{3/2}$.
+\item[\textup{(iii)}] If $p>3/2$, then
+  $S_p(\ell)/\ell^{1+p/3}\to I_p\sum_ia_i^{\,p}$.
+\item[\textup{(iv)}]
+  $\ell^{-2}\int_0^1(\del u)^3\dd x\to-I_3\sum_ia_i^{3}$, and
+  $\int_0^1u(x,\tstar)^2\dd x=\int_0^1u_0(y)^2\dd y$.
+\end{enumerate}
+All limits are taken as $\ell\to0^+$. In particular the increments
+have exponents
+\begin{equation}\label{eq:preshock}
+  \zeta_p=\min\Bigl(p,\ 1+\frac p3\Bigr)\qquad(p\ge0),
+\end{equation}
+and $\ell\,S_4(\ell)/S_2(\ell)^2\to
+I_4\sum_ia_i^4\big/\bigl(I_2\sum_ia_i^2\bigr)^{2}$.
+\end{theorem}
+
+The proof divides the period into the neighbourhoods of the preshocks
+and the smooth remainder and uses \cref{lem:preshock} in each part
+(\cref{app:preshock}). The exponents \cref{eq:preshock} lie between
+those of \cref{thm:transition}, $\min(p,1)\le\min(p,1+p/3)\le p$.
+They are concave and nondecreasing, with $\zeta_3=2$. Below order
+$3/2$ the ordinary velocity gradients determine the leading moment,
+and above it the neighbourhoods of the preshocks dominate.
+
+We call the increments intermittent when their flatness
+$S_4/S_2^2$ diverges as $\ell\to0$. At breaking, $\ell S_4/S_2^2$ has
+a positive limit, so the flatness diverges as $\ell^{-1}$, as rapidly
+in powers of $\ell$ as after shocks form. At the same instant the
+signed third moment is negative and of order $\ell^2$, so that
+$\ell^{-1}\int_0^1(\del u)^3\dd x\to0$, and by (iv) the energy still
+equals its initial value. At every later time the signed third moment
+is at most $-c\ell$ for small $\ell$ (\cref{thm:transition}(ii)). In
+this flow the increments thus become intermittent at the instant of
+breaking, before any energy has been dissipated.
+
+In the language of \cref{sec:real,sec:events}, the exponents
+\cref{eq:preshock} have the algebraic form of the minimum in
+\cref{thm:finite}, with the pairs $(\kappa,h)=(0,1)$ and $(1,1/3)$,
+and $C(h)=\tfrac32(1-h)$ for $\tfrac13\le h\le1$. Finitely many
+amplitude classes keep each $S_p$ between two multiples of
+$\ell^{\zeta_p}$, so the factor $\abs{\log\ell}$ in (ii) lies beyond
+their reach.
+
+A scaling argument explains the two pairs and the logarithm.
+Characteristics that start within a distance of order $s$ of $y_i$
+reach an interval of width of order $s^3$, while their velocities
+differ by order $s$. By \cref{lem:preshock}(b), the velocity gradient
+at a distance $\abs{r}$ from a preshock is therefore close to
+$-(a_i/3)\abs{r}^{-2/3}$ when $\abs{r}$ is small. For $\ell\ll\abs{r}\ll1$ the increment is then close to
+$\ell\,u_x$, of order $\ell\abs{r}^{-2/3}$. An increment of order
+$\ell^{h}$ thus arises at distances of order $\ell^{3(1-h)/2}$, and a
+single point singularity produces every $h$ between $1/3$ and $1$. The
+limiting values $h=1/3$ and $h=1$ correspond to the preshock region
+and to the smooth region.
+
+In the same approximation, the distances between $\abs{r}$ and
+$\abs{r}+\dd r$ contribute about $\ell^{p}\abs{r}^{-2p/3}\dd r$ to
+$S_p$. For $p>3/2$ the preshock region dominates, and for $p<3/2$ the
+smooth region dominates. At $p=3/2$ the contribution is about
+$\ell^{3/2}\dd r/\abs{r}$, so equal logarithmic intervals of distance
+contribute equally. The decades between $\ell$ and $1$ then give the
+factor $\abs{\log\ell}$ of \cref{thm:preshock}(ii)
+(\cref{fig:anatomy}).
+
+\begin{figure}[t]
+\fig{fig7-anatomy}
+\caption{Origin of the exponents at the breaking time, for the
+potential of \cref{fig:hopflax} at $t=\tstar=1$. (a) The velocity
+$u(x,\tstar)$ and two increments over the same separation
+$\ell=0.05$. One straddles the preshock at $x=0$, and the other lies
+where $u_x\ne0$. The scaling argument of \cref{sec:breakexp} assigns
+them the orders $\ell^{1/3}$ and $\ell$. (b) Computed contributions
+to $S_p(\ell)$ per decade of the distance $\abs{r}$ from the preshock,
+at $\ell=10^{-6}$ and for $p=1$, $3/2$, $2$ and $4$. For $0<r\le1/2$
+we plot
+$(\log10)\,r\bigl[\abs{\del u(r-\ell/2)}^p+\abs{\del u(-r-\ell/2)}^p\bigr]/S_p(\ell)$.
+Some plotted values exceed one. The
+increment at distance $r$ extends from $r-\ell/2$ to $r+\ell/2$, and in
+the shaded band it crosses the preshock. The notch occurs near an
+extremum of $u$, where the computed centred increment changes sign.
+The axis ends at the half
+period, $\abs{r}=1/2$, so the curves account for almost all of each
+$S_p$. For $\ell\ll\abs{r}\ll1$ the scaling argument of
+\cref{sec:breakexp} gives a share proportional to
+$(\abs{r}/\ell)^{1-2p/3}$. At $p=3/2$ the nearly horizontal part of the
+curve illustrates the logarithmic contribution in
+\cref{thm:preshock}(ii). (c) The powers associated with the smooth
+region and with the preshock are $\ell^{p}$ and $\ell^{1+p/3}$. The
+smaller exponent gives \cref{eq:preshock} (thick line). At their
+intersection, $p=3/2$, an additional logarithmic factor occurs. We
+evaluate the velocity by bisection at fixed time and $S_p$ by
+Gauss--Legendre quadrature.}
+\label{fig:anatomy}
+\end{figure}
+
+Part (iii) with $p=2$ gives $\zeta_2=5/3$. For a single preshock this
+corresponds to the decay $k^{-4/3}$ of the Fourier amplitudes found by
+\citet{ff83}. The corresponding energy spectrum is proportional to
+$k^{-8/3}$, and \citet{pelinovsky13} obtained this spectrum for
+breaking Riemann waves.
+
+The steep gradients near the preshocks also have a simple
+description at the breaking time.
+
+\begin{proposition}[steep gradients at the breaking time]\label{prop:gradients}
+Under the assumptions of this section, the length of the set of
+$x\in[0,1)$ with $u_x(x,\tstar)<-g$ is asymptotic to
+\[
+  2\sum_i\Bigl(\frac{a_i}{3g}\Bigr)^{3/2}\qquad(g\to\infty).
+\]
+\end{proposition}
+
+The proof sandwiches the set near each preshock between two intervals
+given by \cref{lem:preshock}(b), and uses the bound $\abs{u_x}\le C$
+away from the preshocks (\cref{app:preshock}).
+
+The length in \cref{prop:gradients} is the fraction of a period that
+a spatial measurement at the instant of breaking assigns to gradients
+below $-g$. Each preshock contributes on both sides of its point of
+maximum compression, with a coefficient set by its cube-root profile.
+
+In statistical Burgers turbulence, preshocks produce a tail
+proportional to $g^{-7/2}$ in the probability density of large
+negative gradients. The probability of a gradient below $-g$ is then
+proportional to $g^{-5/2}$. \Citet{ekms97} predicted this tail for the
+forced equation, \citet{eve00} derived it in the inviscid limit, and
+\citet{bf00} found it in the decaying case. That law concerns an
+ensemble of flows and combines the neighbourhoods of preshocks in
+space and in time. \Cref{prop:gradients} concerns one profile at one
+instant, and there the fraction decreases as $g^{-3/2}$.
+
+\subsection{Compensated structure functions for the cosine potential}\label{sec:numerics}
+
+The limits of \cref{thm:preshock} describe the smallest separations.
+To show how they are approached, we evaluate the structure functions
+of the cosine potential numerically. We compute the velocity at each
+$(x,t)$ from the scalar equation $x=y+t\,u_0(y)$. We solve it by
+bisection on the branch that contains the minimiser of
+\cref{eq:hopflax}, with $64$ steps. Near the preshock
+a series expansion of $y+t\,u_0(y)$ avoids cancellation.
+
+The structure function $S_p(\ell)$ is a one-dimensional integral. We
+evaluate it by Gauss--Legendre quadrature with $12$ nodes on each
+panel. The panel widths decrease by the factor $0.7$ towards the
+singular points and towards the zeros of the increment. For $I_p$ we
+replace the integrand beyond $\abs{X}=10^{6}$ by
+$3^{-p}\abs{X}^{-2p/3}$ and integrate this term exactly.
+
+A second rule, with $16$ nodes on a different set of panels, changes the
+quantities in \cref{tab:check} by less than $10^{-10}$ in relative
+terms. An independent calculation uses 30-digit arithmetic and
+tanh--sinh quadrature in the Lagrangian variable $y$. It reproduces
+every entry of \cref{tab:check} and the local exponents quoted below
+to the digits shown.
+
+\Cref{tab:check} compares the compensated quantities of
+\cref{thm:preshock} at three separations with the theoretical values.
+All entries approach the values in the last column as $\ell$
+decreases.
+
+\begin{table}[t]
+\caption{The compensated quantities of \cref{thm:preshock} and the
+theoretical values, for the potential of \cref{fig:hopflax} at $t=\tstar$, where
+$a_1\approx0.5337$. For $p=3/2$ the table gives the change in
+$S_{3/2}/\ell^{3/2}$ between $10\ell$ and $\ell$, divided by $\log10$.
+For this row the last column gives the coefficient of
+\cref{thm:preshock}(ii) as the theoretical comparison value, and the
+approach to it is a numerical observation. The entries at finite
+separations are numerical evaluations.}
+\label{tab:check}
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Quantity & $\ell=10^{-4}$ & $10^{-5}$ & $10^{-6}$ & Theory\\
+\midrule
+$S_{1/2}/\ell^{1/2}$ & $0.6699$ & $0.6697$ & $0.6696$ &
+  $\int_0^1\abs{u_x}^{1/2}\dd x\approx0.6696$\\
+$\Delta\bigl(S_{3/2}/\ell^{3/2}\bigr)/\Delta\abs{\log\ell}$ &
+  $0.15074$ & $0.15020$ & $0.15008$ & $2\,(a_1/3)^{3/2}\approx0.15005$\\
+$S_2/\ell^{5/3}$ & $0.8592$ & $0.8841$ & $0.8956$ & $a_1^2I_2\approx0.9056$\\
+$S_4/\ell^{7/3}$ & $0.4240$ & $0.4273$ & $0.4281$ & $a_1^4I_4\approx0.4283$\\
+$\ell^{-2}\int_0^1(\del u)^3\dd x$ & $-0.5463$ & $-0.5502$ & $-0.5511$ &
+  $-a_1^3I_3\approx-0.5513$\\
+$\ell\,S_4/S_2^2$ & $0.5743$ & $0.5467$ & $0.5336$ & $I_4/I_2^2\approx0.5222$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We estimate the local exponent $\dd\log S_p/\dd\log\ell$ by the
+centred difference
+\[
+  \frac{\log S_p(r\ell)-\log S_p(\ell/r)}{2\log r}
+\]
+with a ratio $r>1$. \Cref{fig:transition}(c) shows these estimates at
+$\ell=10^{-5}$ with $r=1.5$. At $t=\tstar$ the estimates and the
+limiting exponents \cref{eq:preshock} are
+\[
+  \begin{array}{lcccccccc}
+    p & 1/2 & 1 & 3/2 & 2 & 5/2 & 3 & 7/2 & 4\\
+    \text{estimated local} & 0.50 & 1.00 & 1.43 & 1.66 & 1.83 & 2.00 & 2.17 & 2.33\\
+    \text{limiting} & 0.5 & 1 & 1.5 & 1.667 & 1.833 & 2 & 2.167 & 2.333
+  \end{array}.
+\]
+At $t=0.5$ and $t=2$ the estimates agree with the exponents $p$ and
+$\min(p,1)$ of \cref{thm:transition} to within $0.002$.
+
+The logarithmic correction accounts closely for the observed shortfall
+at $p=3/2$. For a function of the form
+$f(\ell)=A\,\ell^{3/2}(\abs{\log\ell}+K)$ with $A>0$, the local
+exponent at each $0<\ell<1$ with $\abs{\log\ell}+K>0$ is exactly
+$3/2-1/(\abs{\log\ell}+K)$. For the cosine potential the effective
+offset
+\[
+  K_{\mathrm{eff}}(\ell)=\frac{S_{3/2}(\ell)}{2\,(a_1/3)^{3/2}\ell^{3/2}}
+  -\abs{\log\ell}
+\]
+has the numerical value $K_{\mathrm{eff}}(10^{-6})\approx2.74$. With
+$K=2.74$ the formula gives the local exponent $1.5-0.070=1.43$ at
+$\ell=10^{-5}$, in agreement with the estimate above.
+
+\begin{figure}[t]
+\fig{fig8-transition}
+\caption{Exponents through the breaking time, for the potential of
+\cref{fig:hopflax} ($\tstar=1$). (a) Estimates of the local exponent of
+$S_4$ against time and separation. Thin black contours mark the levels
+$3$, $2$ and $3/2$, from left to right where they are
+distinguishable, and the dashed curves show
+$\ell=\abs{t-\tstar}^{3/2}$. Well below these curves, the estimates
+approach $4$ before breaking and $1$ afterwards. At $t=\tstar$ they
+approach $7/3$, the limiting exponent at breaking, as $\ell$
+decreases. The range of times with intermediate values narrows as
+$\ell$ decreases.
+(b) Estimates of the local exponent of $S_4$
+against the separation at the seven times indicated. Darker shades
+are closer to $\tstar$, and dashed lines give $4$, $7/3$ and $1$. (c) The limiting exponents before breaking (blue),
+at breaking (black) and afterwards (orange), from
+\cref{thm:transition,thm:preshock}. The three curves coincide for
+$0\le p\le1$, and the curves before and at breaking also coincide for
+$1<p\le3/2$. The open circles give estimates of the local exponents
+at $\ell=10^{-5}$ for $t=0.5$ (large), $1$ (medium) and $2$ (small).
+We evaluate the Hopf--Lax velocity independently at each time and
+integrate the absolute powers of its increments as in
+\cref{sec:numerics}. We estimate the derivatives by centred
+differences with
+$r=10^{0.1}$ in (a), $1.25$ in (b) and $1.5$ in (c).}
+\label{fig:transition}
+\end{figure}
+
+\subsection{Continuity in time}\label{sec:continuity}
+
+At a fixed separation, the structure functions change continuously
+through the breaking time, although the limiting exponents of orders
+$p>1$ change discontinuously.
+
+\begin{proposition}[continuity in time]\label{prop:continuity}
+Let $\psi$ be continuous with $\abs{\psi}\le B$, let $t_0>0$, and
+suppose that for every $x$ the function minimised in
+\cref{eq:hopflax} at time $t_0$ has a unique minimiser $y_0(x)$. For
+each $t>0$ let $y(\cdot,t)$ be a Hopf--Lax selection and
+$u=(x-y(x,t))/t$. Then, as $t\to t_0$, $y(x,t)\to y_0(x)$ and
+$u(x,t)\to(x-y_0(x))/t_0$ for every $x$, and $S_p(\ell,t)$ tends to
+the structure function of $(x-y_0(x))/t_0$ for every $p\ge0$ and
+every $\ell$. Under the assumptions of this section the hypothesis
+holds at $t_0=\tstar$. With equivariant selections and
+$Q_p(\ell,t)=\log S_p(\ell,t)/\log\ell$, every $p>0$ then has
+\[
+  \lim_{t\uparrow\tstar}\,\lim_{\ell\to0^+}Q_p=p,\qquad
+  \lim_{t\downarrow\tstar}\,\lim_{\ell\to0^+}Q_p=\min(p,1),\qquad
+  \lim_{\ell\to0^+}\,\lim_{t\to\tstar}Q_p=\min\Bigl(p,\ 1+\frac p3\Bigr).
+\]
+\end{proposition}
+
+The bound $(x-y)^2\le4Bt$ of \cref{prop:hopflax}(b) confines the
+minimisers for $t$ near $t_0$. Every cluster point of $y(x,t)$
+minimises the function at $t_0$, so it equals $y_0(x)$, and dominated
+convergence gives the structure functions (\cref{app:preshock}).
+\Cref{lem:preshock}(a) supplies the uniqueness at $\tstar$, and the
+iterated limits follow from \cref{thm:transition,thm:preshock}. For
+$p>3/2$ the last limit is $1+p/3$, which differs from both limits
+taken in the other order.
+
+Fix $p>0$ and $r>0$ with $r\ne1$. For every sufficiently small $\ell$,
+the fitted slope $\log\bigl(S_p(r\ell,t)/S_p(\ell,t)\bigr)/\log r$ is
+therefore continuous in time at a nondegenerate breaking time. The order in which
+the temporal and spatial resolutions increase matters for its
+interpretation. At fourth order, for example, the limiting exponent at
+a fixed time is $4$ before breaking and $1$ afterwards. At $\tstar$,
+\cref{thm:preshock}(iii) gives $S_4(r\ell)/S_4(\ell)\to r^{7/3}$, so
+the fitted slope tends to $7/3$ as $\ell\to0$.
+
+\subsection{Similarity near the breaking time}\label{sec:similarity}
+
+A single nondegenerate preshock has a self-similar neighbourhood in
+space and time. In this subsection $N=1$, so that $y_1$ is the only
+point of maximum compression in a period. Let $\theta=t-\tstar$,
+$x_1(t)=y_1+t\,u_0(y_1)$ and $s=y-y_1$. Near the preshock the
+relation $x=y+t\,u_0(y)$ reads $x-x_1(t)\simeq-m\theta s+(b_1/m)s^3$.
+Both terms are of order $\abs{\theta}^{3/2}$ when $s$ is of order
+$\abs{\theta}^{1/2}$.
+
+\Citet{ff83} derived this cubic approximation of the characteristic
+map, which we call the cubic normal form. They found a range
+$k^{-4/3}$ in the Fourier amplitudes on either side of $\tstar$, with
+an upper wavenumber proportional to $\abs{\theta}^{-3/2}$. We write
+$U_-$ before breaking and $U_+$ after it, with
+\[
+  U_\pm(X)=-m\,\sigma_\pm(X),
+\]
+where $\sigma_-(X)$ is the real root of $(b_1/m)\sigma^3+m\sigma=X$.
+For $X\ne0$, $\sigma_+(X)$ is the root of $(b_1/m)\sigma^3-m\sigma=X$
+that has the sign of $X$, and $\sigma_+(0)=0$.
+
+The profile $U_+$ has a jump at $X=0$, from $m^2/b_1^{1/2}$ on the
+left to $-m^2/b_1^{1/2}$ on the right. Both profiles are asymptotic
+to $-a_1X^{1/3}$ as $\abs{X}\to\infty$. For $p>3/2$ and $\xi>0$ the
+integral in
+\begin{equation}\label{eq:collapse}
+  \Phi_p^{\pm}(\xi)=\xi^{-1-p/3}\int_{\R}
+  \bigabs{U_\pm(X+\xi)-U_\pm(X)}^{p}\dd X
+\end{equation}
+is finite, and $\Phi_p^\pm(\xi)>0$. The value $U_+(0)$ does not
+affect $\Phi_p^+$.
+
+\begin{theorem}[similarity near the breaking time]\label{thm:similarity}
+Under the assumptions of this section, let $N=1$, let $p>3/2$ and
+$\xi>0$, and let $y(\cdot,t)$ be a Hopf--Lax selection at each time
+$t>0$. As $\theta\to0$,
+\[
+  \abs{\theta}^{-1/2}\bigl(u(x_1(t)+\abs{\theta}^{3/2}X,\,t)-u_0(y_1)\bigr)
+  \to U_\pm(X)
+\]
+for every $X$ ($X\ne0$ after breaking), and
+\[
+  \frac{S_p\bigl(\xi\abs{\theta}^{3/2},\,\tstar+\theta\bigr)}
+  {\bigl(\xi\abs{\theta}^{3/2}\bigr)^{1+p/3}}\ \to\ \Phi_p^{\pm}(\xi),
+\]
+with the sign $-$ for $\theta\to0^-$ and $+$ for $\theta\to0^+$.
+Moreover $\Phi_p^\pm(\xi)\to a_1^pI_p$ as $\xi\to\infty$,
+$\Phi_p^{-}(\xi)/\xi^{2p/3-1}\to\int_{\R}\abs{U_-'}^p\dd X$ and
+$\Phi_p^{+}(\xi)/\xi^{-p/3}\to\bigl(2m^2/b_1^{1/2}\bigr)^p$ as
+$\xi\to0^+$.
+\end{theorem}
+
+The selection may differ from one time to another, and it need not
+be equivariant. Two Hopf--Lax selections at the same time differ at
+most at countably many points, so the structure functions do not
+depend on the choice. At small $\xi$, the functions
+$\xi^{1+p/3}\Phi_p^-(\xi)$ and $\xi^{1+p/3}\Phi_p^+(\xi)$ behave as
+$\xi^p$ and $\xi$, in agreement with the exponents $p$ and $1$ of
+\cref{thm:transition}. As $\xi\to\infty$, both $\Phi_p^-(\xi)$ and
+$\Phi_p^+(\xi)$ tend to the prefactor $a_1^pI_p$ of
+\cref{thm:preshock}.
+The proofs of \cref{thm:similarity,cor:simflat} are in
+\cref{app:preshock}.
+
+\begin{corollary}[flatness near the breaking time]\label{cor:simflat}
+Under the assumptions of \cref{thm:similarity}, put
+$R^\pm(\xi)=\Phi_4^\pm(\xi)/\Phi_2^\pm(\xi)^2$ and
+$\ell=\xi\abs{\theta}^{3/2}$. As $\theta\to0^\pm$,
+\[
+  \frac{\ell\,S_4(\ell,\tstar+\theta)}{S_2(\ell,\tstar+\theta)^2}
+  \to R^\pm(\xi).
+\]
+As $\xi\to\infty$, $R^\pm(\xi)\to I_4/I_2^2$. As $\xi\to0^+$,
+$R^+(\xi)\to1$ and
+\[
+  \frac{R^-(\xi)}{\xi}\to
+  \frac{\int_{\R}\abs{U_-'}^4\dd X}{\bigl(\int_{\R}\abs{U_-'}^2\dd X\bigr)^2}.
+\]
+\end{corollary}
+
+In the similarity limit, the compensated flatness $\ell S_4/S_2^2$ thus
+depends, for fixed initial data, only on $\xi=\ell/\abs{t-\tstar}^{3/2}$
+and on the side of the breaking time. As $\xi\to\infty$, both $R^+$ and $R^-$ tend to
+$I_4/I_2^2$, the limit at breaking. As $\xi\to0$, $R^+$ tends to one,
+the value for an isolated jump. Before breaking, $R^-$ is asymptotic
+to a multiple of $\xi$, as for a velocity that is smooth on the scale
+$\ell$.
+
+The similarity variable identifies a crossover separation of order
+$\abs{t-\tstar}^{3/2}$. The limit $t\to\tstar^-$ at fixed $\xi$,
+followed by the limit $\xi\to\infty$, gives the compensated flatness
+at breaking. In this order of limits, the $\ell^{-1}$ scaling
+of the flatness appears before any singularity forms. At each fixed
+earlier time, by contrast, the flatness remains bounded as $\ell\to0$
+(\cref{thm:transition}). For small $\xi$ the two limiting functions
+distinguish smooth flow from flow with shocks. The crossover moves to
+smaller separations as $t$ approaches $\tstar$.
+
+\begin{figure}[t]
+\fig{fig9-collapse}
+\caption{Similarity near the breaking time, for the potential of
+\cref{fig:hopflax}. (a) Rescaled velocities before breaking (blue) and
+afterwards (orange). The three time differences $\abs{t-\tstar}$ are
+$10^{-1}$, $10^{-2}$ and $10^{-3}$, from light to dark. For this
+potential $x_1(t)=0$ and $u_0(y_1)=0$, so the rescaled variables are
+$x/\abs{t-\tstar}^{3/2}$ and $u/\abs{t-\tstar}^{1/2}$. Thin black
+curves give $U_-$ and the two branches of $U_+$ for $X\ne0$. After
+breaking, the velocity limit of \cref{thm:similarity} holds for
+$X\ne0$. The dashed curve gives the cube-root law $-a_1X^{1/3}$.
+(b,~c) Structure functions of orders
+$2$ and $4$ divided by $\ell^{1+p/3}$, against
+$\xi=\ell/\abs{t-\tstar}^{3/2}$. The four time differences are
+$10^{-1}$, $10^{-2}$, $10^{-3}$ and $10^{-4}$, from light to dark, and
+only separations $\ell\le10^{-2}$ are shown. Thin black curves give the
+functions $\Phi_p^{\pm}$ of \cref{eq:collapse}. Short dashed segments
+show the slopes of the limits as $\xi\to0$. Dots at the right edge
+mark the common limit $a_1^pI_p$ as $\xi\to\infty$
+(\cref{thm:similarity}), equal to the prefactor at breaking
+(\cref{thm:preshock}). We evaluate the Hopf--Lax structure
+functions as in \cref{fig:transition} and compute $\Phi_p^\pm$ from
+\cref{eq:collapse}.}
+\label{fig:collapse}
+\end{figure}
+
+\Cref{fig:collapse} compares these limits with structure functions
+computed from the Hopf--Lax velocity by quadrature, at four distances
+from $\tstar$ on each side. The rescaled velocity profiles approach
+$U_\pm$, and at fixed $\xi$ the compensated structure functions of
+orders $2$ and $4$ approach $\Phi_p^{\pm}$ as $t\to\tstar$. We
+measure the agreement by the relative difference
+$\bigabs{S_p(\ell,t)/\bigl(\ell^{1+p/3}\Phi_p^{\pm}(\xi)\bigr)-1}$. For
+$\abs{t-\tstar}=10^{-4}$ the range $0.1\le\xi\le100$ corresponds to
+$10^{-7}\le\ell\le10^{-4}$. At the points evaluated in this range, the
+largest relative differences are about $1$ per cent for $p=4$ and $5$
+per cent for $p=2$. At $\xi=3\times10^{3}$, where $\ell=3\times10^{-3}$,
+they reach about $9$ and $16$ per cent.
+
+Near the breaking time, a fitted exponent can differ from both
+limiting exponents. At $t=0.9999$, the slope of $\log S_4$ against $\log\ell$ between
+$8\times10^{-4}$ and $1.25\times10^{-3}$ is about $2.311$, and the
+local exponent at $\ell=10^{-3}$ has the same value. Both lie below
+$7/3$, the exponent at breaking, and below $4$, the exponent at this
+fixed time.

@@ -1,0 +1,215 @@
+
+== Lemma 7.2 and Theorem 7.3 (breaking time)
+      cosine: m = 1.0, y_i = ['0.0'], a_i = ['0.533658999776']
+PASS  [cosine] Lemma 7.2(a): F' > 0 away from the points y_i: min F' = 3.08424e-5
+PASS  [cosine] Lemma 7.2(a): F'(y_i) = 0: 0.0 vs 0.0 (atol 1e-20)
+PASS  [cosine] Lemma 7.2(a): F(y+1) - F(y) = 1: 1.0 vs 1.0 (rtol 1e-25)
+PASS  [cosine] Lemma 7.2(a): grid minimiser at x = 0.137: 0.291 vs 0.290922733787 (atol 3e-4)
+PASS  [cosine] Lemma 7.2(a): grid minimiser at x = 0.001: 0.0535 vs 0.0534663848574 (atol 3e-4)
+PASS  [cosine] Lemma 7.2(a): grid minimiser at x = -0.001: -0.0535 vs -0.0534663848574 (atol 3e-4)
+PASS  [cosine] Lemma 7.2(b): increment ratio, y_i = 0.0, r = 1.0e-6: 0.999831353883 vs 1.0 (rtol 0.2)
+PASS  [cosine] Lemma 7.2(b): gradient ratio, y_i = 0.0, r = 1.0e-6: 0.999494063455 vs 1.0 (rtol 0.2)
+PASS  [cosine] Lemma 7.2(b): increment ratio, y_i = 0.0, r = -1.0e-6: 0.999831353883 vs 1.0 (rtol 0.2)
+PASS  [cosine] Lemma 7.2(b): gradient ratio, y_i = 0.0, r = -1.0e-6: 0.999494063455 vs 1.0 (rtol 0.2)
+PASS  [cosine] Lemma 7.2(b): increment ratio, y_i = 0.0, r = 1.0e-12: 0.999999983135 vs 1.0 (rtol 0.002)
+PASS  [cosine] Lemma 7.2(b): gradient ratio, y_i = 0.0, r = 1.0e-12: 0.999999949406 vs 1.0 (rtol 0.002)
+PASS  [cosine] Lemma 7.2(b): increment ratio, y_i = 0.0, r = -1.0e-12: 0.999999983135 vs 1.0 (rtol 0.002)
+PASS  [cosine] Lemma 7.2(b): gradient ratio, y_i = 0.0, r = -1.0e-12: 0.999999949406 vs 1.0 (rtol 0.002)
+PASS  [cosine] Lemma 7.2(b): increment ratio, y_i = 0.0, r = 1.0e-18: 0.999999999998 vs 1.0 (rtol 0.00002)
+PASS  [cosine] Lemma 7.2(b): gradient ratio, y_i = 0.0, r = 1.0e-18: 0.999999999995 vs 1.0 (rtol 0.00002)
+PASS  [cosine] Lemma 7.2(b): increment ratio, y_i = 0.0, r = -1.0e-18: 0.999999999998 vs 1.0 (rtol 0.00002)
+PASS  [cosine] Lemma 7.2(b): gradient ratio, y_i = 0.0, r = -1.0e-18: 0.999999999995 vs 1.0 (rtol 0.00002)
+PASS  [cosine] Lemma 7.2(d): Hoelder quotient at y_i = 0.0 tends to 2^(2/3) a_i: 0.847130857495 vs 0.847130857637 (rtol 1e-4)
+      skewed: m = 1.1009173687604, y_i = ['0.940359162688'], a_i = ['0.517402061542']
+PASS  [skewed] Lemma 7.2(a): F' > 0 away from the points y_i: min F' = 3.56102e-5
+PASS  [skewed] Lemma 7.2(a): F'(y_i) = 0: 0.0 vs 0.0 (atol 1e-20)
+PASS  [skewed] Lemma 7.2(a): F(y+1) - F(y) = 1: 1.0 vs 1.0 (rtol 1e-25)
+PASS  [skewed] Lemma 7.2(a): grid minimiser at x = 0.137: 0.26325 vs 0.263244457022 (atol 3e-4)
+PASS  [skewed] Lemma 7.2(a): grid minimiser at x = 0.981045: 0.988295214949 vs 0.988349882575 (atol 3e-4)
+PASS  [skewed] Lemma 7.2(a): grid minimiser at x = 0.979045: 0.894045214949 vs 0.893962952466 (atol 3e-4)
+PASS  [skewed] Lemma 7.2(b): increment ratio, y_i = 0.9404, r = 1.0e-6: 1.00150521828 vs 1.0 (rtol 0.2)
+PASS  [skewed] Lemma 7.2(b): gradient ratio, y_i = 0.9404, r = 1.0e-6: 1.00283945607 vs 1.0 (rtol 0.2)
+PASS  [skewed] Lemma 7.2(b): increment ratio, y_i = 0.9404, r = -1.0e-6: 0.998152014754 vs 1.0 (rtol 0.2)
+PASS  [skewed] Lemma 7.2(b): gradient ratio, y_i = 0.9404, r = -1.0e-6: 0.996132256423 vs 1.0 (rtol 0.2)
+PASS  [skewed] Lemma 7.2(b): increment ratio, y_i = 0.9404, r = 1.0e-12: 1.0000167469 vs 1.0 (rtol 0.002)
+PASS  [skewed] Lemma 7.2(b): gradient ratio, y_i = 0.9404, r = 1.0e-12: 1.00003347666 vs 1.0 (rtol 0.002)
+PASS  [skewed] Lemma 7.2(b): increment ratio, y_i = 0.9404, r = -1.0e-12: 0.999983218825 vs 1.0 (rtol 0.002)
+PASS  [skewed] Lemma 7.2(b): gradient ratio, y_i = 0.9404, r = -1.0e-12: 0.99996642051 vs 1.0 (rtol 0.002)
+PASS  [skewed] Lemma 7.2(b): increment ratio, y_i = 0.9404, r = 1.0e-18: 1.00000016764 vs 1.0 (rtol 0.00002)
+PASS  [skewed] Lemma 7.2(b): gradient ratio, y_i = 0.9404, r = 1.0e-18: 1.00000033528 vs 1.0 (rtol 0.00002)
+PASS  [skewed] Lemma 7.2(b): increment ratio, y_i = 0.9404, r = -1.0e-18: 0.999999832358 vs 1.0 (rtol 0.00002)
+PASS  [skewed] Lemma 7.2(b): gradient ratio, y_i = 0.9404, r = -1.0e-18: 0.999999664714 vs 1.0 (rtol 0.00002)
+PASS  [skewed] Lemma 7.2(d): Hoelder quotient at y_i = 0.9404 tends to 2^(2/3) a_i: 0.821324576641 vs 0.821324576782 (rtol 1e-4)
+      two preshocks: m = 0.112136297434852, y_i = ['0.4', '1.0'], a_i = ['0.0345010111241', '0.0375950992579']
+PASS  [two preshocks] Lemma 7.2(a): F' > 0 away from the points y_i: min F' = 0.000124216
+PASS  [two preshocks] Lemma 7.2(a): F'(y_i) = 0: 9.86076131526e-32 vs 0.0 (atol 1e-20)
+PASS  [two preshocks] Lemma 7.2(a): F(y+1) - F(y) = 1: 1.0 vs 1.0 (rtol 1e-25)
+PASS  [two preshocks] Lemma 7.2(a): grid minimiser at x = 0.137: 0.1685 vs 0.168494285216 (atol 3e-4)
+PASS  [two preshocks] Lemma 7.2(a): grid minimiser at x = 0.347658: 0.43090803071 vs 0.43086831673 (atol 3e-4)
+PASS  [two preshocks] Lemma 7.2(a): grid minimiser at x = 0.345658: 0.36915803071 vs 0.369091837422 (atol 3e-4)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 0.4, r = 1.0e-6: 0.999654561415 vs 1.0 (rtol 0.2)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 0.4, r = 1.0e-6: 0.999023037983 vs 1.0 (rtol 0.2)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 0.4, r = -1.0e-6: 0.999773463711 vs 1.0 (rtol 0.2)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 0.4, r = -1.0e-6: 0.999261051746 vs 1.0 (rtol 0.2)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 0.4, r = 1.0e-12: 0.999999377412 vs 1.0 (rtol 0.002)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 0.4, r = 1.0e-12: 0.999998726225 vs 1.0 (rtol 0.002)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 0.4, r = -1.0e-12: 1.00000056539 vs 1.0 (rtol 0.002)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 0.4, r = -1.0e-12: 1.00000110218 vs 1.0 (rtol 0.002)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 0.4, r = 1.0e-18: 0.999999994057 vs 1.0 (rtol 0.00002)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 0.4, r = 1.0e-18: 0.999999988112 vs 1.0 (rtol 0.00002)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 0.4, r = -1.0e-18: 1.00000000594 vs 1.0 (rtol 0.00002)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 0.4, r = -1.0e-18: 1.00000001187 vs 1.0 (rtol 0.00002)
+PASS  [two preshocks] Lemma 7.2(d): Hoelder quotient at y_i = 0.4 tends to 2^(2/3) a_i: 0.0547669413368 vs 0.0547669413524 (rtol 1e-4)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 1.0, r = 1.0e-6: 0.998823879255 vs 1.0 (rtol 0.2)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 1.0, r = 1.0e-6: 0.997393633517 vs 1.0 (rtol 0.2)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 1.0, r = -1.0e-6: 1.00066799838 vs 1.0 (rtol 0.2)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 1.0, r = -1.0e-6: 1.00108201427 vs 1.0 (rtol 0.2)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 1.0, r = 1.0e-12: 0.999990754354 vs 1.0 (rtol 0.002)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 1.0, r = 1.0e-12: 0.999981483302 vs 1.0 (rtol 0.002)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 1.0, r = -1.0e-12: 1.00000919483 vs 1.0 (rtol 0.002)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 1.0, r = -1.0e-12: 1.00001836426 vs 1.0 (rtol 0.002)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 1.0, r = 1.0e-18: 0.999999907795 vs 1.0 (rtol 0.00002)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 1.0, r = 1.0e-18: 0.999999815587 vs 1.0 (rtol 0.00002)
+PASS  [two preshocks] Lemma 7.2(b): increment ratio, y_i = 1.0, r = -1.0e-18: 1.0000000922 vs 1.0 (rtol 0.00002)
+PASS  [two preshocks] Lemma 7.2(b): gradient ratio, y_i = 1.0, r = -1.0e-18: 1.0000001844 vs 1.0 (rtol 0.00002)
+PASS  [two preshocks] Lemma 7.2(d): Hoelder quotient at y_i = 1.0 tends to 2^(2/3) a_i: 0.0596785000957 vs 0.0596785001109 (rtol 1e-4)
+PASS  two panel gradings agree (cosine, all orders and scales): 7.41122001465e-26 vs 0.0 (atol 1e-15)
+      [cosine] S_0.5/l^0.5: 0.6699268208, 0.6696229642, 0.6696089156, 0.6696082636, 0.6696082334  limit 0.6696082319
+PASS  [cosine] Theorem 7.3(i), p = 0.5: |S_p/(l^p limit) - 1| <= 10 l^(1 - 2p/3) at l = 1e-12: 2.2e-9 against 1.0e-7
+PASS  [cosine] Theorem 7.3(i), p = 0.5: the difference from the limit falls by 100^0.667 per two decades: 21.5443549285 vs 21.5443469003 (rtol 0.05)
+      [cosine] S_1/l^1: 0.6366197619, 0.6366197724, 0.6366197724, 0.6366197724, 0.6366197724  limit 0.6366197724
+PASS  [cosine] Theorem 7.3(i), p = 1: |S_p/(l^p limit) - 1| <= 10 l^(1 - 2p/3) at l = 1e-12: 1.687e-24 against 0.001
+      [cosine] S_1.25/l^1.25: 0.8779441665, 0.9284358372, 0.9518473986, 0.9627135544, 0.9677571658  limit 0.9721260668
+PASS  [cosine] Theorem 7.3(i), p = 1.25: |S_p/(l^p limit) - 1| <= 10 l^(1 - 2p/3) at l = 1e-12: 0.004494 against 0.1
+PASS  [cosine] Theorem 7.3(i), p = 1.25: the difference from the limit falls by 100^0.167 per two decades: 2.15443481361 vs 2.15443469003 (rtol 0.05)
+      [cosine] slopes of S_3/2/l^3/2 against |log l|: 0.1501415906, 0.1500568373, 0.1500529105, 0.1500527282  limit 0.1500527194
+PASS  [cosine] Theorem 7.3(ii): logarithmic coefficient (last two decades): 0.150052728231 vs 0.15005271936 (rtol 1e-4)
+      [cosine] S_3/2/(l^3/2 |log l| * limit) at 1e-12 = 1.0991884 (tends to one as 1/|log l|)
+      [cosine] S_2/(l^(1+p/3) I_p sum a^p): 0.9487472432, 0.9889578904, 0.9976210495, 0.9994874707, 0.9998895789
+PASS  [cosine] Theorem 7.3(iii), p = 2: ratio at l = 1e-12: 0.999889578901 vs 1.0 (rtol 2e-3)
+      [cosine] S_3/(l^(1+p/3) I_p sum a^p): 0.9908301252, 0.9995603422, 0.9999794527, 0.9999990449, 0.9999999557
+PASS  [cosine] Theorem 7.3(iii), p = 3: ratio at l = 1e-12: 0.999999955653 vs 1.0 (rtol 2e-3)
+      [cosine] S_4/(l^(1+p/3) I_p sum a^p): 0.9900622196, 0.9995366445, 0.9999784883, 0.9999990015, 0.9999999537
+PASS  [cosine] Theorem 7.3(iii), p = 4: ratio at l = 1e-12: 0.999999953654 vs 1.0 (rtol 2e-3)
+      [cosine] S_6/(l^(1+p/3) I_p sum a^p): 0.9857547473, 0.9993349276, 0.9999691217, 0.9999985667, 0.9999999335
+PASS  [cosine] Theorem 7.3(iii), p = 6: ratio at l = 1e-12: 0.999999933474 vs 1.0 (rtol 2e-3)
+      [cosine] signed cube/(l^2 limit): 0.9908079849, 0.9995601208, 0.9999794505, 0.9999990449, 0.9999999557
+PASS  [cosine] Theorem 7.3(iv): signed cube ratio at l = 1e-12: 0.999999955653 vs 1.0 (rtol 2e-3)
+PASS  [cosine] Theorem 7.3: flatness l S4/S2^2 at l = 1e-12: 0.522277522039 vs 0.522162211691 (rtol 5e-3)
+PASS  [cosine] Theorem 7.3(iv): int u^2 at t* equals int u0^2: 0.0126651479553 vs 0.0126651479553 (rtol 1e-25)
+PASS  [cosine] Proposition 7.4: measure of {|u_x| > 1.0e+3}: 4.7386850603e-6 vs 4.74508362278e-6 (rtol 0.0632)
+PASS  [cosine] Proposition 7.4: measure of {|u_x| > 1.0e+6}: 1.50052516789e-10 vs 1.5005271936e-10 (rtol 0.002)
+PASS  [cosine] Proposition 7.4: measure of {|u_x| > 1.0e+9}: 4.74508361638e-15 vs 4.74508362278e-15 (rtol 6.32e-5)
+      [skewed] S_0.5/l^0.5: 0.6691226086, 0.6688233776, 0.6688095445, 0.6688089026, 0.6688088728  limit 0.6688088713
+PASS  [skewed] Theorem 7.3(i), p = 0.5: |S_p/(l^p limit) - 1| <= 10 l^(1 - 2p/3) at l = 1e-12: 2.169e-9 against 1.0e-7
+PASS  [skewed] Theorem 7.3(i), p = 0.5: the difference from the limit falls by 100^0.667 per two decades: 21.5443551846 vs 21.5443469003 (rtol 0.05)
+      [skewed] S_1/l^1: 0.6366197619, 0.6366197724, 0.6366197724, 0.6366197724, 0.6366197724  limit 0.6366197724
+PASS  [skewed] Theorem 7.3(i), p = 1: |S_p/(l^p limit) - 1| <= 10 l^(1 - 2p/3) at l = 1e-12: 1.699e-24 against 0.001
+      [skewed] S_1.25/l^1.25: 0.8672355954, 0.9158138278, 0.9383373628, 0.9487913355, 0.9536436285  limit 0.9578468047
+PASS  [skewed] Theorem 7.3(i), p = 1.25: |S_p/(l^p limit) - 1| <= 10 l^(1 - 2p/3) at l = 1e-12: 0.004388 against 0.1
+PASS  [skewed] Theorem 7.3(i), p = 1.25: the difference from the limit falls by 100^0.167 per two decades: 2.15443481795 vs 2.15443469003 (rtol 0.05)
+      [skewed] slopes of S_3/2/l^3/2 against |log l|: 0.1433368266, 0.1432526773, 0.1432487765, 0.1432485955  limit 0.1432485867
+PASS  [skewed] Theorem 7.3(ii): logarithmic coefficient (last two decades): 0.143248595476 vs 0.143248586663 (rtol 1e-4)
+      [skewed] S_3/2/(l^3/2 |log l| * limit) at 1e-12 = 1.1054695 (tends to one as 1/|log l|)
+      [skewed] S_2/(l^(1+p/3) I_p sum a^p): 0.9502470664, 0.9892865907, 0.9976921286, 0.9995027964, 0.9998928813
+PASS  [skewed] Theorem 7.3(iii), p = 2: ratio at l = 1e-12: 0.999892881294 vs 1.0 (rtol 2e-3)
+      [skewed] S_3/(l^(1+p/3) I_p sum a^p): 0.990767019, 0.9995569502, 0.9999792909, 0.9999990373, 0.9999999553
+PASS  [skewed] Theorem 7.3(iii), p = 3: ratio at l = 1e-12: 0.999999955302 vs 1.0 (rtol 2e-3)
+      [skewed] S_4/(l^(1+p/3) I_p sum a^p): 0.9899591852, 0.9995316978, 0.9999782584, 0.9999989908, 0.9999999532
+PASS  [skewed] Theorem 7.3(iii), p = 4: ratio at l = 1e-12: 0.999999953159 vs 1.0 (rtol 2e-3)
+      [skewed] S_6/(l^(1+p/3) I_p sum a^p): 0.9856143137, 0.9993281632, 0.9999688072, 0.9999985521, 0.9999999328
+PASS  [skewed] Theorem 7.3(iii), p = 6: ratio at l = 1e-12: 0.999999932796 vs 1.0 (rtol 2e-3)
+      [skewed] signed cube/(l^2 limit): 0.9907387468, 0.9995566675, 0.9999792881, 0.9999990373, 0.9999999553
+PASS  [skewed] Theorem 7.3(iv): signed cube ratio at l = 1e-12: 0.999999955302 vs 1.0 (rtol 2e-3)
+PASS  [skewed] Theorem 7.3: flatness l S4/S2^2 at l = 1e-12: 0.522274071885 vs 0.522162211691 (rtol 5e-3)
+PASS  [skewed] Theorem 7.3(iv): int u^2 at t* equals int u0^2: 0.0128630408921 vs 0.0128630408921 (rtol 1e-25)
+PASS  [skewed] Proposition 7.4: measure of {|u_x| > 1.0e+3}: 4.52399836304e-6 vs 4.52991805456e-6 (rtol 0.0632)
+PASS  [skewed] Proposition 7.4: measure of {|u_x| > 1.0e+6}: 1.43248399247e-10 vs 1.43248586663e-10 (rtol 0.002)
+PASS  [skewed] Proposition 7.4: measure of {|u_x| > 1.0e+9}: 4.52991804863e-15 vs 4.52991805456e-15 (rtol 6.32e-5)
+      [two preshocks] S_0.5/l^0.5: 0.2192788263, 0.2191205255, 0.2191132239, 0.219112885, 0.2191128693  limit 0.2191128685
+PASS  [two preshocks] Theorem 7.3(i), p = 0.5: |S_p/(l^p limit) - 1| <= 10 l^(1 - 2p/3) at l = 1e-12: 3.494e-9 against 1.0e-7
+PASS  [two preshocks] Theorem 7.3(i), p = 0.5: the difference from the limit falls by 100^0.667 per two decades: 21.5443597578 vs 21.5443469003 (rtol 0.05)
+      [two preshocks] S_1/l^1: 0.06848613864, 0.06848614302, 0.06848614302, 0.06848614302, 0.06848614302  limit 0.06848614302
+PASS  [two preshocks] Theorem 7.3(i), p = 1: |S_p/(l^p limit) - 1| <= 10 l^(1 - 2p/3) at l = 1e-12: 5.0e-22 against 0.001
+      [two preshocks] S_1.25/l^1.25: 0.05337359307, 0.05685443827, 0.05846738911, 0.05921599637, 0.05956346782  limit 0.05986445617
+PASS  [two preshocks] Theorem 7.3(i), p = 1.25: |S_p/(l^p limit) - 1| <= 10 l^(1 - 2p/3) at l = 1e-12: 0.005028 against 0.1
+PASS  [two preshocks] Theorem 7.3(i), p = 1.25: the difference from the limit falls by 100^0.167 per two decades: 2.15443488764 vs 2.15443469003 (rtol 0.05)
+      [two preshocks] slopes of S_3/2/l^3/2 against |log l|: 0.005277305163, 0.005272539144, 0.005272318517, 0.005272308278  limit 0.00527230778
+PASS  [two preshocks] Theorem 7.3(ii): logarithmic coefficient (last two decades): 0.00527230827817 vs 0.00527230777977 (rtol 1e-4)
+      [two preshocks] S_3/2/(l^3/2 |log l| * limit) at 1e-12 = 1.0751143 (tends to one as 1/|log l|)
+      [two preshocks] S_2/(l^(1+p/3) I_p sum a^p): 0.9357756983, 0.9861640742, 0.9970191831, 0.9993578045, 0.9998616433
+PASS  [two preshocks] Theorem 7.3(iii), p = 2: ratio at l = 1e-12: 0.999861643265 vs 1.0 (rtol 2e-3)
+      [two preshocks] S_3/(l^(1+p/3) I_p sum a^p): 0.9856061293, 0.9993036387, 0.9999673957, 0.9999984838, 0.9999999296
+PASS  [two preshocks] Theorem 7.3(iii), p = 3: ratio at l = 1e-12: 0.999999929597 vs 1.0 (rtol 2e-3)
+      [two preshocks] S_4/(l^(1+p/3) I_p sum a^p): 0.9843024208, 0.9992661187, 0.9999659245, 0.9999984183, 0.9999999266
+PASS  [two preshocks] Theorem 7.3(iii), p = 4: ratio at l = 1e-12: 0.999999926585 vs 1.0 (rtol 2e-3)
+      [two preshocks] S_6/(l^(1+p/3) I_p sum a^p): 0.9776291754, 0.9989519367, 0.9999513322, 0.999997741, 0.9999998951
+PASS  [two preshocks] Theorem 7.3(iii), p = 6: ratio at l = 1e-12: 0.999999895146 vs 1.0 (rtol 2e-3)
+      [two preshocks] signed cube/(l^2 limit): 0.9855582492, 0.9993031599, 0.9999673909, 0.9999984838, 0.9999999296
+PASS  [two preshocks] Theorem 7.3(iv): signed cube ratio at l = 1e-12: 0.999999929596 vs 1.0 (rtol 2e-3)
+PASS  [two preshocks] Theorem 7.3: flatness l S4/S2^2 at l = 1e-12: 0.263070244239 vs 0.262997473502 (rtol 5e-3)
+PASS  [two preshocks] Theorem 7.3(iv): int u^2 at t* equals int u0^2: 6.56721186731e-5 vs 6.56721186731e-5 (rtol 1e-25)
+PASS  [two preshocks] Proposition 7.4: measure of {|u_x| > 1.0e+3}: 1.66700800424e-7 vs 1.66725011095e-7 (rtol 0.0632)
+PASS  [two preshocks] Proposition 7.4: measure of {|u_x| > 1.0e+6}: 5.27230701407e-12 vs 5.27230777977e-12 (rtol 0.002)
+PASS  [two preshocks] Proposition 7.4: measure of {|u_x| > 1.0e+9}: 1.66725011071e-16 vs 1.66725011095e-16 (rtol 6.32e-5)
+PASS  Table 2 S1/2 entry 0.6699: 0.669926820824 vs 0.6699 (atol 5.0e-5)
+PASS  Table 2 S1/2 entry 0.6697: 0.669676658607 vs 0.6697 (atol 5.0e-5)
+PASS  Table 2 S1/2 entry 0.6696: 0.66962296424 vs 0.6696 (atol 5.0e-5)
+PASS  Table 2 S1/2 limit 0.6696: 0.669608231909 vs 0.6696 (atol 5.0e-5)
+PASS  Table 2 slope entry 0.15074: 0.150737167911 vs 0.15074 (atol 5.0e-6)
+PASS  Table 2 slope entry 0.15020: 0.150198999045 vs 0.1502 (atol 5.0e-6)
+PASS  Table 2 slope entry 0.15008: 0.150084182133 vs 0.15008 (atol 5.0e-6)
+PASS  Table 2 slope limit 0.15005: 0.15005271936 vs 0.15005 (atol 5.0e-6)
+PASS  Table 2 S2 entry 0.8592: 0.859208292876 vs 0.8592 (atol 5.0e-5)
+PASS  Table 2 S2 entry 0.8841: 0.884079681073 vs 0.8841 (atol 5.0e-5)
+PASS  Table 2 S2 entry 0.8956: 0.895624020872 vs 0.8956 (atol 5.0e-5)
+PASS  Table 2 S2 limit 0.9056: 0.905624020526 vs 0.9056 (atol 5.0e-5)
+PASS  Table 2 S4 entry 0.4240: 0.423997986048 vs 0.424 (atol 5.0e-5)
+PASS  Table 2 S4 entry 0.4273: 0.427333577373 vs 0.4273 (atol 5.0e-5)
+PASS  Table 2 S4 entry 0.4281: 0.428055445249 vs 0.4281 (atol 5.0e-5)
+PASS  Table 2 S4 limit 0.4283: 0.428253879049 vs 0.4283 (atol 5.0e-5)
+PASS  Table 2 cube entry -0.5463: -0.546261071882 vs -0.5463 (atol 5.0e-5)
+PASS  Table 2 cube entry -0.5502: -0.550213948949 vs -0.5502 (atol 5.0e-5)
+PASS  Table 2 cube entry -0.5511: -0.551086377298 vs -0.5511 (atol 5.0e-5)
+PASS  Table 2 cube limit -0.5513: -0.551328895422 vs -0.5513 (atol 5.0e-5)
+PASS  Table 2 flat entry 0.5743: 0.574337103447 vs 0.5743 (atol 5.0e-5)
+PASS  Table 2 flat entry 0.5467: 0.546744219365 vs 0.5467 (atol 5.0e-5)
+PASS  Table 2 flat entry 0.5336: 0.533640226863 vs 0.5336 (atol 5.0e-5)
+PASS  Table 2 flat limit 0.5222: 0.522162211691 vs 0.5222 (atol 5.0e-5)
+PASS  a_1 = 0.5337: 0.533658999776 vs 0.5337 (atol 5.0001e-5)
+PASS  a_1 = (3/(2 pi^2))^(1/3): 0.533658999776 vs 0.533658999776 (rtol 1e-25)
+PASS  K = 2.74 at l = 1e-6: 2.74054453397 vs 2.74 (atol 0.005)
+      local exponent at t*, p = 0.5: derivative 0.50006818, ratio-1.5 difference 0.50006901, formula 0.5
+PASS  Section 7.3: local exponent at t*, p = 0.5 quoted as 0.50: 0.500069013977 vs 0.5 (atol 0.005)
+      local exponent at t*, p = 1: derivative 1.0, ratio-1.5 difference 1.0, formula 1.0
+PASS  Section 7.3: local exponent at t*, p = 1 quoted as 1.00: 0.999999999634 vs 1.0 (atol 0.005)
+      local exponent at t*, p = 1.5: derivative 1.4298105, ratio-1.5 difference 1.4297911, formula 1.5
+PASS  Section 7.3: local exponent at t*, p = 1.5 quoted as 1.43: 1.42979105339 vs 1.43 (atol 0.005)
+      local exponent at t*, p = 2: derivative 1.6585436, ratio-1.5 difference 1.658517, formula 1.66667
+PASS  Section 7.3: local exponent at t*, p = 2 quoted as 1.66: 1.65851700012 vs 1.66 (atol 0.005)
+      local exponent at t*, p = 2.5: derivative 1.8313239, ratio-1.5 difference 1.831305, formula 1.83333
+PASS  Section 7.3: local exponent at t*, p = 2.5 quoted as 1.83: 1.83130498907 vs 1.83 (atol 0.005)
+      local exponent at t*, p = 3: derivative 1.9986634, ratio-1.5 difference 1.9986476, formula 2.0
+PASS  Section 7.3: local exponent at t*, p = 3 quoted as 2.00: 1.99864758283 vs 2.0 (atol 0.005)
+      local exponent at t*, p = 3.5: derivative 2.1653421, ratio-1.5 difference 2.1653259, formula 2.16667
+PASS  Section 7.3: local exponent at t*, p = 3.5 quoted as 2.17: 2.16532591957 vs 2.17 (atol 0.005)
+      local exponent at t*, p = 4: derivative 2.3318991, ratio-1.5 difference 2.3318815, formula 2.33333
+PASS  Section 7.3: local exponent at t*, p = 4 quoted as 2.33: 2.33188154658 vs 2.33 (atol 0.005)
+PASS  Section 7.3: reduction of the local exponent at p = 3/2 (0.070): 0.0701895230912 vs 0.07 (atol 0.0015)
+PASS  Section 7.3: local exponent at t = 0.5, p = 0.5 within 0.002 of Theorem 6.9: 0.499999999912 vs 0.5 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 0.5, p = 1 within 0.002 of Theorem 6.9: 0.999999999634 vs 1.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 0.5, p = 1.5 within 0.002 of Theorem 6.9: 1.4999999991 vs 1.5 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 0.5, p = 2 within 0.002 of Theorem 6.9: 1.99999999828 vs 2.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 0.5, p = 2.5 within 0.002 of Theorem 6.9: 2.49999999722 vs 2.5 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 0.5, p = 3 within 0.002 of Theorem 6.9: 2.99999999598 vs 3.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 0.5, p = 3.5 within 0.002 of Theorem 6.9: 3.49999999465 vs 3.5 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 0.5, p = 4 within 0.002 of Theorem 6.9: 3.99999999328 vs 4.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 2, p = 0.5 within 0.002 of Theorem 6.9: 0.501581547559 vs 0.5 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 2, p = 1 within 0.002 of Theorem 6.9: 0.999993365426 vs 1.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 2, p = 1.5 within 0.002 of Theorem 6.9: 1.00158518943 vs 1.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 2, p = 2 within 0.002 of Theorem 6.9: 0.999997146244 vs 1.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 2, p = 2.5 within 0.002 of Theorem 6.9: 0.999983465227 vs 1.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 2, p = 3 within 0.002 of Theorem 6.9: 0.99998009651 vs 1.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 2, p = 3.5 within 0.002 of Theorem 6.9: 0.999976778993 vs 1.0 (atol 0.002)
+PASS  Section 7.3: local exponent at t = 2, p = 4 within 0.002 of Theorem 6.9: 0.999973461705 vs 1.0 (atol 0.002)
+-- Lemma 7.2 and Theorem 7.3 (breaking time): 171 passed, 0 failed

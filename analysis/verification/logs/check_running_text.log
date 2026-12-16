@@ -1,0 +1,57 @@
+
+== Running text
+      Proposition 6.11, smooth part and three jumps, S_1.5/l: 1.34885702233, 1.33071037253, 1.3288417565; limit 1.3286335345
+PASS  Proposition 6.11: S_1.5/l -> sum |J|^p (three jumps, smooth part), l = 1e-8: 1.3288417565 vs 1.3286335345 (rtol 0.005)
+      Proposition 6.11, smooth part and three jumps, S_2/l: 1.17963807551, 1.17999638076, 1.17999996381; limit 1.18
+PASS  Proposition 6.11: S_2/l -> sum |J|^p (three jumps, smooth part), l = 1e-8: 1.17999996381 vs 1.18 (rtol 5.0e-7)
+      Proposition 6.11, smooth part and three jumps, S_3/l: 1.05324535631, 1.05399245107, 1.05399992451; limit 1.054
+PASS  Proposition 6.11: S_3/l -> sum |J|^p (three jumps, smooth part), l = 1e-8: 1.05399992451 vs 1.054 (rtol 5.0e-7)
+      Proposition 6.11, smooth part and three jumps, S_4/l: 1.01527444198, 1.01619074116, 1.01619990741; limit 1.0162
+PASS  Proposition 6.11: S_4/l -> sum |J|^p (three jumps, smooth part), l = 1e-8: 1.01619990741 vs 1.0162 (rtol 5.0e-7)
+PASS  Proposition 6.11: (1/l) int (du)^3 -> sum J^3 (three jumps, smooth part): -1.05399992451 vs -1.054 (rtol 1e-6)
+      Proposition 6.11, 3000 jumps 1/k^2, S_2/l at l = 1e-5, 1e-7, 1e-9: 1.08229618658, 1.08232296323, 1.08232323099; limit 1.0823232337
+PASS  Proposition 6.11: S_2/l -> sum |J_k|^p with infinitely many jumps (l = 1e-9): 1.08232323099 vs 1.0823232337 (rtol 1e-4)
+      Proposition 6.11, 3000 jumps 1/k^2, S_3/l at l = 1e-5, 1e-7, 1e-9: 1.01728966407, 1.01734252799, 1.01734305664; limit 1.01734306198
+PASS  Proposition 6.11: S_3/l -> sum |J_k|^p with infinitely many jumps (l = 1e-9): 1.01734305664 vs 1.01734306198 (rtol 1e-4)
+PASS  Proposition 6.11: (1/l) int (du)^3 -> sum J_k^3 with infinitely many jumps: -1.01734305664 vs -1.01734306198 (rtol 1e-4)
+PASS  t = 1.5: the jump at the shock is negative: -0.3174147072
+PASS  Proposition 6.11: d/dt (1/2) int u^2 = -|J|^3/12 at t = 1.5: -0.00266501642908 vs -0.00266501642908 (rtol 1e-12)
+PASS  Proposition 6.11: (1/l) int (du)^3 -> J^3 at t = 1.5 (l = 1e-7): -0.0319801997011 vs -0.0319801971489 (rtol 1e-5)
+PASS  Proposition 6.11: S_2/l -> J^2 at t = 1.5 (l = 1e-7): 0.100752112862 vs 0.10075209632 (rtol 1e-5)
+PASS  t = 2.0: the jump at the shock is negative: -0.3016772822
+PASS  Proposition 6.11: d/dt (1/2) int u^2 = -|J|^3/12 at t = 2.0: -0.00228795023841 vs -0.00228795023841 (rtol 1e-12)
+PASS  Proposition 6.11: (1/l) int (du)^3 -> J^3 at t = 2.0 (l = 1e-7): -0.0274553975435 vs -0.0274554028609 (rtol 1e-5)
+PASS  Proposition 6.11: S_2/l -> J^2 at t = 2.0 (l = 1e-7): 0.0910091800693 vs 0.0910091825961 (rtol 1e-5)
+PASS  t = 4.0: the jump at the shock is negative: -0.1969205639
+PASS  Proposition 6.11: d/dt (1/2) int u^2 = -|J|^3/12 at t = 4.0: -0.000636344018352 vs -0.000636344018352 (rtol 1e-12)
+PASS  Proposition 6.11: (1/l) int (du)^3 -> J^3 at t = 4.0 (l = 1e-7): -0.00763612601394 vs -0.00763612822023 (rtol 1e-5)
+PASS  Proposition 6.11: S_2/l -> J^2 at t = 4.0 (l = 1e-7): 0.0387777048902 vs 0.0387777084809 (rtol 1e-5)
+PASS  Text after Theorem 6.9: threshold 1/(8 (max psi - min psi)) = pi^2/4
+PASS  Text after Theorem 6.9: m = 1 at y0 = 0 (cosine potential)
+PASS  Remark 2.9: zeta_4 <= 1.28 for zeta_2 = 0.72
+PASS  Remark 2.9: zeta_6 <= 1.84 for zeta_2 = 0.72
+PASS  Remark 2.9: zeta_12 <= 3.52 for zeta_2 = 0.72
+PASS  Remark 2.9: zeta_6 = 1, 1.42 and 1.84 are attained with zeta_2 = 0.72, zeta_3 = 1
+PASS  Remark 2.9: zeta_6 = 1.85 is not concave with zeta_2 = 0.72, zeta_3 = 1
+PASS  Section 8.1: the Kolmogorov realisation has flatness 3/2 at every separation: 3/2
+PASS  Section 8.1: the Burgers realisation has flatness ~ 1/(2 l): 1/2
+PASS  Section 8.2: zeta_2(SL) - 2/3 quoted as 0.0293: 0.0292698988178 vs 0.0293 (atol 5.0001e-5)
+PASS  Section 3.1: 2 - zeta_6(SL) = 2/9 exactly
+PASS  Section 8.1: zeta_4(SL) - 2 zeta_2(SL) quoted as -0.11: -0.112202639506 vs -0.11 (atol 5.0001e-3)
+PASS  Section 3.2: the skewness of Z_s is -s/sqrt(2)
+PASS  Section 6.4: S_1(l)/l -> 2/t for u = w/t
+PASS  Section 6.4: S_p(l)/l -> t^-p for u = w/t at p = 2, 3/2 and 4
+PASS  Figure 2: the log-normal exponents (mu = 0.2) have their maximum at p = 16.5
+PASS  Figure 2: the log-normal exponents are negative beyond p = 33
+PASS  Prop. 5.4: maximum at 3/2 + 3/mu and second zero at 3 + 6/mu
+PASS  Section 5: tau_{q+2} - (5/3) tau_{q+1} + (2/3) tau_q + 2/9 = 0: largest residual 0.0e+00
+PASS  Section 5: tau_0 = tau_1 = 0
+PASS  Prop. 5.4: zeta_4 < 2 zeta_2 for She--Leveque
+PASS  Section 5: l <= lambda^(-n(l)) < lambda l
+PASS  zeta_3 = 2 and zeta_4 - 2 zeta_2 = -1 for min(p, 1 + p/3)
+PASS  min(p, 1) <= min(p, 1 + p/3) <= p
+PASS  C(h) = (3/2)(1 - h) on [1/3, 1] for min(p, 1 + p/3): 8.881784197e-16 vs 0.0 (atol 1e-3)
+PASS  min over the classes (kappa + p h): min(p, 1 + p/3)
+PASS  An increment l^h occurs at distance of order l^(3(1-h)/2)
+PASS  zeta_2 = 5/3 <-> E(k) ~ k^(-1-5/3) = k^(-8/3), |u_k| ~ k^(-4/3)
+-- Running text: 48 passed, 0 failed

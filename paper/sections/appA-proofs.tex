@@ -1,0 +1,670 @@
+% sections/appA-proofs.tex
+% Appendix A: proofs of the results whose proofs are not in the main text.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Proofs}\label{app:proofs}
+
+\subsection{Proofs for \texorpdfstring{\S\,\ref{sec:setting}}{section \ref{sec:setting}}}\label{app:setting}
+
+\begin{proof}[Proof of \cref{lem:calculus}]
+(i) and (ii) Limits are unique, and the logarithm of a product of
+nonzero numbers is the sum of the logarithms.
+
+(iii) Divide $\log f\le\log C+\log g$ by $\log\ell<0$ and pass to the
+limit. This gives $a\ge b$. For the second assertion, a zero of $f$
+gives the quotient $0$. At other points,
+$\log f(\ell)/\log\ell\ge\log C/\log\ell\to0$.
+
+(iv) For small $\ell$, $\log f(\ell)\ge(a/2)\log\ell$, and the
+right-hand side is positive and tends to infinity.
+
+(v) Here
+$\log c+e\log\ell\le\log h(\ell)\le\log C+\log(1+\abs{\log\ell})+e\log\ell$,
+and $\log(1+\abs{\log\ell})/\log\ell\to0$.
+
+(vi) Let $e$ be the smallest of the $e_i$, attained at $i_0$. Then
+$w_{i_0}\ell^{e}\le\sum_iw_i\ell^{e_i}\le\bigl(\sum_iw_i\bigr)\ell^{e}$
+for $\ell<1$, and (v) applies.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:convex}]
+(i) Concavity at $3$ between $0$ and $p$ gives
+$\zeta_3\ge(3/p)\zeta_p$, hence $\zeta_p\le(p/3)\zeta_3\le p/3$.
+Concavity at $3$ between $a$ and $b$ gives
+$(b-3)\zeta_a+(3-a)\zeta_b\le(b-a)\zeta_3\le b-a$. Subtract
+$(b-3)a/3+(3-a)b/3=b-a$ from both sides. The result is
+$(b-3)(\zeta_a-a/3)\le(3-a)(b/3-\zeta_b)$, which is
+\cref{eq:cross}. The last claim is the case $a=2$.
+
+(ii) The function $g(p)=\zeta_p-p/3$ is concave and vanishes at $0$
+and $3$, so $g\ge0$ on $[0,3]$ and $g\le0$ on $[3,\infty)$. If
+$\zeta$ is nondecreasing, then $\zeta_p\le\zeta_3=1$ for $p\le3$ and
+$\zeta_p\ge1$ for $p\ge3$. The bound $p/3$ is attained by
+$q\mapsto q/3$ and the bound $1$ by $q\mapsto\min(q/\min(p,3),1)$.
+
+(iii) In the first case $g\ge0$ on $[0,3]$ and $g(p_0)=0$. For
+$p\in(0,p_0)$, write $p_0$ as a convex combination of $p$ and $3$.
+Then $0=g(p_0)\ge\lambda g(p)$ with $\lambda>0$. Since $g(p)\ge0$, we
+have $g(p)=0$. The same argument applies on $(p_0,3)$ with the
+endpoint $0$.
+
+In the second case of (iii), write $3$ as a convex combination
+of $p\in(0,3)$ and $p_0$. This gives $g(p)=0$. On $[3,p_0]$, part
+(ii) gives $g\le0$, and concavity between the zeros $3$ and $p_0$
+gives $g\ge0$.
+
+(iv) The first claim follows from \cref{eq:cross} with $a=p_1$,
+where $p_1\ne3$ because $\zeta_3=1$. For the second, $-g$ is convex
+and vanishes at $3$, so the slope $-g(p)/(p-3)$ of its chords from
+$3$ is nondecreasing on $(3,\infty)$.
+
+(v) Monotonicity gives $\zeta_a=\zeta_b=c$ and $\zeta_p=c$ on
+$[a,b]$. For $p>b$, $\zeta_p\ge c$ by monotonicity, and concavity at
+$b$ between $a$ and $p$ gives $c\ge\lambda c+(1-\lambda)\zeta_p$
+with $\lambda<1$, hence $\zeta_p\le c$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:flatness}]
+(c) By \cref{lem:calculus}(ii) the ratio has exponent
+$\zeta_q-(q/p)\zeta_p<0$, and (iv) of the same lemma applies. (a) If
+$\zeta_4<2\zeta_2$ the two exponents are not both zero, so
+$\Prob(X_\ell\ne0)>0$ for small $\ell$ and (c) applies. (b)
+By \cref{thm:constraints}, $\zeta$ is flux-admissible, and
+\cref{eq:cross} with $a=2$, $b=4$ gives $\zeta_4\le2-\zeta_2$, which
+is smaller than $2\zeta_2$ exactly when $\zeta_2>2/3$.
+\end{proof}
+
+\subsection{Proofs for \texorpdfstring{\S\,\ref{sec:real}}{section \ref{sec:real}}}\label{app:real}
+
+\begin{proof}[Proof of \cref{lem:moments}]
+\emph{Upper bound.} Fix $u$ and write $\tau=\tau(u)$. If
+$H(\tau)\ne\emptyset$ then $G(\tau)\in H(\tau)$, so
+$\zeta_p\le\tau+pG(\tau)$ and, because $\ell<1$,
+$Y_\ell(u)^p=\ell^{pG(\tau)}\le\ell^{\zeta_p-\tau}=\ell^{\zeta_p}/u$.
+Hence $Y_\ell(u)^p\le\min(1,\ell^{\zeta_p}/u)$ for every $u$, and
+\[
+  M_p(\ell)\le\int_0^1\min\bigl(1,\ell^{\zeta_p}/u\bigr)\dd u
+  =\ell^{\zeta_p}\bigl(1+\zeta_p\abs{\log\ell}\bigr),
+\]
+where we used $\zeta_p\ge0$. The right-hand side is at most the bound
+in the statement.
+
+\emph{Lower bound.} By concavity there is a supporting line at $p$:
+a number $h_p$ with $\zeta_q\le\zeta_p+h_p(q-p)$ for all $q\ge0$.
+For $q>p$, monotonicity gives $h_p\ge0$. At $q=0$ the same inequality
+shows that the intercept $\tau_p=\zeta_p-ph_p$ is nonnegative.
+Thus $h_p\in H(\tau)$ for every $\tau\ge\tau_p$, so that
+$G(\tau)\le h_p$ and $Y_\ell(u)\ge\ell^{h_p}$ whenever
+$\tau(u)\ge\tau_p$. This event has probability $\ell^{\tau_p}$, and
+therefore $M_p(\ell)\ge\ell^{\tau_p}\ell^{ph_p}=\ell^{\zeta_p}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:analytic}]
+For $p>0$ the hypothesis makes $\E\abs{X}^p=A_p\ell^{\zeta_p}$ finite
+and positive, so $\Prob(X\ne0)>0$. On the event $X\ne0$ write
+$\abs{X}^p=\mathrm{e}^{pT}$ with $T=\log\abs{X}$. The function
+$F_X(p)=\E\bigl[\mathrm{e}^{pT};X\ne0\bigr]$ is the moment generating
+function of $T$ under the restriction of the probability to
+$\{X\ne0\}$. It is finite at every $p>0$ and hence real-analytic on
+$(0,\infty)$. The same holds for $F_{X'}$.
+
+Dividing the two identities gives $(\ell'/\ell)^{\zeta_p}=F_{X'}(p)/F_X(p)$, a positive
+real-analytic function of $p>0$. Hence
+$\zeta_p=\log\bigl(F_{X'}(p)/F_X(p)\bigr)/\log(\ell'/\ell)$ is
+real-analytic on $(0,\infty)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:bernstein}]
+(a) Put $\lambda=\abs{\log\ell}$, which ranges over $(0,\infty)$. If
+$Y_\ell$ exists, let $T=-\log Y_\ell\ge0$ on the event
+$\{Y_\ell>0\}$. Then
+$e^{-\lambda\zeta_p}=\E\bigl[e^{-pT};Y_\ell>0\bigr]$ for $p>0$, so
+that $p\mapsto e^{-\lambda\zeta_p}$ is the Laplace transform of a
+measure on $[0,\infty)$ of mass $\Prob(Y_\ell>0)\le1$. Thus
+$\zeta\ge0$, and $e^{-\lambda\zeta}$ is completely monotone for every
+$\lambda>0$. For nonnegative functions this property characterises
+the Bernstein functions \citep{ssv12}. The limit $p\to0^+$ gives
+$\Prob(Y_\ell>0)=\ell^{\zeta_{0+}}$.
+
+Conversely, let $\zeta$ be a Bernstein function. Then
+$e^{-\lambda\zeta}$ is completely monotone and at most one. Bernstein's
+theorem gives a measure $\mu_\lambda$ on $[0,\infty)$ with this
+Laplace transform. Its mass is $m_\lambda=e^{-\lambda\zeta_{0+}}\in(0,1]$.
+Set $Y_\ell=0$ with probability $1-m_\lambda$. Otherwise put
+$Y_\ell=e^{-T}$, where $T$ has the distribution $\mu_\lambda/m_\lambda$.
+
+(b) Let $U$ and $V$ be independent and uniform on $(0,1)$. For each
+$\ell$, let $Y_\ell$ be the quantile function of the law in (a),
+evaluated at $U$. Put $s(\ell)=\ell^{1-\zeta_3}\in(0,1]$, realise the
+variable $Z_{s(\ell)}$ of \cref{lem:sign} as a function of $V$, and put
+$X_\ell=(c/2)^{1/3}\,Y_\ell\,Z_{s(\ell)}$. All these variables live on
+one probability space. The claims follow from \cref{lem:sign} and
+$\E Y_\ell^{3}=\ell^{\zeta_3}$.
+\end{proof}
+
+\subsection{Proofs for \texorpdfstring{\S\,\ref{sec:cascade}}{section \ref{sec:cascade}}}\label{app:cascade}
+
+\begin{proof}[Proof of \cref{prop:k62}]
+The quadratic has its maximum at $p=3/2+3/\mu$ and its second zero
+at $p=3+6/\mu$, and the consequence is \cref{thm:constraints}(b).
+For the She--Leveque exponents, concavity and monotonicity follow
+from those of $p\mapsto-(2/3)^{p/3}$. The strict inequalities follow
+from \cref{prop:convex}(ii) and (iii), since $\zeta^{\mathrm{SL}}$ is
+strictly concave. The inequality
+$\zeta^{\mathrm{SL}}_4<2\zeta^{\mathrm{SL}}_2$ reduces to
+$(2/3)^{4/3}>2\,(2/3)^{2/3}-1$, which holds because $(x-1)^2>0$ for
+$x=(2/3)^{2/3}$.
+\end{proof}
+
+\subsection{Proofs for \texorpdfstring{\S\,\ref{sec:burgers}}{section \ref{sec:burgers}}}\label{app:burgers}
+
+\begin{proof}[Proof of \cref{thm:shock}]
+Write $d=\del u$ and $d^{\pm}=\max(\pm d,0)$.
+
+(a) Since $d\le K\ell$ we have $d^+\le K\ell$, and
+$\int_0^1d\dd x=\int_1^{1+\ell}u-\int_0^{\ell}u\ge-2U\ell$. Hence
+$\int_0^1\abs{d}=\int_0^1(2d^+-d)\le2(K+U)\ell$. For $p\ge1$ use
+$\abs{d}^p\le(2U)^{p-1}\abs{d}$, and for $p\le1$ Jensen's
+inequality.
+
+(b) For $x\in(x_0-\ell,x_0)$ the points $a=x$ and $b=x+\ell$ lie on
+either side of $x_0$ within distance $r$, so $d(x)\le-J_0$. This set
+lies in $(0,1]$ and has length $\ell$, which gives the lower bound.
+Also $d^3\le K^3\ell^3$ everywhere and $d^3\le-J_0^3$ on that set.
+
+(c) Parts (a) and (b) bound $S_p$ between two positive multiples of
+$\ell$ for $p\ge1$. For $\ell$ as in (b), the signed third moment is
+at most $-(J_0^3/2)\ell$ whenever $K^3\ell^2\le J_0^3/2$. For the
+flatness, (a) with $p=2$ and (b) with $p=4$ give
+$S_4(\ell)/S_2(\ell)^2\ge J_0^4/\bigl(16\,U^2(K+U)^2\,\ell\bigr)$.
+
+(d) By periodicity $\int_0^1d=0$, so
+$\int_0^1d^+=\int_0^1d^-\ge J_0\ell$ by (b). Since $0\le d^+\le K\ell$
+and $p\le1$, $(d^+)^p\ge(K\ell)^{p-1}d^+$, and therefore
+$S_p(\ell)\ge\int_0^1(d^+)^p\ge J_0K^{p-1}\ell^{p}$, which is more than
+stated. Together with (a) this gives the exponent $p$ for
+$0<p\le1$; the case $p=0$ is trivial.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:regular}]
+(a) The bounds follow from $\abs{\del u}\le L\ell^\alpha$. For
+$\alpha>1/3$ they give $S_3(\ell)/\ell\le L^3\ell^{3\alpha-1}\to0$,
+whereas a flux bound gives $S_3(\ell)\ge\abs{B_3(\ell)}\ge c\ell$. (b) We have
+$\int_a^b\del u=\int_b^{b+\ell}u-\int_a^{a+\ell}u$, and each of the
+two integrals differs from $\ell u(b)$, respectively $\ell u(a)$, by
+at most $L\ell^2/2$. Hence
+$\int_0^1\abs{\del u}\ge\bigabs{\int_a^b\del u}\ge
+\ell\abs{u(b)-u(a)}-L\ell^2$, which implies the stated bound. For
+$p\ge1$ Jensen's inequality gives
+$S_p\ge S_1^p$, and for $p\le1$ the bound $\abs{\del u}\le L\ell$
+gives $S_p\ge(L\ell)^{p-1}S_1$; with $S_p\le(L\ell)^p$ the exponent
+is $p$. Finally $S_4\le(L\ell)^4$ and $S_2\ge S_1^2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:hopflax}]
+(a) Let $x<x'$ and write $y=y(x)$, $y'=y(x')$. Add the minimality
+inequality of $y$ at $x$ against $y'$ and that of $y'$ at $x'$ against
+$y$. This gives $(x-y)^2+(x'-y')^2\le(x-y')^2+(x'-y)^2$, that is,
+$(x'-x)(y'-y)\ge0$. Then
+$u(x+\ell)-u(x)=\bigl(\ell-(y(x+\ell)-y(x))\bigr)/t\le\ell/t$.
+
+(b) The competitor $z=x$ gives
+$(x-y)^2\le2t\,(\psi(x)-\psi(y))\le4Bt$.
+
+(c) The function minimised in \cref{eq:hopflax} is continuous and
+tends to infinity as $\abs{z}\to\infty$. A minimiser therefore exists.
+For a $1$-periodic potential, choose minimisers for $x\in[0,1)$ and
+extend the selection by translation.
+
+(d) The first identity is the definition. Fix $z=y(x)$. The smooth
+function $(x',t')\mapsto\psi(z)+(x'-z)^2/(2t')$ lies above $\varphi$
+and agrees with it at $(x,t)$. Where the partial derivatives of
+$\varphi$ exist, they therefore equal those of this function, namely
+$(x-z)/t$ and $-(x-z)^2/(2t^2)$.
+
+Finally, suppose that $\psi$ is continuous and $\abs{\psi}\le B$. For
+each $t>0$, choose a minimiser $y_t(x)$ by (c). The competitor $z=x$ and
+part (b) give
+\[
+  \psi(y_t(x))\le\varphi(x,t)\le\psi(x),\qquad
+  \abs{x-y_t(x)}\le(4Bt)^{1/2}.
+\]
+Continuity of $\psi$ at $x$ gives the initial limit.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:omitted}]
+(a) Suppose $y(x)=b$. Choose an integer $k$ with
+$\abs{x-(a+k)}\le1/2$. By periodicity the competitor $z=a+k$ has
+cost at most $\psi(a)+1/(8t)$. This is smaller than $\psi(b)$ and
+hence smaller than the cost of $b$, a contradiction.
+
+(b) Suppose $y(x)=y_0$. Add the minimality inequalities for the
+competitors $z=y_0+s$ and $z=y_0-s$. This gives
+$2\psi(y_0)+(x-y_0)^2/t\le\psi(y_0+s)+\psi(y_0-s)+\bigl((x-y_0)^2+s^2\bigr)/t$,
+which contradicts the hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:jump}]
+The periodicity relation makes $y$ unbounded above and below. Since
+$y$ is nondecreasing, the set $\{x:y(x)<y_0\}$ is nonempty and bounded
+above. Let $x_1$ be its supremum, and let $y^-\le y_0\le y^+$ be the
+one-sided limits of $y$ at $x_1$. If $y^-=y^+$, then $y(x_1)=y_0$,
+which is excluded. Hence $\Delta=y^+-y^->0$.
+
+Choose $k\in\mathbb Z$ such that $x_0=x_1+k\in(0,1]$. By the
+periodicity relation the one-sided limits of $y$ at $x_0$ also differ
+by $\Delta$, and since $y$ is nondecreasing, $y(b)-y(a)\ge\Delta$
+whenever $a<x_0<b$. If $x_0-\Delta/4<a<x_0<b<x_0+\Delta/4$, then
+$u(b)-u(a)=\bigl((b-a)-(y(b)-y(a))\bigr)/t\le(\Delta/2-\Delta)/t$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:early}]
+The derivative of the function minimised in \cref{eq:hopflax}
+vanishes at $y(x)$, which gives $u_0(y(x))=(x-y(x))/t$, that is,
+$x=y+t\,u_0(y)$. For $x<x'$, with $y\le y'$ the corresponding feet,
+\[
+  x'-x=(y'-y)+t\,\bigl(u_0(y')-u_0(y)\bigr)\ge(1-tm)\,(y'-y),
+\]
+so $y$ is Lipschitz with constant $1/(1-tm)$ and
+$\abs{u(x')-u(x)}\le L\,(y'-y)\le L(x'-x)/(1-tm)$. The map $y$ is
+continuous and nondecreasing, and $y(x+1)=y(x)+1$ makes it onto $\R$.
+Thus $u=u_0\circ y$ is a nonconstant $1$-periodic function and takes
+two different values on $[0,1]$. \Cref{prop:regular}(b) applies.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:jumps}]
+(a) Write $u=g-h$ as in \cref{sec:jumps}. Replace $g$ and $h$ by
+their right-continuous representatives. This preserves their one-sided
+limits, and hence the jumps of $u$, and it changes their values only
+on countable sets, which leaves the integrals unchanged. Let $\mu_g$ and $\mu_h$ be their
+Stieltjes measures and $\mu=\mu_g-\mu_h$. Then
+$\del u(x)=\mu((x,x+\ell])$ and $\mu(\{y\})=J(y)$.
+
+Let $f(s)=\abs{s}^p$ or
+$f(s)=s^3$, and put $G(s)=f(s)/s$ for $s\ne0$ and $G(0)=0$. Since
+$p>1$, $G$ is continuous, and
+$f(\del u(x))=G(\del u(x))\,\mu((x,x+\ell])$. Fubini's theorem and
+periodicity give
+\[
+  \frac1\ell\int_0^1f(\del u)\dd x
+  =\int_{(0,1]}\int_0^1G\bigl(\del u(y-\ell r)\bigr)\dd r\,\mu(\dd y).
+\]
+For $0<r<1$ the interval $(y-\ell r,\,y-\ell r+\ell]$ contains $y$
+and shrinks to $\{y\}$, so that $\del u(y-\ell r)\to J(y)$. The
+increments are bounded, and dominated convergence for the finite
+measures $\mu_g$ and $\mu_h$ on a period gives the limit
+$\int_{(0,1]}G(J(y))\,\mu(\dd y)$. The integrand vanishes except at
+the countably many jumps, so the limit equals
+$\sum_kG(J_k)J_k=\sum_kf(J_k)$.
+
+(b) Take $g(x)=x/t$ and $h=y/t$. Both are nondecreasing and increase
+by $1/t$ over a period. The function $g$ is continuous, so each jump
+of $u$ is minus a jump of $h$ and is negative. Part (a) with
+$f(s)=s^3$ gives the limit $\sum_kJ_k^3=-\sum_k\abs{J_k}^3$.
+
+(c) With $s=(u_-+u_+)/2$, the left-hand side equals
+\[
+  (u_+-u_-)\Bigl(\frac{(u_++u_-)^2}{4}-\frac{u_+^2+u_+u_-+u_-^2}{3}\Bigr)
+  =-\frac{(u_+-u_-)^3}{12}.
+\]
+\end{proof}
+
+\subsection{Proofs for \texorpdfstring{\S\,\ref{sec:preshock}}{section \ref{sec:preshock}}}\label{app:preshock}
+
+\begin{proof}[Proof of \cref{prop:degenerate}]
+The bound on the compression gives $F(s')-F(s)\ge(s'-s)(1-\tstar m)=0$
+for $s\le s'$, where $F(s)=s+\tstar u_0(s)$, so $F$ is nondecreasing.
+On $I$, $F(s)=a+\tstar u_0(a)=x_0$. A selected initial position is a
+critical point of the function minimised in \cref{eq:hopflax}, so
+$F(y(x))=x$ for every $x$. If $x<x_0$, then $y(x)<a$, since
+$y(x)\ge a$ would give $x=F(y(x))\ge F(a)=x_0$. In the same way
+$x>x_0$ gives $y(x)>b$.
+
+Put $r=(m(b-a)-J_0)/(2m)$, and let
+$x_0-r<a'<x_0<b'<x_0+r$. Then $y(b')-y(a')>b-a$ and $b'-a'<2r$, and
+\[
+  u(b')-u(a')=\frac{(b'-a')-(y(b')-y(a'))}{\tstar}
+  <m\,\bigl(2r-(b-a)\bigr)=-J_0 .
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:preshock}]
+(a) We have $F'=1+u_0'/m\ge0$. Equality holds only at the isolated
+points $y_i+k$, so $F$ is strictly increasing. The periodicity of $u_0$
+gives $F(y+1)=F(y)+1$, and hence $F$ is onto. The function of $z$ minimised
+in \cref{eq:hopflax} at time $\tstar$ has the derivative
+$u_0(z)-(x-z)/\tstar=(F(z)-x)/\tstar$, which is negative for
+$z<F^{-1}(x)$ and positive for $z>F^{-1}(x)$. The minimiser is
+therefore unique and equal to $y=F^{-1}(x)$, and
+$u(x)=(x-y)/\tstar=u_0(y)$. The inverse function theorem gives the
+differentiability of $F^{-1}$ at the points $F(y)$ with $F'(y)\ne0$.
+
+(b) Since $u_0'$ has a minimum at $y_i$, $u_0''(y_i)=0$, and Taylor's
+formula gives $u_0'(y_i+s)=-m+3b_is^2+o(s^2)$. Hence
+$F'(y_i+s)=(3b_i/m)\,s^2\,(1+o(1))$ and
+$F(y_i+s)-x_i=(b_i/m)\,s^3\,(1+o(1))$, so that
+$s(r)=F^{-1}(x_i+r)-y_i$ satisfies
+$s(r)=(mr/b_i)^{1/3}(1+o(1))$ as $r\to0$. Then
+\[
+  u(x_i+r)-u(x_i)=u_0(y_i+s)-u_0(y_i)=-m\,s\,(1+o(1))
+  =-a_i\,r^{1/3}\,(1+o(1)),
+\]
+and, since $u_x=(u_0'/F')\circ F^{-1}$,
+\[
+  u_x(x_i+r)=-\frac{m^2}{3b_i}\,s^{-2}\,(1+o(1))
+  =-\frac{a_i}{3}\,\abs{r}^{-2/3}\,(1+o(1)).
+\]
+
+(c) The two bounds on $u_x$ follow from (b) and from the continuity
+of $u_x$ away from the singular points. The function $u$ is
+continuous, and its derivative is continuous away from the isolated
+singular points and integrable near each of them. Hence $u$ is locally
+absolutely continuous. For
+$0<r_1<r_2\le2\delta$,
+\[
+  \abs{u(x_i+r_2)-u(x_i+r_1)}\le C\int_{r_1}^{r_2}r^{-2/3}\dd r
+  =3C\,\bigl(r_2^{1/3}-r_1^{1/3}\bigr)\le3C\,(r_2-r_1)^{1/3},
+\]
+and the same holds on the other side of $x_i$. For two points on
+opposite sides of $x_i$, add the two bounds and use
+$\alpha^{1/3}+\beta^{1/3}\le2^{2/3}(\alpha+\beta)^{1/3}$.
+
+(d) Let $x<x'$. If $x'-x\ge\delta/2$, then
+$\abs{u(x')-u(x)}\le2\sup\abs{u}\le2\sup\abs{u}\,(2/\delta)^{1/3}(x'-x)^{1/3}$.
+If $x'-x<\delta/2$ and one of the points lies within $\delta$ of a
+singular point, both lie in its interval of (c), which gives the bound
+$6C(x'-x)^{1/3}$. Otherwise the segment $[x,x']$ keeps a distance
+$\delta/2$ from the singular points, so that
+$\abs{u(x')-u(x)}\le C(x'-x)\le C(\delta/2)^{2/3}(x'-x)^{1/3}$. For
+$\alpha>1/3$, (b) gives
+$\abs{u(x_i+r)-u(x_i)}/r^{\alpha}=a_ir^{1/3-\alpha}(1+o(1))\to\infty$
+as $r\to0^+$, so no H\"older bound with exponent $\alpha$ holds.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:preshock}]
+Let $\delta$ and $C$ be as in \cref{lem:preshock}(c), and let
+$0<\ell<\delta/2$. Choose an interval of length one whose endpoints
+lie outside the closed $\delta$-neighbourhoods of the points $x_i+k$.
+By periodicity we may integrate over this interval. Translate each
+$x_i$ by an integer so that $N_i=\{x:\abs{x-x_i}<\delta\}$ lies inside
+it, and let $R$ be the remainder of the interval.
+If $x\in R$, every point of $[x,x+\ell]$ is at distance at least
+$\delta/2$ from the singular points, and therefore
+\begin{equation}\label{eq:outer}
+  \abs{\del u(x)}\le C\,\ell\qquad(x\in R).
+\end{equation}
+
+(i) Absolute continuity gives
+$\del u(x)/\ell=\ell^{-1}\int_0^{\ell}u_x(x+s)\dd s$. By
+\cref{lem:preshock}(c), the periodic function $u_x$ belongs to
+$L^q(0,1)$ for every $q\in[1,3/2)$. For such $q$ the continuity of
+translations in $L^q$ gives
+\[
+  \Bigl\|\frac{\del u}{\ell}-u_x\Bigr\|_{L^q(0,1)}
+  \le\frac1\ell\int_0^{\ell}\bigl\|u_x(\cdot+s)-u_x\bigr\|_{L^q(0,1)}\dd s
+  \longrightarrow0 ,
+\]
+which is the claim for $1\le p<3/2$. For $0<p<1$ we use
+$\bigabs{\abs{\alpha}^p-\abs{\beta}^p}\le\abs{\alpha-\beta}^p$ and
+Jensen's inequality:
+$\bigabs{S_p(\ell)/\ell^p-\int_0^1\abs{u_x}^p}\le
+\|\del u/\ell-u_x\|_{L^1(0,1)}^{\,p}\to0$. The limit is positive
+because $u$ is not constant.
+
+(iii) Let $p>3/2$. By \cref{eq:outer} the region $R$ contributes at
+most $C^p\ell^p=o(\ell^{1+p/3})$. On $N_i$ we substitute
+$x=x_i+\ell X$:
+\[
+  \int_{N_i}\abs{\del u}^p\dd x
+  =\ell^{1+p/3}\int_{\abs{X}<\delta/\ell}\abs{g_\ell(X)}^p\dd X,
+\]
+where
+\[
+  g_\ell(X)=\frac{u(x_i+\ell(X+1))-u(x_i+\ell X)}{\ell^{1/3}} .
+\]
+By \cref{lem:preshock}(b),
+$g_\ell(X)\to-a_i\bigl((X+1)^{1/3}-X^{1/3}\bigr)$ for every $X$.
+
+Dominated convergence needs a bound that does not depend on $\ell$. The
+H\"older bound of \cref{lem:preshock}(c) gives
+$\abs{g_\ell(X)}\le6C$. If $\abs{X}\ge2$, the interval between
+$x_i+\ell X$ and $x_i+\ell(X+1)$ stays at distance at least
+$\ell\abs{X}/2$ from $x_i$, and the bound on $u_x$ gives
+$\abs{g_\ell(X)}\le2^{2/3}C\abs{X}^{-2/3}$. Thus
+$\abs{g_\ell(X)}^p\le C'(1+\abs{X})^{-2p/3}$ for all
+$\abs{X}<\delta/\ell$, and the right-hand side is integrable over
+$\R$ because $p>3/2$. Dominated convergence, applied to the
+functions equal to $\abs{g_\ell}^p$ for $\abs{X}<\delta/\ell$ and to
+zero elsewhere, gives
+$\int_{N_i}\abs{\del u}^p\dd x=\ell^{1+p/3}\bigl(a_i^pI_p+o(1)\bigr)$.
+
+(ii) The region $R$ contributes $O(\ell^{3/2})$ by \cref{eq:outer}.
+For each $i$, the points with $\abs{x-x_i}\le2\ell$ contribute at
+most $4\ell\,(6C\ell^{1/3})^{3/2}=O(\ell^{3/2})$. For $0<\abs{r}\le2\delta$
+write $u_x(x_i+r)=-(a_i/3)\abs{r}^{-2/3}(1+\epsilon(r))$, and put
+$\omega(\rho)=\sup_{0<\abs{r}\le\rho}\abs{\epsilon(r)}$ for
+$0<\rho\le2\delta$. By \cref{lem:preshock}(b,c), $\omega$ is bounded
+and tends to zero with $\rho$.
+
+Let $2\ell<\abs{r}<\delta$ and $0\le s\le\ell$. Then $r+s$ has the
+sign of $r$, and $\abs{r}/2\le\abs{r+s}\le3\abs{r}/2$. Integration
+gives
+\[
+  \del u(x_i+r)=\int_0^{\ell}u_x(x_i+r+s)\dd s
+  =-\frac{a_i}{3}\,\ell\,\abs{r}^{-2/3}\bigl(1+\eta_\ell(r)\bigr),
+\]
+where
+\[
+  \abs{\eta_\ell(r)}\le c\,\Bigl(\frac{\ell}{\abs{r}}+\omega(2\abs{r})\Bigr),
+\]
+with a constant $c$ that does not depend on $\ell$ and $r$. Hence
+\[
+  \int_{2\ell<\abs{r}<\delta}\abs{\del u(x_i+r)}^{3/2}\dd r
+  =\Bigl(\frac{a_i}{3}\Bigr)^{3/2}\ell^{3/2}
+  \Bigl(2\log\frac{\delta}{2\ell}+E_\ell\Bigr),
+\]
+where
+\[
+  \abs{E_\ell}\le c'\int_{2\ell}^{\delta}
+  \Bigl(\frac{\ell}{r}+\omega(2r)\Bigr)\frac{\dd r}{r}.
+\]
+The first part of the last integral is at most $1/2$, and the second
+is $o(\abs{\log\ell})$ because $\omega(2r)\to0$ as $r\to0$. The sum
+over $i$ gives (ii).
+
+(iv) The argument for (iii) applies to the signed cube: the region
+$R$ contributes $O(\ell^3)$, and on $N_i$ dominated convergence
+gives $\ell^{2}\bigl(-a_i^3I_3+o(1)\bigr)$, since
+$(X+1)^{1/3}-X^{1/3}>0$. For the energy, the substitution $x=F(y)$
+gives
+\[
+  \int_0^1u(x,\tstar)^2\dd x=\int_0^1u_0^2\,F'\dd y
+  =\int_0^1u_0^2\dd y+\frac{1}{3m}\int_0^1\bigl(u_0^3\bigr)'\dd y
+  =\int_0^1u_0^2\dd y .
+\]
+
+The exponents follow from (i) to (iii) and \cref{lem:calculus}(v),
+and the limit of the flatness from (iii).
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:gradients}]
+Let $\delta$ and $C$ be as in \cref{lem:preshock}(c), and let $g>C$.
+Away from the $\delta/2$-neighbourhoods of the singular points
+$\abs{u_x}\le C<g$. By periodicity we may count the set in a window
+of length one that contains these neighbourhoods. Fix $\eta\in(0,1)$.
+By \cref{lem:preshock}(b) there is $\rho\in(0,\delta/2)$ such that
+\[
+  (1-\eta)\,\frac{a_i}{3}\abs{r}^{-2/3}\le-u_x(x_i+r)
+  \le(1+\eta)\,\frac{a_i}{3}\abs{r}^{-2/3}\qquad(0<\abs{r}<\rho)
+\]
+for every $i$.
+
+The function $u_x$ is continuous, and hence bounded, on
+the closed sets $\rho\le\abs{r}\le\delta/2$. For sufficiently large
+$g$, therefore, $u_x(x_i+r)\ge-g$ on these sets. The set of $r$ with
+$0<\abs{r}<\delta/2$ and $u_x(x_i+r)<-g$ then contains the punctured
+interval
+$0<\abs{r}<\bigl((1-\eta)a_i/(3g)\bigr)^{3/2}$ and lies in the
+interval $\abs{r}<\bigl((1+\eta)a_i/(3g)\bigr)^{3/2}$. Its length
+therefore lies between $2(1-\eta)^{3/2}\bigl(a_i/(3g)\bigr)^{3/2}$
+and $2(1+\eta)^{3/2}\bigl(a_i/(3g)\bigr)^{3/2}$. We sum over $i$ and
+let $\eta\to0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:continuity}]
+Fix $x$. For $t_0/2\le t\le2t_0$, \cref{prop:hopflax}(b) gives
+$(x-y(x,t))^2\le8Bt_0$, so that the selected positions stay in a
+compact interval. Let $z$ be the limit of $y(x,t_n)$ along a sequence
+$t_n\to t_0$. Passing to the limit in the minimality inequality
+\[
+  \psi(y(x,t_n))+\frac{(x-y(x,t_n))^2}{2t_n}\le\psi(w)+\frac{(x-w)^2}{2t_n}
+\]
+for each $w$, with $\psi$ continuous, shows that $z$ is a minimiser at
+time $t_0$. Hence $z=y_0(x)$. A bounded function with a single cluster
+point converges, so $y(x,t)\to y_0(x)$ and
+$u(x,t)\to(x-y_0(x))/t_0$.
+
+For $t\ge t_0/2$, \cref{prop:hopflax}(b)
+also gives $\abs{u}\le(8B/t_0)^{1/2}$, and dominated convergence on
+$[0,1]$ gives the convergence of $S_p(\ell,t)$.
+
+Under the nondegeneracy assumptions of \cref{sec:preshock},
+\cref{lem:preshock}(a) gives the
+unique minimiser $y_0=F^{-1}$ at $\tstar$. By \cref{thm:preshock},
+$S_p(\ell,\tstar)>0$ for small $\ell$, so that
+$Q_p(\ell,t)\to Q_p(\ell,\tstar)$ as $t\to\tstar$, and
+$Q_p(\ell,\tstar)\to\min(p,1+p/3)$ as $\ell\to0^+$. For $t\ne\tstar$,
+\cref{thm:transition} gives the inner limits $p$ and $\min(p,1)$,
+which do not depend on $t$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:similarity}]
+Write $r=\abs{\theta}^{1/2}$, $e=\theta/\abs{\theta}$,
+$x=x_1(t)+r^3X$ and $y(x,t)=y_1+r\sigma$. Put
+\[
+  Q(s)=\psi(y_1+s)-\psi(y_1)-u_0(y_1)\,s+\tfrac m2\,s^2 .
+\]
+Since $u_0'\ge-m$, with equality only on $y_1+\mathbb Z$, and
+$u_0'''(y_1)=6b_1>0$, Taylor's theorem gives
+$Q(s)=(b_1/4)s^4+o(s^4)$, and $Q(s)>0$ for $s\ne0$.
+
+Measured from its value at $y_1$, the Hopf--Lax functional at $(x,t)$
+equals
+\[
+  Q(s)-\frac{m\theta}{2t}\,s^2-\frac{x-x_1(t)}{t}\,s .
+\]
+After the substitution $s=r\sigma$ and division by $r^4$, it
+converges locally uniformly in $\sigma$ to
+\[
+  W(\sigma)=\frac{b_1}{4}\sigma^4-e\,\frac{m^2}{2}\sigma^2-mX\sigma .
+\]
+For $e=-1$ the unique minimiser of $W$ is $\sigma_-(X)$. For $e=1$
+and $X\ne0$ it is $\sigma_+(X)$.
+
+For bounded $X$, \cref{prop:hopflax}(b) confines $s=y-y_1$ to a fixed
+bounded interval, on which $Q(s)\ge c\,s^4$ for some $c>0$. The value
+of the functional at the foot is at most its value $0$ at $s=0$. For
+small $\abs\theta$ this gives $c\sigma^4\le m^2\sigma^2+2m\abs{X\sigma}$,
+so the rescaled feet are bounded.
+
+Fix $X$, with $X\ne0$ after breaking. The minimiser $\sigma_\pm(X)$ of
+$W$ is then unique and nondegenerate, and $W$ grows quartically. Hence
+$W(\sigma)-W(\sigma_\pm(X))\ge\kappa_X(\sigma-\sigma_\pm(X))^2$ for
+some $\kappa_X>0$. With the local uniform convergence, this bound
+shows that the rescaled foot converges to $\sigma_\pm(X)$. Since
+$u-u_0(y_1)=\bigl(x-x_1(t)-(y-y_1)\bigr)/t$, the rescaled velocity
+$V_\theta(X)=r^{-1}\bigl(u(x_1(t)+r^3X,t)-u_0(y_1)\bigr)$ equals
+$(r^2X-\sigma)/t$ and converges to $-m\sigma_\pm(X)=U_\pm(X)$.
+
+Let $y$ and $\tilde y$ be two Hopf--Lax selections at time $t$. If
+$x<x'$, every minimiser at $x$ is at most every minimiser at $x'$. The
+open intervals between $y(x)$ and $\tilde y(x)$ are therefore
+pairwise disjoint for distinct $x$, and at most countably many of them
+are nonempty. The two velocities thus agree almost everywhere, and we
+may use an equivariant selection, for which $u$ is $1$-periodic.
+
+We integrate over the period $\abs{x-x_1(t)}\le1/2$ and substitute
+$x=x_1(t)+r^3X$ and $\ell=\xi r^3$. This gives
+\[
+  \frac{S_p(\ell,t)}{\ell^{1+p/3}}
+  =\xi^{-1-p/3}\int_{\abs{X}\le1/(2r^3)}
+  \bigabs{V_\theta(X+\xi)-V_\theta(X)}^p\dd X .
+\]
+The integrand converges for every $X$ before breaking and for
+$X\notin\{0,-\xi\}$ afterwards. A majorant follows from uniform
+estimates of the feet.
+
+The feet of $x_1(t)\pm1$ lie within $O(r)$ of $y_1\pm1$, by the
+bound on the rescaled feet at $X=0$ and the periodicity of $\psi$. By
+the characteristic relation $x=y+t\,u_0(y)$, a foot near $y_1\pm1$
+belongs to a point near $x_1(t)\pm1$. The points of
+$[x_1(t)-1/2,\,x_1(t)+3/4]$ lie at distance at least $1/4$ from
+$x_1(t)\pm1$, and the feet are nondecreasing in $x$. Hence there is
+$r_0>0$ such that, for small $\abs\theta$, all these points have their
+feet within $1-r_0$ of $y_1$. This interval contains both points of
+each increment in the integral.
+
+Put $D(s)=F(y_1+s)-F(y_1)$, where $F(y)=y+\tstar\,u_0(y)$. Since
+$t=(1+m\theta)/m$, the characteristic relation reads
+\[
+  X=G_\theta(\sigma)=\frac{1+m\theta}{r^3}\,D(r\sigma)-e\,m\sigma .
+\]
+On $\abs s\le1-r_0$ there are constants $0<c\le C$ with
+$c\,s^2\le D'(s)\le C\,s^2$. Indeed, $D'(s)/s^2\to3b_1/m$ as $s\to0$,
+and $D'>0$ elsewhere on this interval. Since $D(0)=0$, integration
+gives $c\abs{s}^3/3\le\abs{D(s)}\le C\abs{s}^3/3$, and $D(s)$ has the
+sign of $s$.
+
+Hence, for large $\abs X$, the rescaled feet of $X$ and $X+\xi$ have
+the sign of $X$. Their magnitudes lie between two positive multiples
+of $\abs X^{1/3}$. Between the two feet
+\[
+  G_\theta'(\sigma)=\frac{1+m\theta}{r^2}\,D'(r\sigma)-e\,m
+  \ge c'\abs X^{2/3},
+\]
+so that their difference $\Delta\sigma$ satisfies
+$0\le\Delta\sigma\le\xi\abs X^{-2/3}/c'$. These bounds hold uniformly
+for small $\abs\theta$. For bounded $X$, the bound on the rescaled
+feet above applies to both feet, also when the separation crosses a
+shock.
+
+The increment is $V_\theta(X+\xi)-V_\theta(X)=(r^2\xi-\Delta\sigma)/t$.
+On the domain of integration $r^3\abs X\le1/2$ and $r\le1$, so that
+$r^2\le2(1+\abs X)^{-2/3}$. Hence
+$\abs{V_\theta(X+\xi)-V_\theta(X)}\le K_\xi(1+\abs X)^{-2/3}$ there,
+with $K_\xi$ independent of $\theta$. We extend the integrand by zero
+outside this domain. Since $2p/3>1$, dominated convergence gives the
+limit $\Phi_p^\pm(\xi)$.
+
+For the limit as $\xi\to\infty$ we substitute $X=\xi Z$. With
+$\mu=\xi^{-1/3}$, the function $\xi^{-1/3}\sigma_\pm(\xi Z)$ is the
+corresponding root of $(b_1/m)\tau^3\mp m\mu^2\tau=Z$, and it tends to
+$(mZ/b_1)^{1/3}$ as $\mu\to0$. For $0<\mu\le1$ these roots are
+uniformly bounded on compact intervals of $Z$. For large $\abs Z$
+their magnitudes are comparable with $\abs Z^{1/3}$, uniformly in
+$\mu$. Implicit differentiation of the cubic then bounds their
+derivatives by $C\abs Z^{-2/3}$. The rescaled integrand is therefore
+bounded by $C_p(1+\abs Z)^{-2p/3}$, and dominated convergence gives
+$\Phi_p^\pm(\xi)\to a_1^pI_p$.
+
+As $\xi\to0^+$, the smooth profile $U_-$ has
+$\abs{U_-'(X)}\le C(1+\abs X)^{-2/3}$, and
+$\xi^{-p}\int\abs{U_-(X+\xi)-U_-(X)}^p\dd X\to\int\abs{U_-'}^p\dd X$.
+On each of the half-lines $X<0$ and $X>0$, implicit differentiation
+gives $\abs{U_+'(X)}\le C(1+\abs X)^{-2/3}$. By Jensen's inequality
+and integration, the increments within these half-lines contribute
+$O(\xi^p)$. On $-\xi<X<0$ the one-sided limits of $U_+$ at $0$ give the
+contribution $\xi\,(2m^2/b_1^{1/2})^p+o(\xi)$. Since $p>1$, the jump
+gives the leading term.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:simflat}]
+By \cref{thm:similarity} with $p=4$ and $p=2$,
+\[
+  \frac{\ell\,S_4(\ell,t)}{S_2(\ell,t)^2}
+  =\frac{S_4(\ell,t)/\ell^{7/3}}{\bigl(S_2(\ell,t)/\ell^{5/3}\bigr)^2}
+  \to\frac{\Phi_4^\pm(\xi)}{\Phi_2^\pm(\xi)^2},
+\]
+since $\Phi_2^\pm(\xi)>0$. The limits of $\Phi_p^\pm$ in
+\cref{thm:similarity} give those of $R^\pm$, because $I_2$ and
+$\int\abs{U_-'}^2\dd X$ are positive.
+\end{proof}

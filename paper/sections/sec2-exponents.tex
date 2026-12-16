@@ -1,0 +1,321 @@
+% sections/sec2-exponents.tex
+% Section 2: scaling exponents and the moment inequalities that constrain them.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\section{Scaling exponents and moment inequalities}\label{sec:setting}
+
+Throughout, $\log$ is the natural logarithm, and ``for small $\ell$''
+means ``for all $\ell$ in some interval $(0,\ell_0)$''. For functions
+that may vanish or take negative values we use the conventions
+$\log0=0$ and $\log x=\log\abs{x}$ for $x<0$, which are those of the
+Mathlib library (\cref{sec:encoding}). The quotients below are then
+defined for every real function, and the results state positivity
+where they need it.
+
+\subsection{Scaling exponents}
+
+\begin{definition}\label{def:exponent}
+A function $f\colon(0,\infty)\to\R$ has \emph{scaling exponent}
+$a\in\R$ if
+\[
+  \lim_{\ell\to0^+}\frac{\log f(\ell)}{\log\ell}=a .
+\]
+\end{definition}
+
+For a function that is positive for small $\ell$, the definition says
+that $f(\ell)=\ell^{a+o(1)}$ as $\ell\to0$. The function is then
+$\ell^{a}$ times a factor whose logarithm is small compared with
+$\abs{\log\ell}$. This factor may be a constant, a power of
+$\abs{\log\ell}$ or a function that oscillates between two positive
+bounds. The definition admits all these forms of scale dependence.
+
+The exponent describes the overall logarithmic growth of $f$. The
+examples of \cref{sec:practice} show how slopes estimated over a
+finite range of separations depend on that range.
+
+The following rules are used throughout.
+
+\begin{lemma}\label{lem:calculus}
+Let $f$ and $g$ have scaling exponents $a$ and $b$.
+\begin{enumerate}
+\item[\textup{(i)}] The exponent of $f$ is unique, and
+  $\ell\mapsto\ell^{a}$ has exponent $a$.
+\item[\textup{(ii)}] If $f$ and $g$ are nonzero for small $\ell$,
+  then $fg$ and $f/g$ have exponents $a+b$ and $a-b$. If $f>0$ for
+  small $\ell$ and $r\in\R$, then $f^{r}$ has exponent $ra$.
+\item[\textup{(iii)}] If $0<f\le Cg$ for small $\ell$ and some
+  $C>0$, then $b\le a$. If $0\le f\le C$ for small $\ell$, then
+  $a\ge0$.
+\item[\textup{(iv)}] If $a<0$ and $f\ge0$ for small $\ell$, then
+  $f(\ell)\to\infty$ as $\ell\to0^+$.
+\item[\textup{(v)}] If $c\,\ell^{e}\le h(\ell)\le
+  C\,(1+\abs{\log\ell})\,\ell^{e}$ for small $\ell$, with $c>0$,
+  then $h$ has exponent $e$.
+\item[\textup{(vi)}] For a nonempty finite family of weights $w_i>0$
+  and reals $e_i$, the sum $\sum_i w_i\ell^{e_i}$ has exponent
+  $\min_i e_i$.
+\end{enumerate}
+\end{lemma}
+
+The proof is in \cref{app:setting}.
+
+\subsection{Increments at each separation}
+
+\begin{definition}\label{def:family}
+Let $X=(X_\ell)_{\ell>0}$ be a family of real random variables on a
+probability space. Its \emph{structure functions} are
+$S_p(\ell)=\E\abs{X_\ell}^{p}$ for real $p\ge0$, with
+$\abs{x}^{0}=1$. The family \emph{has exponents}
+$\zeta\colon[0,\infty)\to\R$ if two conditions hold for every
+$p\ge0$. The moment $\E\abs{X_\ell}^p$ is finite for small $\ell$, in
+a range that may depend on $p$. The function $S_p$ has scaling
+exponent $\zeta_p$. The family
+satisfies a \emph{flux bound} if there is $c>0$ with
+\begin{equation}\label{eq:flux}
+  \bigabs{\E X_\ell^{3}}\ \ge\ c\,\ell\qquad\text{for small }\ell .
+\end{equation}
+\end{definition}
+
+In the application $X_\ell$ is the longitudinal velocity increment
+over the separation $\ell$, in the limit of vanishing viscosity.
+Lengths are in units of $L$ and velocities in units of $U$. From here
+on $\varepsilon$ denotes the dissipation rate in these units, that is,
+the dimensional rate multiplied by $L/U^3$. In the idealised model we
+impose $\E X_\ell^3=-(4/5)\varepsilon\ell$ for $0<\ell<1$. This is
+the case of equality in \cref{eq:flux}, with $c=4\varepsilon/5$ and a
+definite sign.
+
+The flux bound is weaker. It holds whenever the
+magnitude of the signed third moment is at least proportional to
+$\ell$, for example when $\E X_\ell^3/\ell$ tends to a nonzero limit.
+It also makes $X_\ell$ nonzero with positive probability. For bounded
+increments it therefore gives $S_p(\ell)>0$ for every $p\ge0$ at
+small separations.
+
+\Cref{def:family} involves only the distribution of each $X_\ell$, and
+it relates no $X_\ell$ to an $X_{\ell'}$ with $\ell'\ne\ell$. Repeated
+measurements at a set of separations give this information: the
+distribution of the increment at each separation, and hence its
+signed and absolute moments. Only small $\ell$ matter, so a family given for
+$0<\ell<1$ can be extended in any way to larger $\ell$.
+
+\begin{lemma}[inequalities at a fixed separation]\label{lem:fixed}
+Let $X$ be a random variable.
+\begin{enumerate}
+\item[\textup{(a)}] If $p,q\ge0$, $0\le\theta\le1$ and
+  $\E\abs{X}^p,\E\abs{X}^q<\infty$, then
+  \[
+    \E\abs{X}^{\theta p+(1-\theta)q}\le
+    (\E\abs{X}^p)^{\theta}(\E\abs{X}^q)^{1-\theta}.
+  \]
+  In particular
+  $(\E\abs{X}^3)^2\le\E\abs{X}^2\,\E\abs{X}^4$.
+\item[\textup{(b)}] If $\E X^3=-(4/5)\varepsilon\ell$ with
+  $\varepsilon,\ell>0$, then
+  $\bigl((4/5)\varepsilon\ell\bigr)^{p/3}\le\E\abs{X}^p$ for every
+  $p\ge3$ with $\E\abs{X}^p<\infty$.
+\item[\textup{(c)}] If in addition $\abs{X}\le M$ almost surely, then
+  $(4/5)\varepsilon\ell\le M^{3-p}\,\E\abs{X}^p$ for $0\le p\le3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (a) is trivial for $\theta\in\{0,1\}$ and otherwise is
+H\"older's inequality with the conjugate exponents $1/\theta$ and
+$1/(1-\theta)$. For (b),
+$(4/5)\varepsilon\ell=\abs{\E X^3}\le\E\abs{X}^3\le(\E\abs{X}^p)^{3/p}$
+by Jensen's inequality. For (c), $\abs{X}^3\le M^{3-p}\abs{X}^p$.
+\end{proof}
+
+\begin{theorem}[necessary conditions]\label{thm:constraints}
+Let $X$ have exponents $\zeta$.
+\begin{enumerate}
+\item[\textup{(a)}] $\zeta_0=0$ and $\zeta$ is concave on
+  $[0,\infty)$.
+\item[\textup{(b)}] If for every $p\ge0$ the structure function
+  $S_p$ is bounded for small $\ell$, then $\zeta$ is nondecreasing
+  on $[0,\infty)$. This holds in particular if there is $M$ with
+  $\abs{X_\ell}\le M$ almost surely for small $\ell$.
+\item[\textup{(c)}] If the flux bound \cref{eq:flux} holds, then
+  $\zeta_3\le1$. If moreover $S_3(\ell)\le C\ell$ for small $\ell$,
+  then $\zeta_3=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $S_0\equiv1$, $\zeta_0=0$. Let $p,q\ge0$,
+$\theta\in[0,1]$ and $r=\theta p+(1-\theta)q$. By
+\cref{lem:fixed}(a), $\log S_r\le\theta\log S_p+(1-\theta)\log S_q$
+for small $\ell$. If $S_r(\ell)=0$ with $r>0$, then $X_\ell=0$ almost
+surely and all three logarithms vanish by our convention. Divide by
+$\log\ell<0$ and let $\ell\to0$. This gives
+$\zeta_r\ge\theta\zeta_p+(1-\theta)\zeta_q$.
+
+(b) If $0\le S_p\le C_p$ for small $\ell$, then $\zeta_p\ge0$ by
+\cref{lem:calculus}(iii). A concave function on $[0,\infty)$ that is
+bounded below is nondecreasing. Indeed, suppose that
+$\zeta_p>\zeta_q$ for some $p<q$. For $r>q$ concavity then gives
+$\zeta_r\le\zeta_q-(r-q)(\zeta_p-\zeta_q)/(q-p)$. This bound tends to
+$-\infty$ as $r\to\infty$. If $\abs{X_\ell}\le M$ then $S_p\le M^p$.
+
+(c) We have $c\ell\le\abs{\E X_\ell^3}\le S_3(\ell)$. Take logarithms
+and divide by $\log\ell<0$ to obtain
+$\log S_3(\ell)/\log\ell\le1+\log c/\log\ell$. Hence $\zeta_3\le1$.
+The bound $S_3\le C\ell$ gives $\zeta_3\ge1$ in the same way.
+\end{proof}
+
+The convention $S_0=1$ gives $\zeta_0=0$, and H\"older's inequality
+at each separation gives concavity whenever the exponents exist. Both
+hold for the limiting exponents of any flow, measurement or model.
+
+The four-fifths law enters only through order three. It measures the
+imbalance between positive and negative increments, while the
+absolute third moment measures their combined magnitude. Measurements
+of both quantities therefore show how much cancellation occurs at
+small separations. A bound on the velocity constrains the highest
+orders: it excludes decreasing exponents, such as those of the
+log-normal model at high orders.
+
+\subsection{Consequences of concavity}
+
+\begin{definition}\label{def:admissible}
+A function $\zeta\colon[0,\infty)\to\R$ is \emph{flux-admissible} if
+it is concave with $\zeta_0=0$ and $\zeta_3\le1$, and
+\emph{admissible} if it is concave with $\zeta_0=0$ and $\zeta_3=1$.
+\end{definition}
+
+Monotonicity is a separate condition, which we state where it is
+used. By \cref{thm:constraints}, the exponents of a family with a flux
+bound are flux-admissible. They are admissible if in addition
+$S_3(\ell)\le C\ell$. Then $c\ell\le\abs{B_3(\ell)}\le S_3(\ell)\le
+C\ell$, so that the absolute third moment scales like the signed
+one.
+
+\begin{proposition}\label{prop:convex}
+Let $\zeta$ be flux-admissible.
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Cross-order inequality.} $\zeta_p\le p/3$
+  for $p\ge3$, and for $0\le a<3<b$
+  \begin{equation}\label{eq:cross}
+    \frac{\zeta_a-a/3}{3-a}\ \le\ \frac{b/3-\zeta_b}{b-3}.
+  \end{equation}
+  In particular $\zeta_p\le p/3-(p-3)(\zeta_2-2/3)$ for $p>3$.
+\end{enumerate}
+Let $\zeta$ be admissible.
+\begin{enumerate}
+\item[\textup{(ii)}] \emph{Two-sided bounds.} $\zeta_p\ge p/3$ for
+  $0\le p\le3$ and $\zeta_p\le p/3$ for $p\ge3$. If $\zeta$ is
+  nondecreasing, then
+  \begin{equation}\label{eq:bowtie}
+    \min(p/3,1)\ \le\ \zeta_p\ \le\ \max(p/3,1)\qquad(p\ge0),
+  \end{equation}
+  and for every $p>0$ each bound is attained by a nondecreasing
+  admissible function.
+\item[\textup{(iii)}] \emph{Equality at one order.} If $\zeta_{p_0}=p_0/3$ for
+  some $p_0\in(0,3)$, then $\zeta_p=p/3$ on $[0,3]$. If
+  $\zeta_{p_0}=p_0/3$ for some $p_0>3$, then $\zeta_p=p/3$ on
+  $[0,p_0]$.
+\item[\textup{(iv)}] \emph{Growth of the anomaly.} If
+  $\zeta_{p_1}>p_1/3$ for some $p_1\in[0,3]$, then $\zeta_p<p/3$ for
+  every $p>3$. If $p_1>3$, then for all $p\ge p_1$
+  \[
+    \frac p3-\zeta_p\ \ge\ \frac{p-3}{p_1-3}\Bigl(\frac{p_1}3-\zeta_{p_1}\Bigr).
+  \]
+\item[\textup{(v)}] \emph{Saturation.} If $\zeta$ is nondecreasing
+  and $\zeta_b\le c\le\zeta_a$ for some $0\le a<b$, then $\zeta_p=c$
+  for all $p\ge a$.
+\end{enumerate}
+\end{proposition}
+
+The proof uses the monotonicity of the slopes of chords of a concave
+function and is in \cref{app:setting}.
+Part (i) needs only $\zeta_3\le1$, while parts (ii)--(iv) use the
+equality $\zeta_3=1$. Part (v) uses concavity and monotonicity alone.
+\Cref{fig:admissible} shows the bounds together with the model
+exponents of \cref{sec:cascade}.
+
+Under the flux bound, a measurement below order three can thus
+constrain the contribution of intense fluctuations at much higher
+orders. In particular, a
+second-order exponent greater than $2/3$ forces every exponent above
+order three below $p/3$. At fourth order this gives
+$\zeta_4<2\zeta_2$, so the flatness grows towards small separations.
+When $\zeta_3=1$, a measured departure below $p/3$ at one order above
+three sets a minimum rate of growth of the departure at higher
+orders.
+
+\begin{figure}[t]
+\fig{fig2-admissible}
+\caption{Constraints on the exponents. (a) The $(p,\zeta_p)$ plane.
+The shaded region gives the allowed values \cref{eq:bowtie} for
+nondecreasing admissible exponents at each order $p>0$. At
+every fixed $p>0$, some nondecreasing admissible function attains each
+bound. The dashed line is Kolmogorov's $p/3$ (K41). The other curves
+show the She--Leveque (SL), log-normal (K62) \citep{k62}, $\beta$-model
+and Burgers exponents. We use $\mu=0.2$ for K62 and $D=2.5$ for the
+$\beta$-model. The Burgers exponents are $\min(p,1)$. The open circle
+marks the limit $3-D$ of the $\beta$-model exponents as $p\to0^+$. The
+inset magnifies $0\le p\le3$, where the bounds change sides. (b) The
+anomaly $p/3-\zeta_p$ of the SL, K62 and $\beta$-model exponents,
+coloured as in (a). The dashed line marks zero anomaly. The dot
+fixes $\zeta_6$ at its SL value. For $p\ge6$, the black ray is the
+lower bound of \cref{prop:convex}(iv) on the anomaly for this value of
+$\zeta_6$. The shaded region is excluded. The other models are shown for comparison.
+(c) Higher orders. For $\mu=0.2$, the log-normal exponents reach
+their maximum at $p=16.5$, decrease beyond it (shaded) and become
+negative for $p>33$. Exponents of increments with bounded moments are
+nondecreasing (\cref{thm:constraints}(b)), so a family with these
+exponents has some structure function that is unbounded as
+$\ell\to0$. All curves are given by explicit formulae.}
+\label{fig:admissible}
+\end{figure}
+
+\begin{corollary}[growth of the flatness]\label{cor:flatness}
+Let $X$ have exponents $\zeta$.
+\begin{enumerate}
+\item[\textup{(a)}] If $\zeta_4<2\zeta_2$, then
+  $S_4(\ell)/S_2(\ell)^2\to\infty$ as $\ell\to0$.
+\item[\textup{(b)}] If the flux bound \cref{eq:flux} holds and
+  $\zeta_2>2/3$, then $S_4(\ell)/S_2(\ell)^2\to\infty$.
+\item[\textup{(c)}] If $0<p<q$, $\zeta_q<(q/p)\zeta_p$ and $S_p$,
+  $S_q$ are positive for small $\ell$, then
+  $S_q(\ell)/S_p(\ell)^{q/p}\to\infty$.
+\end{enumerate}
+\end{corollary}
+
+Part (b) follows from (a) and the cross-order inequality, which gives
+$\zeta_4\le4/3-(\zeta_2-2/3)<2\zeta_2$ when $\zeta_2>2/3$
+(\cref{app:setting}). A second-order exponent above Kolmogorov's value
+thus forces the flatness to grow without bound as the separation
+decreases. Growth of the flatness is the classical signature of
+intermittency.
+
+\begin{remark}\label{rem:numbers}
+For every family with exponents and a flux bound, the exponents
+satisfy the cross-order inequality \cref{eq:cross}. For
+illustration, take $\zeta_2=0.72$, the value approached in the
+simulations of \citet{dns}. The cross-order inequality then gives
+$\zeta_4\le1.28$, $\zeta_6\le1.84$ and $\zeta_{12}\le3.52$, and
+\cref{cor:flatness}(b) gives growth of the flatness without bound.
+
+For bounded increments with $\zeta_2=0.72$ and $\zeta_3=1$, the
+possible values of $\zeta_6$ form exactly the interval $[1,1.84]$.
+Monotonicity gives $\zeta_6\ge1$. Conversely, let $1\le v\le1.84$.
+Join the points $(0,0)$, $(2,0.72)$, $(3,1)$ and $(6,v)$ by straight
+lines, and continue the function at the constant value $v$ for
+$p\ge6$. The slopes are $0.36$, $0.28$, $(v-1)/3$ and $0$. These slopes are
+nonnegative and nonincreasing, so \cref{thm:realisation} gives bounded
+increments with these exponents and with $\E X_\ell^3=-c\ell$, for
+every $c>0$.
+
+The evidence for high-order saturation in transverse increments
+\citep{dns} and longitudinal increments \citep{exp} is compatible with
+concavity and monotonicity. If two distinct orders $a<b$ have the
+same exponent, concavity and monotonicity give $\zeta_p=\zeta_a$ for
+every $p\ge a$ (\cref{prop:convex}(v)). Saturation can also be
+approached gradually. The function
+$(1-\mathrm{e}^{-p})/(1-\mathrm{e}^{-3})$ is admissible, strictly
+increasing and strictly concave, and it tends to
+$1/(1-\mathrm{e}^{-3})\approx1.052$ as $p\to\infty$ without reaching
+this value. For every $c>0$, \cref{thm:realisation} constructs
+bounded increments with these exponents and $\E X_\ell^3=-c\ell$.
+\end{remark}

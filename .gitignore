@@ -1,0 +1,20 @@
+# .gitignore
+# Build products of Lean, Python and LaTeX, the arXiv archive written by paper/package.sh,
+# and local outputs of the check scripts.
+# Author: Arash Hamzehloo, ETH Zurich, 2026
+.lake/
+__pycache__/
+*.pyc
+analysis/figures/cache/
+declarations.tsv
+kernel-check/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.dvi
+paper/*.ps
+paper/*.synctex.gz
+paper/arxiv_submission.zip

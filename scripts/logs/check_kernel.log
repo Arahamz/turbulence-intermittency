@@ -1,0 +1,46 @@
+leanchecker, leanchecker-paranoid: Intermittency.Scaling ok
+leanchecker, leanchecker-paranoid: Intermittency.Moments ok
+leanchecker, leanchecker-paranoid: Intermittency.Universal ok
+leanchecker, leanchecker-paranoid: Intermittency.Exponents ok
+leanchecker, leanchecker-paranoid: Intermittency.Realization ok
+leanchecker, leanchecker-paranoid: Intermittency.Models ok
+leanchecker, leanchecker-paranoid: Intermittency.TailLaw ok
+leanchecker, leanchecker-paranoid: Intermittency.SupportingLines ok
+leanchecker, leanchecker-paranoid: Intermittency.PowerLaws ok
+leanchecker, leanchecker-paranoid: Intermittency.Hausdorff ok
+leanchecker, leanchecker-paranoid: Intermittency.Bernstein ok
+leanchecker, leanchecker-paranoid: Intermittency.OneScale ok
+leanchecker, leanchecker-paranoid: Intermittency.Concentration ok
+leanchecker, leanchecker-paranoid: Intermittency.Cascade ok
+leanchecker, leanchecker-paranoid: Intermittency.BinaryCascade ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.Oleinik ok
+leanchecker, leanchecker-paranoid: Intermittency.Regularity ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.HopfLax ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.ShockFormation ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.Characteristics ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.Sawtooth ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.Jumps ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.EnergyBalance ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.Cosine ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.Examples ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.CubeRoot ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.Breaking ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.Preshock ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.PreshockScaling ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.BreakingTime ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.SimilarityProfiles ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.SimilaritySetting ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.SimilarityConvergence ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.SimilarityLimits ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.SimilarityBounds ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.SimilarityDomination ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.SimilarityCollapse ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.SimilarityProperties ok
+leanchecker, leanchecker-paranoid: Intermittency.Burgers.Similarity ok
+leanchecker, leanchecker-paranoid: Intermittency.Supplement ok
+leanchecker, leanchecker-paranoid: Intermittency.Complements ok
+leanchecker, leanchecker-paranoid: Intermittency.Remarks ok
+declarations listed: 1318
+Checked 65703 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]

@@ -1,0 +1,72 @@
+% main.tex
+% Manuscript: page layout and title block of the article version. The text, end matter and
+% appendices are in sections/, the shared notation in macros.tex.
+% Author: Arash Hamzehloo, ETH Zurich, 2026
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,hmargin=2.1cm,vmargin=2.4cm]{geometry}
+\usepackage{graphicx,booktabs,array,longtable,caption,flafter}
+\usepackage{microtype}
+\usepackage{listings,textcomp}
+\newcommand{\LeanListingFont}{\fontsize{7.2}{8.8}\selectfont}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks,breaklinks,pdfencoding=auto,psdextra]{hyperref}
+\usepackage[noabbrev]{cleveref}
+\input{title}
+\hypersetup{pdftitle={\PaperTitle}, pdfauthor={Arash Hamzehloo}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,
+  singlelinecheck=false,skip=7pt}
+\input{macros}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.2ex \@plus -1ex \@minus -.2ex}{1.4ex \@plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.6ex \@plus -1ex \@minus -.2ex}{1ex \@plus .2ex}{\normalfont\normalsize\bfseries}}
+\g@addto@macro\UrlBreaks{\do\_}
+\makeatother
+% Statements at the end of the paper (acknowledgements, interests, data).
+\newcommand{\backsection}[2][]{\par\addvspace{8pt}{\small\noindent\textbf{#1.}\ #2\par}}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.75}
+\setlength{\textfloatsep}{15pt plus 3pt minus 4pt}
+\setlength{\intextsep}{13pt plus 3pt minus 4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small\raggedright}
+\urlstyle{tt}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+
+\title{\PaperTitle}
+\author{Arash Hamzehloo\\[3pt]
+  {\normalsize ETH Zurich}\\[3pt]
+  {\normalsize Email: \href{mailto:ahamzehlo@ethz.ch}{\nolinkurl{ahamzehlo@ethz.ch}}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\input{sections/abstract}
+\end{abstract}
+
+\input{sections/body}
+
+\input{sections/endmatter}
+
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{subappendix}
+\input{sections/appendices}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

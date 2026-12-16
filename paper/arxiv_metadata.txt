@@ -1,0 +1,19 @@
+arXiv submission metadata
+
+Title:
+Structure-function exponents compatible with the four-fifths law and the onset of intermittency in Burgers flow
+
+Authors:
+Arash Hamzehloo (ETH Zurich)
+
+Comments:
+57 pages, 9 figures. The Lean 4 library, the analysis scripts and the logs of a complete verification run are available at https://github.com/Arahamz/turbulence-intermittency
+
+MSC classes:
+76F02, 76F55, 60E15, 35L67, 68V20
+
+Suggested categories:
+physics.flu-dyn (primary); math.PR, math.AP, cs.LO (cross-lists)
+
+Abstract (1859 characters; the arXiv limit is 1920; no custom macros):
+Kolmogorov's four-fifths law relates the signed third moment of longitudinal velocity increments to the mean energy flux. We characterise the one-scale exponents of uniformly bounded centred increments with signed third moment $-c\ell$ at each dimensionless separation $0<\ell<1$, for fixed $c>0$. The exponents $\zeta_p=\lim_{\ell\to0^+}\log S_p(\ell)/\log\ell$ that their absolute moments $S_p(\ell)$ can have are exactly the concave nondecreasing functions of $p\ge0$ with $\zeta_0=0$ and $\zeta_3\le1$. Cancellation between positive and negative increments allows $\zeta_3<1$. For each such function we construct increments with exact tail probabilities. Unit-prefactor power laws at every separation, for amplitudes in $[0,1]$, characterise the Bernstein functions. If events of probability $O(\ell^\kappa)$ carry at least $a\ell$ of $S_3$ ($a>0$), then $\zeta_p\le p/3-\kappa(p-3)/3$ for $p>3$. In periodic inviscid Burgers flow from smooth data with nondegenerate maximum compression, the exponents are $p$ before breaking and $\min(p,1)$ afterwards. At breaking they are $\min(p,1+p/3)$, with explicit prefactors and a factor $|\log\ell|$ at order $3/2$. The flatness $S_4/S_2^2$ then diverges as $\ell^{-1}$, while the signed third moment is of order $\ell^2$ and the energy is unchanged. Near a single preshock, fix $\xi=\ell/|t-t_*|^{3/2}$, where $t_*$ is the breaking time. Then $S_p/\ell^{1+p/3}$ for $p>3/2$ and $\ell S_4/S_2^2$ converge as $t\to t_*$, to different functions of $\xi$ on the two sides. After breaking the signed third moment is asymptotic to $-\ell\sum_k|J_k|^3$, with $J_k$ the jumps in one period. For piecewise smooth entropy solutions this sum is twelve times the rate of energy dissipation between shock interactions. All mathematical results are proved in the Lean 4 proof assistant and checked by two independent kernels.
